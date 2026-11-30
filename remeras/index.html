@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador de Remeras</title>
+<style>
+:root{--bg:#f4f3f0;--panel:#fff;--ink:#1d1d1f;--muted:#6b6b72;--line:#e2e0da;--accent:#2f5bea;--accent-ink:#fff;--stage:#e8e6e1;--soft:#f1f0ec;--danger:#c8372d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141416;--panel:#1d1d20;--ink:#ececef;--muted:#9c9ca5;--line:#2f2f34;--accent:#6d8cff;--accent-ink:#0b0b0c;--stage:#26262a;--soft:#25252a;--danger:#ff6b5f}}
+:root[data-theme="dark"]{--bg:#141416;--panel:#1d1d20;--ink:#ececef;--muted:#9c9ca5;--line:#2f2f34;--accent:#6d8cff;--accent-ink:#0b0b0c;--stage:#26262a;--soft:#25252a;--danger:#ff6b5f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{display:grid;grid-template-columns:340px 1fr;height:100vh}
+.side{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:18px 18px 40px}
+.brand h1{font-size:18px;margin:0}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+section{padding:16px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pill{background:var(--soft);color:var(--ink);border-radius:99px;padding:1px 8px;text-transform:none;letter-spacing:0;font-size:12px}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);padding:7px 10px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.15);color:var(--accent)}
+.meta{color:var(--muted);font-size:13px;margin:8px 0 0}
+.swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:10px}
+.sw{aspect-ratio:1;border-radius:50%;border:1px solid rgba(128,128,128,.45);cursor:pointer;padding:0}
+.sw.on{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+input[type=color]{width:44px;height:30px;border:1px solid var(--line);border-radius:6px;background:none;padding:2px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);width:100%;font-weight:600}
+.btn.danger{color:var(--danger)}
+.row2{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.row2 .btn{flex:1;padding:7px 8px;font-size:13px}
+.hint{color:var(--muted);font-size:12px;margin:8px 0 0}
+.dlist{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.dlist li{display:flex;align-items:center;gap:10px;padding:6px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.dlist li.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.dlist img{width:38px;height:38px;object-fit:contain;background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/10px 10px;border-radius:4px}
+.dlist .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.dlist .sz{color:var(--muted);font-size:12px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.field input,.field select,td input{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 8px;width:100%}
+.check{display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.presets button{border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.presets button:hover{border-color:var(--accent);color:var(--accent)}
+details summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;padding:4px}
+td{padding:3px}
+td input{padding:5px 6px}
+.main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.toolbar .seg{width:220px}
+.zoom{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.zoom select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+.stage{flex:1;min-height:0;background:var(--stage);overflow:auto;position:relative}
+.stage.fit{overflow:hidden;padding:12px}
+.stage.fit>svg{width:100%;height:100%;display:block}
+.stage.real>svg{display:block;margin:20px auto}
+.stage.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));grid-auto-rows:minmax(320px,1fr);gap:8px;padding:12px;overflow:auto}
+.cmp{display:flex;flex-direction:column;min-height:0;background:color-mix(in srgb,var(--panel) 35%,transparent);border-radius:10px;padding:8px}
+.cmp h3{margin:0;font-size:14px;text-align:center}
+.cmp p{margin:0 0 4px;text-align:center;color:var(--muted);font-size:12px}
+.cmp svg{width:100%;flex:1;min-height:0}
+.empty{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--panel);color:var(--muted);padding:8px 14px;border-radius:99px;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.12);pointer-events:none;white-space:nowrap}
+.drop{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 20%,transparent);border:3px dashed var(--accent);font-size:18px;font-weight:600;color:var(--ink);pointer-events:none}
+.drop.on{display:flex}
+svg .dimg{cursor:move}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);max-width:min(560px,calc(100vw - 32px));padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 6px}
+.calbar{height:54px;background:var(--accent);border-radius:6px;margin:16px 0}
+@media (max-width:860px){
+ .app{grid-template-columns:1fr;height:auto}
+ .main{order:-1;height:75vh;position:sticky;top:0;z-index:2}
+ .side{border-right:0;padding:16px}
+ .toolbar .seg{width:auto;flex:1}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="side">
+  <header class="brand"><h1>Simulador de remeras</h1><p>Ubicá tus diseños en milímetros reales</p></header>
+
+  <section>
+   <h2>Talle</h2>
+   <div class="seg" id="sizeSeg"></div>
+   <p class="meta" id="sizeMeta"></p>
+  </section>
+
+  <section>
+   <h2>Color de la remera</h2>
+   <div class="swatches" id="swatches"></div>
+   <label class="row"><span>Otro color</span><input type="color" id="colorPick"></label>
+  </section>
+
+  <section>
+   <h2>Diseños <span class="pill" id="sideName">Frente</span></h2>
+   <label class="btn primary">Subir imagen<input type="file" id="file" accept="image/*" multiple hidden></label>
+   <p class="hint">PNG con fondo transparente, JPG o SVG. También podés arrastrar los archivos sobre la remera.</p>
+   <ul class="dlist" id="dlist"></ul>
+  </section>
+
+  <section id="selPanel" hidden>
+   <h2>Medidas del diseño</h2>
+   <div class="grid2">
+    <label class="field"><span>Ancho (mm)</span><input type="number" id="fW" step="1" min="1"></label>
+    <label class="field"><span>Alto (mm)</span><input type="number" id="fH" step="1" min="1"></label>
+   </div>
+   <label class="check"><input type="checkbox" id="fLock"> Mantener proporción</label>
+   <div class="grid2" style="margin-top:6px">
+    <label class="field"><span>Bajo el cuello (mm)</span><input type="number" id="fY" step="1"></label>
+    <label class="field"><span>Desde el centro (mm)</span><input type="number" id="fX" step="1"></label>
+   </div>
+   <div class="presets" id="presets"></div>
+   <div class="row2">
+    <button class="btn" id="bDup">Duplicar</button>
+    <button class="btn" id="bOther">Copiar a espalda</button>
+    <button class="btn danger" id="bDel">Eliminar</button>
+   </div>
+   <p class="hint">Arrastrá para mover y usá la esquina para escalar. Flechas: 1 mm (Shift: 10 mm). Supr: eliminar.</p>
+  </section>
+
+  <section>
+   <h2>Vista</h2>
+   <label class="check"><input type="checkbox" id="cCompare"> Comparar los 4 talles</label>
+   <label class="check"><input type="checkbox" id="cGrid"> Cuadrícula de 1 cm</label>
+   <label class="check"><input type="checkbox" id="cDims" checked> Cotas de la remera</label>
+   <label class="field" style="margin-top:8px"><span>Guía de área de impresión</span>
+    <select id="sGuide">
+     <option value="none">Ninguna</option>
+     <option value="A4">A4 (210 × 297 mm)</option>
+     <option value="A3">A3 (297 × 420 mm)</option>
+    </select>
+   </label>
+   <div class="row2">
+    <button class="btn" id="bCal">Calibrar pantalla</button>
+    <button class="btn" id="bPng">Descargar PNG</button>
+   </div>
+  </section>
+
+  <section>
+   <details>
+    <summary>Medidas de los talles</summary>
+    <p class="hint">Remera apoyada plana. Ancho = de axila a axila. Largo = desde el hombro junto al cuello hasta el ruedo. G a XXXG: tabla de remeras unisex básicas (variación ±15 mm). Talles 4 y 5: medidas estimadas, ajustalas a tu proveedor.</p>
+    <table>
+     <thead><tr><th>Talle</th><th>Ancho (mm)</th><th>Largo (mm)</th></tr></thead>
+     <tbody id="sizeTable"></tbody>
+    </table>
+    <div class="row2"><button class="btn" id="bReset">Restablecer medidas</button></div>
+   </details>
+  </section>
+ </aside>
+
+ <main class="main" id="main">
+  <div class="toolbar">
+   <div class="seg" id="sideSeg">
+    <button data-side="front">Frente</button>
+    <button data-side="back">Espalda</button>
+   </div>
+   <div class="zoom"><span>Escala</span>
+    <select id="sZoom">
+     <option value="fit">Ajustar a la pantalla</option>
+     <option value="0.25">1:4</option>
+     <option value="0.5">1:2</option>
+     <option value="1">1:1 tamaño real</option>
+    </select>
+   </div>
+  </div>
+  <div class="stage fit" id="stage"></div>
+  <div class="drop" id="drop">Soltá la imagen para agregarla</div>
+ </main>
+</div>
+
+<dialog id="cal">
+ <h3>Calibrar pantalla</h3>
+ <p class="hint" style="font-size:13px">Apoyá una tarjeta de crédito o DNI (85,6 mm de ancho) contra la pantalla y mové el control hasta que la barra azul mida exactamente lo mismo. Así la escala 1:1 muestra el tamaño real.</p>
+ <div class="calbar" id="calBar"></div>
+ <input type="range" id="calRange" min="2" max="10" step="0.01" style="width:100%">
+ <p class="meta" id="calVal"></p>
+ <div class="row2"><button class="btn" id="calCancel">Cancelar</button><button class="btn primary" id="calOk" style="width:auto">Guardar</button></div>
+</dialog>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const NS = 'remeras.';
+function store(k, v){ try{ localStorage.setItem(NS+k, JSON.stringify(v)); }catch(e){} }
+function load(k){ try{ const v = localStorage.getItem(NS+k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+const clone = o => JSON.parse(JSON.stringify(o));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r1 = v => Math.round(v*10)/10;
+const fmt = v => String(r1(v)).replace('.', ',');
+
+const ORDER = ['4','5','G','XG','XXG','XXXG'];
+const KIDS = ['4','5'];
+const label = k => KIDS.includes(k) ? 'Talle ' + k : k;
+const DEFAULT_SIZES = { '4':{w:330,h:450}, '5':{w:350,h:470}, G:{w:530,h:710}, XG:{w:560,h:730}, XXG:{w:600,h:800}, XXXG:{w:630,h:820} };
+const COLORS = [
+ ['Blanco','#ffffff'],['Negro','#151515'],['Gris melange','#b9b9b6'],['Gris topo','#55524e'],
+ ['Azul marino','#1d2741'],['Azul francia','#2a54b8'],['Celeste','#9fc8e8'],['Rojo','#c0262d'],
+ ['Bordó','#6b1f2b'],['Verde botella','#1f4a33'],['Verde militar','#5b5e3c'],['Beige','#e6d8bf'],
+ ['Amarillo','#f2cc3d'],['Naranja','#ec6a2b'],['Rosa','#f1b6c6'],['Violeta','#5b3a8a']
+];
+
+let sizes = load('sizes');
+if(!sizes || !ORDER.every(k => sizes[k])) sizes = clone(DEFAULT_SIZES);
+const saved = load('state') || {};
+const S = Object.assign({ size:'G', side:'front', color:'#ffffff', designs:{front:[],back:[]}, compare:false, grid:false, dims:true, guide:'none', zoom:'fit' }, saved);
+if(!ORDER.includes(S.size)) S.size = 'G';
+S.sel = null;
+let pxPerMm = load('pxPerMm') || 96/25.4;
+let uid = 0, nextId = Date.now();
+
+let saveT;
+function persist(){
+ clearTimeout(saveT);
+ saveT = setTimeout(() => { const o = clone(S); delete o.sel; store('state', o); store('sizes', sizes); }, 300);
+}
+
+/* ---------- colores ---------- */
+function rgb(h){ h = h.replace('#',''); if(h.length===3) h = h.split('').map(c=>c+c).join(''); const n = parseInt(h,16); return [n>>16&255, n>>8&255, n&255]; }
+function lum(h){ const [r,g,b] = rgb(h); return (0.299*r + 0.587*g + 0.114*b)/255; }
+function mix(h, amt){ const [r,g,b] = rgb(h); const f = v => Math.round(amt<0 ? v*(1+amt) : v+(255-v)*amt); return `rgb(${f(r)},${f(g)},${f(b)})`; }
+function edge(h, amt){ return lum(h) < 0.28 ? mix(h, amt*0.9) : mix(h, -amt); }
+
+/* ---------- geometría de la remera (en mm) ---------- */
+function geom(k){
+ const W = sizes[k].w, H = sizes[k].h, q = W / 540;
+ const a = 25*Math.PI/180;
+ const nw = 92*Math.pow(q,0.6), ndF = 88*Math.pow(q,0.8), ndB = 22*Math.sqrt(q);
+ const sx = W*0.43, sy = 44*q, sl = 205*q, op = 170*q, ay = 232*q;
+ const p3 = [sx + sl*Math.cos(a), sy + sl*Math.sin(a)];
+ const p4 = [p3[0] - op*Math.sin(a), p3[1] + op*Math.cos(a)];
+ return { W, H, hw:W/2, a, nw, ndF, ndB, sx, sy, p3, p4, ay };
+}
+const nd = (g, side) => side === 'front' ? g.ndF : g.ndB;
+function neckCurve(nw, n){ return `M${-nw},0 C${-nw*0.92},${n*0.75} ${-nw*0.55},${n} 0,${n} C${nw*0.55},${n} ${nw*0.92},${n*0.75} ${nw},0`; }
+function bodyPath(g, side){
+ const n = nd(g, side), {nw,sx,sy,p3,p4,ay,hw,H} = g;
+ return `${neckCurve(nw,n)} L${sx},${sy} L${p3[0]},${p3[1]} L${p4[0]},${p4[1]} Q${hw+8},${ay+25} ${hw},${ay} Q${hw+4},${(ay+H)/2} ${hw},${H} Q0,${H+6} ${-hw},${H} Q${-hw-4},${(ay+H)/2} ${-hw},${ay} Q${-hw-8},${ay+25} ${-p4[0]},${p4[1]} L${-p3[0]},${p3[1]} L${-sx},${sy} Z`;
+}
+// Vista individual: escala común dentro del grupo (niños / adultos). Comparar: escala común para todos.
+function viewBox(){
+ const keys = S.compare ? ORDER : (KIDS.includes(S.size) ? KIDS : ORDER.filter(k => !KIDS.includes(k)));
+ let mx = 0, my = 0;
+ for(const k of keys){ const g = geom(k); mx = Math.max(mx, g.p3[0], g.p4[0], g.hw); my = Math.max(my, g.H); }
+ mx += 55;
+ return [-mx, -45, mx*2, my + 45 + 75];
+}
+
+/* ---------- dibujo ---------- */
+const ACC = '#2f5bea', DIM = '#7d7d86';
+const TXT = (x, y, s, extra='') => `<text x="${x}" y="${y}" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="${DIM}" ${extra}>${s}</text>`;
+
+function designsMarkup(list, g, side){
+ const n = nd(g, side);
+ return list.map(d => `<image class="dimg" data-id="${d.id}" href="${d.src}" x="${d.x - d.w/2}" y="${n + d.y}" width="${d.w}" height="${d.h}" preserveAspectRatio="none"/>`).join('');
+}
+
+function overlayMarkup(g, side){
+ const d = selD(); if(!d) return '';
+ const n = nd(g, side), x0 = d.x - d.w/2, top = n + d.y;
+ const halo = 'stroke="#fff" stroke-width="3" paint-order="stroke" font-weight="600"';
+ let s = '';
+ if(d.x === 0) s += `<line x1="0" y1="${n}" x2="0" y2="${g.H}" stroke="${ACC}" stroke-width=".6" stroke-dasharray="6 4" opacity=".6"/>`;
+ s += `<rect x="${x0}" y="${top}" width="${d.w}" height="${d.h}" fill="none" stroke="${ACC}" stroke-width="1.2" stroke-dasharray="5 3"/>`;
+ s += `<text x="${d.x}" y="${top - 7}" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="${ACC}" ${halo}>${fmt(d.w)} × ${fmt(d.h)} mm</text>`;
+ if(d.y > 0){
+  const lx = x0 - 14;
+  s += `<line x1="${lx}" y1="${n}" x2="${lx}" y2="${top}" stroke="${ACC}" stroke-width=".8"/>`;
+  s += `<line x1="${lx-4}" y1="${n}" x2="${lx+4}" y2="${n}" stroke="${ACC}" stroke-width=".8"/><line x1="${lx-4}" y1="${top}" x2="${lx+4}" y2="${top}" stroke="${ACC}" stroke-width=".8"/>`;
+  s += `<text x="${lx - 6}" y="${(n+top)/2}" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12" text-anchor="middle" fill="${ACC}" ${halo} transform="rotate(-90 ${lx-6} ${(n+top)/2})">${fmt(d.y)} mm</text>`;
+ }
+ s += `<rect class="handle" x="${x0 + d.w - 5}" y="${top + d.h - 5}" width="10" height="10" rx="2" fill="#fff" stroke="${ACC}" stroke-width="1.4" style="cursor:nwse-resize"/>`;
+ return s;
+}
+
+function shirtSVG(k, side, o = {}){
+ const g = geom(k), n = nd(g, side), c = S.color, id = 'r' + (uid++);
+ const vb = viewBox(), body = bodyPath(g, side), hw = g.hw;
+ const seam = edge(c, .2), band = edge(c, .1);
+ let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" preserveAspectRatio="xMidYMid meet" ${o.attrs || ''}>`;
+ s += `<defs>
+  <clipPath id="${id}c"><path d="${body}"/></clipPath>
+  <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-opacity=".16"/><stop offset=".25" stop-opacity="0"/><stop offset=".75" stop-opacity="0"/><stop offset="1" stop-opacity=".16"/></linearGradient>
+  <radialGradient id="${id}h" cx=".5" cy=".3" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="${id}f" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000" flood-opacity=".22"/></filter>
+  <pattern id="${id}p" width="10" height="10" x="0" y="${n}" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="rgba(110,110,125,.28)" stroke-width=".35"/></pattern>
+  <pattern id="${id}P" width="50" height="50" x="0" y="${n}" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="rgba(110,110,125,.45)" stroke-width=".6"/></pattern>
+ </defs>`;
+ if(o.bg) s += `<rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="${o.bg}"/>`;
+ // cuerpo
+ s += `<path d="${body}" fill="${c}" filter="url(#${id}f)"/>`;
+ s += `<path d="${body}" fill="url(#${id}g)"/><path d="${body}" fill="url(#${id}h)"/>`;
+ // interior del cuello (vista frontal)
+ if(side === 'front'){
+  const bk = `M${-g.nw},0 C${-g.nw*0.92},${g.ndB*0.75} ${-g.nw*0.55},${g.ndB} 0,${g.ndB} C${g.nw*0.55},${g.ndB} ${g.nw*0.92},${g.ndB*0.75} ${g.nw},0`;
+  s += `<path d="${bk} C${g.nw*0.92},${n*0.75} ${g.nw*0.55},${n} 0,${n} C${-g.nw*0.55},${n} ${-g.nw*0.92},${n*0.75} ${-g.nw},0 Z" fill="${edge(c,.28)}"/>`;
+  s += `<path d="${bk}" fill="none" stroke="${band}" stroke-width="12" clip-path="url(#${id}c)"/>`;
+ }
+ // costuras
+ const seamA = `stroke="${seam}" stroke-width=".8" fill="none" stroke-dasharray="3 2"`;
+ for(const m of [1,-1]){
+  s += `<path d="M${m*g.sx},${g.sy} Q${m*(hw-6)},${(g.sy+g.ay)/2} ${m*hw},${g.ay}" stroke="${seam}" stroke-width="1" fill="none" opacity=".7"/>`;
+  const ix = Math.cos(g.a)*18, iy = Math.sin(g.a)*18;
+  s += `<line x1="${m*(g.p3[0]-ix)}" y1="${g.p3[1]-iy}" x2="${m*(g.p4[0]-ix)}" y2="${g.p4[1]-iy}" ${seamA}/>`;
+ }
+ s += `<path d="M${-hw},${g.H-18} Q0,${g.H-12} ${hw},${g.H-18}" ${seamA}/>`;
+ s += `<path d="${body}" fill="none" stroke="${seam}" stroke-width="1"/>`;
+ // tira del cuello
+ s += `<path d="${neckCurve(g.nw, n)}" fill="none" stroke="${band}" stroke-width="16" clip-path="url(#${id}c)"/>`;
+ s += `<path d="${neckCurve(g.nw*1.07, n+15)}" fill="none" stroke="${seam}" stroke-width=".8" stroke-dasharray="3 2" clip-path="url(#${id}c)"/>`;
+ // diseños
+ s += `<g clip-path="url(#${id}c)" class="dlayer">${designsMarkup(S.designs[side], g, side)}</g>`;
+ // cuadrícula
+ if(S.grid) s += `<g pointer-events="none" clip-path="url(#${id}c)"><rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="url(#${id}p)"/><rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="url(#${id}P)"/></g>`;
+ // guía
+ if(S.guide !== 'none'){
+  const [gw, gh] = S.guide === 'A4' ? [210,297] : [297,420], gt = n + 50;
+  s += `<g pointer-events="none"><rect x="${-gw/2}" y="${gt}" width="${gw}" height="${gh}" fill="none" stroke="#e0662b" stroke-width="1" stroke-dasharray="8 4"/>`;
+  s += `<text x="${-gw/2 + 4}" y="${gt + 14}" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12" fill="#e0662b" stroke="#fff" stroke-width="3" paint-order="stroke">${S.guide} ${gw}×${gh}</text></g>`;
+ }
+ // cotas
+ if(S.dims){
+  const y = g.H + 30, lx = vb[0] + 30;
+  s += `<g pointer-events="none" stroke="${DIM}" stroke-width=".8">
+   <line x1="${-hw}" y1="${y}" x2="${hw}" y2="${y}"/><line x1="${-hw}" y1="${y-6}" x2="${-hw}" y2="${y+6}"/><line x1="${hw}" y1="${y-6}" x2="${hw}" y2="${y+6}"/>
+   <line x1="${-hw}" y1="${g.ay}" x2="${-hw}" y2="${y-8}" stroke-dasharray="2 3" opacity=".6"/><line x1="${hw}" y1="${g.ay}" x2="${hw}" y2="${y-8}" stroke-dasharray="2 3" opacity=".6"/>
+   <line x1="${lx}" y1="0" x2="${lx}" y2="${g.H}"/><line x1="${lx-6}" y1="0" x2="${lx+6}" y2="0"/><line x1="${lx-6}" y1="${g.H}" x2="${lx+6}" y2="${g.H}"/>
+   <line x1="${lx+6}" y1="0" x2="${-g.nw}" y2="0" stroke-dasharray="2 3" opacity=".5"/>
+  </g>`;
+  s += TXT(0, y + 20, `Ancho ${g.W} mm`);
+  s += TXT(lx - 9, g.H/2, `Largo ${g.H} mm`, `transform="rotate(-90 ${lx-9} ${g.H/2})"`);
+  // barra de escala 10 cm
+  const bx = vb[2]/2 - 145, by = vb[1] + vb[3] - 18;
+  s += `<g pointer-events="none"><rect x="${bx}" y="${by-5}" width="100" height="5" fill="${DIM}"/><rect x="${bx+50}" y="${by-5}" width="50" height="5" fill="#fff" stroke="${DIM}" stroke-width=".6"/></g>`;
+  s += TXT(bx + 50, by - 10, '10 cm', 'font-size="11"');
+ }
+ if(o.interactive) s += `<g class="olayer">${overlayMarkup(g, side)}</g>`;
+ s += `</svg>`;
+ return s;
+}
+
+/* ---------- estado ---------- */
+const list = () => S.designs[S.side];
+const selD = () => list().find(d => d.id === S.sel) || null;
+
+/* ---------- escenario ---------- */
+const stage = $('#stage');
+function renderStage(){
+ uid = 0;
+ stage.className = 'stage';
+ if(S.compare){
+  stage.classList.add('compare');
+  stage.innerHTML = ORDER.map(k => `<div class="cmp"><h3>${label(k)}</h3><p>${sizes[k].w} × ${sizes[k].h} mm</p>${shirtSVG(k, S.side)}</div>`).join('');
+  return;
+ }
+ stage.innerHTML = shirtSVG(S.size, S.side, { interactive:true, attrs:'id="main-svg"' });
+ const svg = stage.querySelector('svg');
+ if(S.zoom === 'fit'){ stage.classList.add('fit'); }
+ else {
+  stage.classList.add('real');
+  const vb = viewBox(), z = parseFloat(S.zoom);
+  svg.style.width = (vb[2]*pxPerMm*z) + 'px';
+  svg.style.height = (vb[3]*pxPerMm*z) + 'px';
+ }
+ if(!list().length) stage.insertAdjacentHTML('beforeend', `<div class="empty">Subí un diseño para el ${S.side==='front'?'frente':'dorso'}</div>`);
+ bindSvg(svg);
+}
+
+function refreshOverlay(){
+ const svg = $('#main-svg'); if(!svg) return;
+ const d = selD(), g = geom(S.size), n = nd(g, S.side);
+ if(d){
+  const im = svg.querySelector(`image[data-id="${d.id}"]`);
+  if(im){ im.setAttribute('x', d.x - d.w/2); im.setAttribute('y', n + d.y); im.setAttribute('width', d.w); im.setAttribute('height', d.h); }
+ }
+ svg.querySelector('.olayer').innerHTML = overlayMarkup(g, S.side);
+}
+
+let drag = null;
+function svgPt(svg, e){ const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+function bindSvg(svg){
+ svg.addEventListener('pointerdown', e => {
+  const t = e.target, p = svgPt(svg, e);
+  if(t.classList.contains('handle')){
+   const d = selD(); drag = { mode:'resize', d, p, w:d.w, h:d.h };
+  } else if(t.classList.contains('dimg')){
+   const id = +t.dataset.id;
+   if(S.sel !== id){ S.sel = id; renderPanel(); refreshOverlay(); }
+   const d = selD(); drag = { mode:'move', d, p, x:d.x, y:d.y };
+  } else {
+   if(S.sel !== null){ S.sel = null; renderPanel(); refreshOverlay(); }
+   return;
+  }
+  e.preventDefault();
+  svg.setPointerCapture(e.pointerId);
+ });
+ svg.addEventListener('pointermove', e => {
+  if(!drag) return;
+  const p = svgPt(svg, e), dx = p.x - drag.p.x, dy = p.y - drag.p.y, d = drag.d;
+  if(drag.mode === 'move'){
+   let x = Math.round(drag.x + dx); if(Math.abs(x) < 4) x = 0;
+   d.x = x; d.y = Math.round(drag.y + dy);
+  } else {
+   const w = Math.max(5, Math.round(drag.w + dx*2));
+   d.w = w;
+   d.h = d.lock ? r1(w / d.ratio) : Math.max(5, Math.round(drag.h + dy));
+  }
+  refreshOverlay(); fillFields();
+ });
+ const end = () => { if(drag){ drag = null; persist(); renderList(); } };
+ svg.addEventListener('pointerup', end);
+ svg.addEventListener('pointercancel', end);
+}
+
+/* ---------- panel ---------- */
+function renderPanel(){
+ $('#sizeSeg').innerHTML = ORDER.map(k => `<button data-size="${k}" class="${k===S.size?'on':''}">${k}</button>`).join('');
+ $('#sizeMeta').textContent = `${label(S.size)} · Ancho ${sizes[S.size].w} mm · Largo ${sizes[S.size].h} mm`;
+ document.querySelectorAll('#sideSeg button').forEach(b => b.classList.toggle('on', b.dataset.side === S.side));
+ $('#sideName').textContent = S.side === 'front' ? 'Frente' : 'Espalda';
+ $('#swatches').innerHTML = COLORS.map(([n,h]) => `<button class="sw ${h===S.color?'on':''}" data-color="${h}" title="${n}" aria-label="${n}" style="background:${h}"></button>`).join('');
+ $('#colorPick').value = S.color;
+ $('#cCompare').checked = S.compare; $('#cGrid').checked = S.grid; $('#cDims').checked = S.dims;
+ $('#sGuide').value = S.guide; $('#sZoom').value = S.zoom; $('#sZoom').disabled = S.compare;
+ $('#bOther').textContent = S.side === 'front' ? 'Copiar a espalda' : 'Copiar a frente';
+ renderList();
+ const d = selD();
+ $('#selPanel').hidden = !d;
+ if(d){
+  fillFields();
+  const W = sizes[S.size].w, f = Math.min(1, W/530);
+  const P = S.side === 'front'
+   ? [['Centro pecho', 0, 75], ['Pecho izquierdo', Math.round(W*0.2), 60], ['Pecho derecho', -Math.round(W*0.2), 60], ['Pegado al cuello', 0, 25]]
+   : [['Espalda alta', 0, 40], ['Centro espalda', 0, 110], ['Bajo nuca (chico)', 0, 20]];
+  $('#presets').innerHTML = P.map(([t,x,y]) => `<button data-x="${x}" data-y="${Math.round(y*f)}">${t}</button>`).join('') + `<button data-center="1">Centrar</button>`;
+ }
+}
+function renderList(){
+ $('#dlist').innerHTML = list().map(d => `<li data-id="${d.id}" class="${d.id===S.sel?'on':''}"><img src="${d.src}" alt=""><span class="nm">${esc(d.name)}</span><span class="sz">${fmt(d.w)}×${fmt(d.h)}</span></li>`).join('');
+}
+function fillFields(){
+ const d = selD(); if(!d) return;
+ const set = (id, v) => { const el = $(id); if(document.activeElement !== el) el.value = r1(v); };
+ set('#fW', d.w); set('#fH', d.h); set('#fX', d.x); set('#fY', d.y);
+ $('#fLock').checked = d.lock;
+}
+function renderSizeTable(){
+ $('#sizeTable').innerHTML = ORDER.map(k => `<tr><td><b>${label(k)}</b></td><td><input type="number" data-k="${k}" data-f="w" value="${sizes[k].w}"></td><td><input type="number" data-k="${k}" data-f="h" value="${sizes[k].h}"></td></tr>`).join('');
+}
+function renderAll(){ renderPanel(); renderStage(); persist(); }
+
+/* ---------- eventos ---------- */
+$('#sizeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ S.size = b.dataset.size; renderAll(); } });
+$('#sideSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ S.side = b.dataset.side; S.sel = null; renderAll(); } });
+$('#swatches').addEventListener('click', e => { const b = e.target.closest('[data-color]'); if(b){ S.color = b.dataset.color; renderAll(); } });
+$('#colorPick').addEventListener('input', e => { S.color = e.target.value; renderStage(); persist(); document.querySelectorAll('.sw').forEach(b => b.classList.toggle('on', b.dataset.color === S.color)); });
+$('#cCompare').addEventListener('change', e => { S.compare = e.target.checked; renderAll(); });
+$('#cGrid').addEventListener('change', e => { S.grid = e.target.checked; renderAll(); });
+$('#cDims').addEventListener('change', e => { S.dims = e.target.checked; renderAll(); });
+$('#sGuide').addEventListener('change', e => { S.guide = e.target.value; renderAll(); });
+$('#sZoom').addEventListener('change', e => { S.zoom = e.target.value; renderAll(); });
+$('#dlist').addEventListener('click', e => { const li = e.target.closest('li'); if(li){ S.sel = +li.dataset.id; if(S.compare) S.compare = false; renderAll(); } });
+
+function onField(){
+ const d = selD(); if(!d) return;
+ const v = id => parseFloat($(id).value);
+ const id = this.id;
+ if(id === 'fW' && v('#fW') > 0){ d.w = v('#fW'); if(d.lock){ d.h = r1(d.w / d.ratio); $('#fH').value = d.h; } }
+ if(id === 'fH' && v('#fH') > 0){ d.h = v('#fH'); if(d.lock){ d.w = r1(d.h * d.ratio); $('#fW').value = d.w; } }
+ if(id === 'fX' && !isNaN(v('#fX'))) d.x = v('#fX');
+ if(id === 'fY' && !isNaN(v('#fY'))) d.y = v('#fY');
+ refreshOverlay(); renderList(); persist();
+}
+['#fW','#fH','#fX','#fY'].forEach(s => $(s).addEventListener('input', onField));
+$('#fLock').addEventListener('change', e => { const d = selD(); if(!d) return; d.lock = e.target.checked; if(d.lock) d.ratio = d.w / d.h; persist(); });
+$('#presets').addEventListener('click', e => {
+ const b = e.target.closest('button'), d = selD(); if(!b || !d) return;
+ if(b.dataset.center) d.x = 0; else { d.x = +b.dataset.x; d.y = +b.dataset.y; }
+ refreshOverlay(); fillFields(); persist();
+});
+$('#bDel').addEventListener('click', delSel);
+function delSel(){ const i = list().findIndex(d => d.id === S.sel); if(i < 0) return; list().splice(i, 1); S.sel = null; renderAll(); }
+$('#bDup').addEventListener('click', () => { const d = selD(); if(!d) return; const c = Object.assign(clone(d), { id: nextId++, x: d.x + 20, y: d.y + 20 }); list().push(c); S.sel = c.id; renderAll(); });
+$('#bOther').addEventListener('click', () => {
+ const d = selD(); if(!d) return; const other = S.side === 'front' ? 'back' : 'front';
+ const c = Object.assign(clone(d), { id: nextId++ }); S.designs[other].push(c);
+ S.side = other; S.sel = c.id; renderAll();
+});
+
+$('#sizeTable').addEventListener('input', e => {
+ const t = e.target, v = parseFloat(t.value); if(!(v > 100)) return;
+ sizes[t.dataset.k][t.dataset.f] = v; renderPanel(); renderStage(); persist();
+});
+$('#bReset').addEventListener('click', () => { sizes = clone(DEFAULT_SIZES); renderSizeTable(); renderAll(); });
+
+document.addEventListener('keydown', e => {
+ if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+ const d = selD(); if(!d) return;
+ const st = e.shiftKey ? 10 : 1;
+ const mv = { ArrowLeft:[-st,0], ArrowRight:[st,0], ArrowUp:[0,-st], ArrowDown:[0,st] }[e.key];
+ if(mv){ e.preventDefault(); d.x += mv[0]; d.y += mv[1]; refreshOverlay(); fillFields(); persist(); }
+ else if(e.key === 'Delete' || e.key === 'Backspace'){ e.preventDefault(); delSel(); }
+ else if(e.key === 'Escape'){ S.sel = null; renderPanel(); refreshOverlay(); }
+});
+
+/* ---------- carga de imágenes ---------- */
+function addFiles(files){
+ [...files].filter(f => f.type.startsWith('image/')).forEach(f => {
+  const rd = new FileReader();
+  rd.onload = () => {
+   const img = new Image();
+   img.onload = () => {
+    let nw = img.naturalWidth || 300, nh = img.naturalHeight || 300;
+    const ratio = nw / nh, W = sizes[S.size].w, H = sizes[S.size].h, sc = Math.min(1, W/530);
+    let w = Math.min(250, Math.round(W*0.46)), h = r1(w / ratio);
+    const maxH = Math.min(320, Math.round(H*0.45));
+    if(h > maxH){ h = maxH; w = r1(h * ratio); }
+    const d = { id: nextId++, name: f.name, src: rd.result, w, h, x: 0, y: Math.round((S.side === 'front' ? 75 : 40)*sc), lock: true, ratio };
+    list().push(d); S.sel = d.id; S.compare = false; renderAll();
+   };
+   img.src = rd.result;
+  };
+  rd.readAsDataURL(f);
+ });
+}
+$('#file').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+const main = $('#main'), drop = $('#drop'); let dc = 0;
+main.addEventListener('dragenter', e => { if([...e.dataTransfer.types].includes('Files')){ dc++; drop.classList.add('on'); } });
+main.addEventListener('dragleave', () => { dc = Math.max(0, dc-1); if(!dc) drop.classList.remove('on'); });
+main.addEventListener('dragover', e => e.preventDefault());
+main.addEventListener('drop', e => { e.preventDefault(); dc = 0; drop.classList.remove('on'); addFiles(e.dataTransfer.files); });
+document.addEventListener('paste', e => { const fs = [...(e.clipboardData?.files || [])]; if(fs.length) addFiles(fs); });
+
+/* ---------- calibración ---------- */
+const cal = $('#cal');
+function calShow(v){ $('#calBar').style.width = (85.6*v) + 'px'; $('#calVal').textContent = `${v.toFixed(2)} px por mm`; }
+$('#bCal').addEventListener('click', () => { $('#calRange').value = pxPerMm; calShow(pxPerMm); cal.showModal(); });
+$('#calRange').addEventListener('input', e => calShow(parseFloat(e.target.value)));
+$('#calCancel').addEventListener('click', () => cal.close());
+$('#calOk').addEventListener('click', () => { pxPerMm = parseFloat($('#calRange').value); store('pxPerMm', pxPerMm); cal.close(); S.zoom = '1'; renderAll(); });
+
+/* ---------- exportar ---------- */
+$('#bPng').addEventListener('click', () => {
+ const vb = viewBox(), scale = 4;
+ const keys = S.compare ? ORDER : [S.size];
+ const cw = vb[2]*scale, ch = vb[3]*scale, head = S.compare ? 60 : 0;
+ const cv = document.createElement('canvas');
+ cv.width = cw * keys.length; cv.height = ch + head;
+ const ctx = cv.getContext('2d');
+ ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+ let done = 0;
+ keys.forEach((k, i) => {
+  const svg = shirtSVG(k, S.side, { attrs: `width="${cw}" height="${ch}"` });
+  const img = new Image();
+  img.onload = () => {
+   ctx.drawImage(img, i*cw, head, cw, ch);
+   if(S.compare){ ctx.fillStyle = '#222'; ctx.font = 'bold 40px system-ui,Segoe UI,Arial'; ctx.textAlign = 'center'; ctx.fillText(`${label(k)} —${sizes[k].w}×${sizes[k].h} mm`, i*cw + cw/2, 48); }
+   if(++done === keys.length){
+    const a = document.createElement('a');
+    a.download = `remera-${S.compare ? 'talles' : S.size}-${S.side === 'front' ? 'frente' : 'espalda'}.png`;
+    a.href = cv.toDataURL('image/png'); a.click();
+   }
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+ });
+});
+
+/* ---------- inicio ---------- */
+for(const side of ['front','back']) for(const d of S.designs[side]) nextId = Math.max(nextId, d.id + 1);
+renderSizeTable();
+renderAll();
+window.addEventListener('resize', () => { if(S.zoom !== 'fit') return; });
+})();
+</script>
+</body>
+</html>
