@@ -49,6 +49,16 @@ input[type=color]{width:44px;height:30px;border:1px solid var(--line);border-rad
 .presets button{border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
 .presets button:hover{border-color:var(--accent);color:var(--accent)}
 details summary{cursor:pointer;font-weight:600}
+.cuts{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.cuts li{display:flex;align-items:center;gap:8px;font-size:13px}
+.cuts li span{min-width:56px;color:var(--muted)}
+.cuts input{flex:1;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 8px;min-width:0}
+.cuts button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:16px;padding:2px 6px}
+.tiles{margin-top:10px;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.tiles div{display:flex;justify-content:space-between;padding:5px 8px;border-radius:7px;background:var(--soft)}
+.tiles .bad{color:var(--danger);font-weight:600}
+.tiles .ok{color:#2e9d57;font-weight:600}
+.warn{color:var(--danger)!important}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
 th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;padding:4px}
 td{padding:3px}
@@ -114,6 +124,7 @@ dialog h3{margin:0 0 6px}
     <label class="field"><span>Alto (mm)</span><input type="number" id="fH" step="1" min="1"></label>
    </div>
    <label class="check"><input type="checkbox" id="fLock"> Mantener proporción</label>
+   <p class="meta" id="fDpi"></p>
    <div class="grid2" style="margin-top:6px">
     <label class="field"><span>Bajo el cuello (mm)</span><input type="number" id="fY" step="1"></label>
     <label class="field"><span>Desde el centro (mm)</span><input type="number" id="fX" step="1"></label>
@@ -143,6 +154,29 @@ dialog h3{margin:0 0 6px}
     <button class="btn" id="bCal">Calibrar pantalla</button>
     <button class="btn" id="bPng">Descargar PNG</button>
    </div>
+  </section>
+
+  <section>
+   <h2>Impresión por partes <span class="pill" id="pSide">Frente</span></h2>
+   <div class="grid2">
+    <label class="field"><span>Ancho máx. (mm)</span><input type="number" id="pW" min="50" step="1"></label>
+    <label class="field"><span>Largo máx. (mm)</span><input type="number" id="pH" min="50" step="1"></label>
+   </div>
+   <label class="check"><input type="checkbox" id="pShow"> Mostrar cortes sobre la remera</label>
+   <div class="row2"><button class="btn" id="pAuto">Cortes automáticos</button><button class="btn" id="pAdd">+ Agregar corte</button></div>
+   <ul class="cuts" id="cutList"></ul>
+   <div class="tiles" id="tileInfo"></div>
+   <label class="check" style="margin-top:12px"><input type="checkbox" id="pClip"> Recortar a la forma de la remera</label>
+   <div class="grid2" style="margin-top:6px">
+    <label class="field"><span>Sangrado (mm)</span><input type="number" id="pBleed" min="0" step="0.5"></label>
+    <label class="field"><span>Solapamiento (mm)</span><input type="number" id="pOv" min="0" step="0.5"></label>
+   </div>
+   <label class="field"><span>Resolución de salida</span>
+    <select id="pDpi"><option value="150">150 dpi</option><option value="200">200 dpi</option><option value="300">300 dpi</option></select>
+   </label>
+   <div class="row2"><button class="btn primary" id="pExport">Descargar partes (PNG)</button></div>
+   <div class="row2"><button class="btn" id="pGuide">Descargar guía de montaje</button></div>
+   <p class="hint">Cada parte sale en PNG transparente al tamaño real, con los dpi guardados en el archivo, para imprimirla al 100 %. La guía muestra dónde va cada parte, medida desde el centro y desde la costura del cuello. Arrastrá las líneas rojas para que los cortes caigan en zonas oscuras o vacías del diseño.</p>
   </section>
 
   <section>
@@ -214,6 +248,8 @@ if(!sizes || !ORDER.every(k => sizes[k])) sizes = clone(DEFAULT_SIZES);
 const saved = load('state') || {};
 const S = Object.assign({ size:'G', side:'front', color:'#ffffff', designs:{front:[],back:[]}, compare:false, grid:false, dims:true, guide:'none', zoom:'fit' }, saved);
 if(!ORDER.includes(S.size)) S.size = 'G';
+S.print = Object.assign({ maxW:290, maxH:1000, show:true, clip:true, bleed:2, overlap:0, dpi:300 }, saved.print || {});
+S.cuts = Object.assign({ front:[], back:[] }, saved.cuts || {});
 S.sel = null;
 let pxPerMm = load('pxPerMm') || 96/25.4;
 let uid = 0, nextId = Date.now();
@@ -257,7 +293,7 @@ function viewBox(){
 
 /* ---------- dibujo ---------- */
 const ACC = '#2f5bea', DIM = '#7d7d86';
-const TXT = (x, y, s, extra='') => `<text x="${x}" y="${y}" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="${DIM}" ${extra}>${s}</text>`;
+const TXT = (x, y, s, extra='', fs=13) => `<text x="${x}" y="${y}" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="${fs}" text-anchor="middle" fill="${DIM}" ${extra}>${s}</text>`;
 
 function designsMarkup(list, g, side){
  const n = nd(g, side);
@@ -341,9 +377,10 @@ function shirtSVG(k, side, o = {}){
   // barra de escala 10 cm
   const bx = vb[2]/2 - 145, by = vb[1] + vb[3] - 18;
   s += `<g pointer-events="none"><rect x="${bx}" y="${by-5}" width="100" height="5" fill="${DIM}"/><rect x="${bx+50}" y="${by-5}" width="50" height="5" fill="#fff" stroke="${DIM}" stroke-width=".6"/></g>`;
-  s += TXT(bx + 50, by - 10, '10 cm', 'font-size="11"');
+  s += TXT(bx + 50, by - 10, '10 cm', '', 11);
  }
- if(o.interactive) s += `<g class="olayer">${overlayMarkup(g, side)}</g>`;
+ if(o.extra) s += o.extra;
+ if(o.interactive) s += `<g class="olayer">${cutsMarkup(k, side)}${overlayMarkup(g, side)}</g>`;
  s += `</svg>`;
  return s;
 }
@@ -382,7 +419,65 @@ function refreshOverlay(){
   const im = svg.querySelector(`image[data-id="${d.id}"]`);
   if(im){ im.setAttribute('x', d.x - d.w/2); im.setAttribute('y', n + d.y); im.setAttribute('width', d.w); im.setAttribute('height', d.h); }
  }
- svg.querySelector('.olayer').innerHTML = overlayMarkup(g, S.side);
+ svg.querySelector('.olayer').innerHTML = cutsMarkup(S.size, S.side) + overlayMarkup(g, S.side);
+ renderTileInfo();
+}
+
+/* ---------- partes de impresión ---------- */
+function shirtBox(g){ const mx = Math.max(g.p3[0], g.p4[0]); return { x0:-mx, x1:mx, y0:0, y1:g.H + 6 }; }
+function contentBox(k, side){
+ const g = geom(k), n = nd(g, side), L = S.designs[side];
+ if(!L.length) return null;
+ let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+ for(const d of L){ x0 = Math.min(x0, d.x - d.w/2); x1 = Math.max(x1, d.x + d.w/2); y0 = Math.min(y0, n + d.y); y1 = Math.max(y1, n + d.y + d.h); }
+ if(S.print.clip){ const b = shirtBox(g), e = S.print.bleed; x0 = Math.max(x0, b.x0 - e); x1 = Math.min(x1, b.x1 + e); y0 = Math.max(y0, b.y0 - e); y1 = Math.min(y1, b.y1 + e); }
+ return (x1 > x0 && y1 > y0) ? { x0, y0, x1, y1 } : null;
+}
+function computeTiles(k, side){
+ const b = contentBox(k, side); if(!b) return [];
+ const P = S.print, ov = P.overlap/2;
+ const xs = [b.x0, ...S.cuts[side].filter(x => x > b.x0 + 1 && x < b.x1 - 1).sort((a, c) => a - c), b.x1];
+ const Ht = b.y1 - b.y0, rows = Math.max(1, Math.ceil(Ht / (P.maxH - P.overlap))), rh = Ht / rows;
+ const out = [];
+ for(let i = 0; i < xs.length - 1; i++) for(let r = 0; r < rows; r++){
+  out.push({
+   x0: xs[i] - (i > 0 ? ov : 0), x1: xs[i+1] + (i < xs.length - 2 ? ov : 0),
+   y0: b.y0 + r*rh - (r > 0 ? ov : 0), y1: b.y0 + (r+1)*rh + (r < rows - 1 ? ov : 0)
+  });
+ }
+ return out;
+}
+function autoCuts(){
+ const b = contentBox(S.size, S.side), P = S.print;
+ if(!b){ S.cuts[S.side] = []; return; }
+ const w = b.x1 - b.x0, n = Math.max(1, Math.ceil(w / (P.maxW - P.overlap)));
+ S.cuts[S.side] = Array.from({ length: n - 1 }, (_, i) => Math.round((b.x0 + (i+1)*w/n)*2)/2);
+}
+const tileOk = t => (t.x1 - t.x0) <= S.print.maxW + 0.01 && (t.y1 - t.y0) <= S.print.maxH + 0.01;
+function cutsMarkup(k, side){
+ if(!S.print.show) return '';
+ const vb = viewBox(), T = computeTiles(k, side);
+ let s = '';
+ T.forEach((t, i) => {
+  const ok = tileOk(t), col = ok ? '#2e9d57' : '#e0262d';
+  s += `<rect x="${t.x0}" y="${t.y0}" width="${t.x1 - t.x0}" height="${t.y1 - t.y0}" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="2 2" pointer-events="none"/>`;
+  s += `<text x="${(t.x0 + t.x1)/2}" y="${t.y1 - 8}" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="${col}" stroke="#fff" stroke-width="3" paint-order="stroke" pointer-events="none">P${i+1} · ${fmt(t.x1 - t.x0)}×${fmt(t.y1 - t.y0)}</text>`;
+ });
+ S.cuts[side].forEach((x, i) => {
+  s += `<line x1="${x}" y1="${vb[1] + 8}" x2="${x}" y2="${vb[1] + vb[3] - 30}" stroke="#e0262d" stroke-width="1.2" pointer-events="none"/>`;
+  s += `<line class="cut" data-i="${i}" x1="${x}" y1="${vb[1] + 8}" x2="${x}" y2="${vb[1] + vb[3] - 30}" stroke="transparent" stroke-width="10" style="cursor:ew-resize"/>`;
+  s += `<text x="${x}" y="${vb[1] + 22}" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#e0262d" stroke="#fff" stroke-width="3" paint-order="stroke" pointer-events="none">✂ ${fmt(x)}</text>`;
+ });
+ return s;
+}
+function renderCuts(){
+ $('#cutList').innerHTML = S.cuts[S.side].map((x, i) => `<li><span>Corte ${i+1}</span><input type="number" step="0.5" data-i="${i}" value="${r1(x)}"><span style="min-width:auto">mm</span><button data-del="${i}" title="Quitar corte" aria-label="Quitar corte">×</button></li>`).join('');
+ renderTileInfo();
+}
+function renderTileInfo(){
+ const T = computeTiles(S.size, S.side);
+ if(!T.length){ $('#tileInfo').innerHTML = `<p class="hint" style="margin:0">Subí un diseño para calcular las partes.</p>`; return; }
+ $('#tileInfo').innerHTML = T.map((t, i) => { const ok = tileOk(t); return `<div><span>Parte ${i+1} · ${fmt(t.x1 - t.x0)} × ${fmt(t.y1 - t.y0)} mm</span><span class="${ok ? 'ok' : 'bad'}">${ok ? 'entra' : 'no entra'}</span></div>`; }).join('');
 }
 
 let drag = null;
@@ -390,7 +485,9 @@ function svgPt(svg, e){ const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e
 function bindSvg(svg){
  svg.addEventListener('pointerdown', e => {
   const t = e.target, p = svgPt(svg, e);
-  if(t.classList.contains('handle')){
+  if(t.classList.contains('cut')){
+   const i = +t.dataset.i; drag = { mode:'cut', i, p, x:S.cuts[S.side][i] };
+  } else if(t.classList.contains('handle')){
    const d = selD(); drag = { mode:'resize', d, p, w:d.w, h:d.h };
   } else if(t.classList.contains('dimg')){
    const id = +t.dataset.id;
@@ -406,6 +503,12 @@ function bindSvg(svg){
  svg.addEventListener('pointermove', e => {
   if(!drag) return;
   const p = svgPt(svg, e), dx = p.x - drag.p.x, dy = p.y - drag.p.y, d = drag.d;
+  if(drag.mode === 'cut'){
+   S.cuts[S.side][drag.i] = Math.round((drag.x + dx)*2)/2;
+   refreshOverlay();
+   const inp = document.querySelector(`#cutList input[data-i="${drag.i}"]`); if(inp) inp.value = r1(S.cuts[S.side][drag.i]);
+   return;
+  }
   if(drag.mode === 'move'){
    let x = Math.round(drag.x + dx); if(Math.abs(x) < 4) x = 0;
    d.x = x; d.y = Math.round(drag.y + dy);
@@ -433,6 +536,11 @@ function renderPanel(){
  $('#sGuide').value = S.guide; $('#sZoom').value = S.zoom; $('#sZoom').disabled = S.compare;
  $('#bOther').textContent = S.side === 'front' ? 'Copiar a espalda' : 'Copiar a frente';
  renderList();
+ const P = S.print;
+ $('#pSide').textContent = `${label(S.size)} · ${S.side === 'front' ? 'Frente' : 'Espalda'}`;
+ $('#pW').value = P.maxW; $('#pH').value = P.maxH; $('#pShow').checked = P.show; $('#pClip').checked = P.clip;
+ $('#pBleed').value = P.bleed; $('#pOv').value = P.overlap; $('#pDpi').value = String(P.dpi);
+ renderCuts();
  const d = selD();
  $('#selPanel').hidden = !d;
  if(d){
@@ -441,7 +549,7 @@ function renderPanel(){
   const P = S.side === 'front'
    ? [['Centro pecho', 0, 75], ['Pecho izquierdo', Math.round(W*0.2), 60], ['Pecho derecho', -Math.round(W*0.2), 60], ['Pegado al cuello', 0, 25]]
    : [['Espalda alta', 0, 40], ['Centro espalda', 0, 110], ['Bajo nuca (chico)', 0, 20]];
-  $('#presets').innerHTML = P.map(([t,x,y]) => `<button data-x="${x}" data-y="${Math.round(y*f)}">${t}</button>`).join('') + `<button data-center="1">Centrar</button>`;
+  $('#presets').innerHTML = P.map(([t,x,y]) => `<button data-x="${x}" data-y="${Math.round(y*f)}">${t}</button>`).join('') + `<button data-center="1">Centrar</button><button data-cover="1">Cubrir toda la remera</button>`;
  }
 }
 function renderList(){
@@ -452,6 +560,19 @@ function fillFields(){
  const set = (id, v) => { const el = $(id); if(document.activeElement !== el) el.value = r1(v); };
  set('#fW', d.w); set('#fH', d.h); set('#fX', d.x); set('#fY', d.y);
  $('#fLock').checked = d.lock;
+ const el = $('#fDpi');
+ if(!d.nat){ el.textContent = ''; loadImg(d.src).then(im => { d.nat = [im.naturalWidth, im.naturalHeight]; if(selD() === d) fillFields(); }); return; }
+ const dpi = Math.round(Math.min(d.nat[0] / (d.w/25.4), d.nat[1] / (d.h/25.4)));
+ el.textContent = `Resolución a este tamaño: ${dpi} dpi` + (dpi < 150 ? ' (baja: se va a ver pixelado)' : dpi < 220 ? ' (aceptable)' : ' (buena)');
+ el.classList.toggle('warn', dpi < 150);
+}
+const imgCache = new Map();
+function loadImg(src){
+ if(!imgCache.has(src)) imgCache.set(src, rawImg(src).catch(e => { imgCache.delete(src); throw e; }));
+ return imgCache.get(src);
+}
+function rawImg(src){
+ return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('no se pudo cargar la imagen')); im.src = src; });
 }
 function renderSizeTable(){
  $('#sizeTable').innerHTML = ORDER.map(k => `<tr><td><b>${label(k)}</b></td><td><input type="number" data-k="${k}" data-f="w" value="${sizes[k].w}"></td><td><input type="number" data-k="${k}" data-f="h" value="${sizes[k].h}"></td></tr>`).join('');
@@ -484,8 +605,15 @@ function onField(){
 $('#fLock').addEventListener('change', e => { const d = selD(); if(!d) return; d.lock = e.target.checked; if(d.lock) d.ratio = d.w / d.h; persist(); });
 $('#presets').addEventListener('click', e => {
  const b = e.target.closest('button'), d = selD(); if(!b || !d) return;
- if(b.dataset.center) d.x = 0; else { d.x = +b.dataset.x; d.y = +b.dataset.y; }
- refreshOverlay(); fillFields(); persist();
+ if(b.dataset.cover){
+  const g = geom(S.size), bx = shirtBox(g), e = S.print.bleed;
+  const W = bx.x1 - bx.x0 + 2*e, H = bx.y1 - bx.y0 + 2*e;
+  // cubre ancho y largo completos manteniendo proporción (o estira si está destrabada)
+  if(d.lock){ d.w = r1(Math.max(W, H*d.ratio)); d.h = r1(d.w / d.ratio); } else { d.w = r1(W); d.h = r1(H); }
+  d.x = 0; d.y = r1(-nd(g, S.side) - e);
+ }
+ else if(b.dataset.center) d.x = 0; else { d.x = +b.dataset.x; d.y = +b.dataset.y; }
+ refreshOverlay(); fillFields(); renderList(); persist();
 });
 $('#bDel').addEventListener('click', delSel);
 function delSel(){ const i = list().findIndex(d => d.id === S.sel); if(i < 0) return; list().splice(i, 1); S.sel = null; renderAll(); }
@@ -524,7 +652,7 @@ function addFiles(files){
     let w = Math.min(250, Math.round(W*0.46)), h = r1(w / ratio);
     const maxH = Math.min(320, Math.round(H*0.45));
     if(h > maxH){ h = maxH; w = r1(h * ratio); }
-    const d = { id: nextId++, name: f.name, src: rd.result, w, h, x: 0, y: Math.round((S.side === 'front' ? 75 : 40)*sc), lock: true, ratio };
+    const d = { id: nextId++, name: f.name, src: rd.result, w, h, x: 0, y: Math.round((S.side === 'front' ? 75 : 40)*sc), lock: true, ratio, nat: [nw, nh] };
     list().push(d); S.sel = d.id; S.compare = false; renderAll();
    };
    img.src = rd.result;
@@ -572,6 +700,147 @@ $('#bPng').addEventListener('click', () => {
   };
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
  });
+});
+
+/* ---------- panel de impresión ---------- */
+function onPrint(){
+ const P = S.print, num = id => parseFloat($(id).value);
+ if(num('#pW') >= 50) P.maxW = num('#pW');
+ if(num('#pH') >= 50) P.maxH = num('#pH');
+ if(num('#pBleed') >= 0) P.bleed = num('#pBleed');
+ if(num('#pOv') >= 0) P.overlap = num('#pOv');
+ P.show = $('#pShow').checked; P.clip = $('#pClip').checked; P.dpi = +$('#pDpi').value;
+ refreshOverlay(); persist();
+}
+['#pW','#pH','#pBleed','#pOv'].forEach(s => $(s).addEventListener('input', onPrint));
+['#pShow','#pClip','#pDpi'].forEach(s => $(s).addEventListener('change', onPrint));
+$('#pAuto').addEventListener('click', () => { autoCuts(); renderCuts(); refreshOverlay(); persist(); });
+$('#pAdd').addEventListener('click', () => {
+ const C = S.cuts[S.side], b = contentBox(S.size, S.side);
+ const xs = b ? [b.x0, ...C.slice().sort((a, c) => a - c), b.x1] : [-100, 100];
+ let best = 0; for(let i = 1; i < xs.length - 1; i++) if(xs[i+1] - xs[i] > xs[best+1] - xs[best]) best = i;
+ C.push(Math.round((xs[best] + xs[best+1])));  // en el medio del tramo más ancho
+ renderCuts(); refreshOverlay(); persist();
+});
+$('#cutList').addEventListener('input', e => { const i = e.target.dataset.i; const v = parseFloat(e.target.value); if(i !== undefined && !isNaN(v)){ S.cuts[S.side][+i] = v; refreshOverlay(); persist(); } });
+$('#cutList').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if(b){ S.cuts[S.side].splice(+b.dataset.del, 1); renderCuts(); refreshOverlay(); persist(); } });
+
+/* ---------- exportar partes ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b){ let c = 0xffffffff; for(let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+// Inserta el bloque pHYs para que el PNG se abra con los dpi correctos (tamaño real al imprimir)
+async function pngWithDpi(blob, dpi){
+ const a = new Uint8Array(await blob.arrayBuffer()), ppm = Math.round(dpi / 0.0254);
+ const ch = new Uint8Array(21), dv = new DataView(ch.buffer);
+ dv.setUint32(0, 9); ch.set([112,72,89,115], 4); dv.setUint32(8, ppm); dv.setUint32(12, ppm); ch[16] = 1;
+ dv.setUint32(17, crc32(ch.subarray(4, 17)));
+ const out = new Uint8Array(a.length + 21);
+ out.set(a.subarray(0, 33)); out.set(ch, 33); out.set(a.subarray(33), 54);
+ return new Blob([out], { type:'image/png' });
+}
+function download(blob, name){
+ const u = URL.createObjectURL(blob), a = document.createElement('a');
+ a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+ setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function renderTile(t, ppm, ctxInfo){
+ const { list, imgs, path, n } = ctxInfo, P = S.print;
+ const W = Math.max(1, Math.round((t.x1 - t.x0)*ppm)), H = Math.max(1, Math.round((t.y1 - t.y0)*ppm));
+ const c = document.createElement('canvas'); c.width = W; c.height = H;
+ const x = c.getContext('2d');
+ x.imageSmoothingQuality = 'high';
+ x.setTransform(ppm, 0, 0, ppm, -t.x0*ppm, -t.y0*ppm);
+ list.forEach((d, j) => x.drawImage(imgs[j], d.x - d.w/2, n + d.y, d.w, d.h));
+ if(P.clip){
+  const m = document.createElement('canvas'); m.width = W; m.height = H;
+  const mx = m.getContext('2d');
+  mx.setTransform(ppm, 0, 0, ppm, -t.x0*ppm, -t.y0*ppm);
+  mx.fillStyle = '#000'; mx.fill(path);
+  if(P.bleed > 0){ mx.strokeStyle = '#000'; mx.lineWidth = P.bleed*2; mx.lineJoin = 'round'; mx.stroke(path); }
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.globalCompositeOperation = 'destination-in';
+  x.drawImage(m, 0, 0);
+  m.width = m.height = 0;
+ }
+ return c;
+}
+// Calcula las partes finales: recorta cada una al área que realmente tiene tinta
+async function finalTiles(k, side){
+ const g = geom(k), list = S.designs[side];
+ const info = { list, imgs: await Promise.all(list.map(d => loadImg(d.src))), path: new Path2D(bodyPath(g, side)), n: nd(g, side) };
+ const out = [];
+ for(const t of computeTiles(k, side)){
+  const q = 2, c = renderTile(t, q, info), D = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+  for(let y = 0; y < c.height; y++) for(let x = 0; x < c.width; x++) if(D[(y*c.width + x)*4 + 3] > 6){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; }
+  if(x1 < 0) continue;
+  out.push({
+   x0: Math.max(t.x0, t.x0 + x0/q - 1), x1: Math.min(t.x1, t.x0 + (x1 + 1)/q + 1),
+   y0: Math.max(t.y0, t.y0 + y0/q - 1), y1: Math.min(t.y1, t.y0 + (y1 + 1)/q + 1)
+  });
+ }
+ return { tiles: out, info, g };
+}
+function posText(t, n){
+ const xl = r1(t.x0), yt = r1(t.y0 - n);
+ const h = xl < 0 ? `${fmt(-xl)} mm a la izquierda del centro` : `${fmt(xl)} mm a la derecha del centro`;
+ const v = yt < 0 ? `${fmt(-yt)} mm por encima de la costura del cuello` : `${fmt(yt)} mm por debajo de la costura del cuello`;
+ return `Borde izquierdo: ${h}. Borde superior: ${v}.`;
+}
+const sideTxt = () => S.side === 'front' ? 'frente' : 'espalda';
+
+$('#pExport').addEventListener('click', async e => {
+ const btn = e.currentTarget, old = btn.textContent;
+ if(!S.designs[S.side].length){ alert('Primero subí un diseño en este lado de la remera.'); return; }
+ const bad = computeTiles(S.size, S.side).filter(t => !tileOk(t));
+ if(bad.length && !confirm(`Hay ${bad.length} parte(s) más grandes que ${S.print.maxW} × ${S.print.maxH} mm. ¿Descargar igual?`)) return;
+ btn.disabled = true;
+ try{
+  btn.textContent = 'Calculando…';
+  const { tiles, info } = await finalTiles(S.size, S.side), ppm = S.print.dpi / 25.4;
+  for(let i = 0; i < tiles.length; i++){
+   btn.textContent = `Generando parte ${i+1} de ${tiles.length}…`;
+   await wait(30);
+   const t = tiles[i], c = renderTile(t, ppm, info);
+   const blob = await pngWithDpi(await new Promise(r => c.toBlob(r, 'image/png')), S.print.dpi);
+   c.width = c.height = 0;
+   download(blob, `remera-${label(S.size).replace(' ', '')}-${sideTxt()}-parte${i+1}-${Math.round(t.x1 - t.x0)}x${Math.round(t.y1 - t.y0)}mm.png`);
+   await wait(500);
+  }
+ } catch(err){ alert('No se pudieron generar las partes: ' + err.message); }
+ btn.disabled = false; btn.textContent = old;
+});
+
+$('#pGuide').addEventListener('click', async () => {
+ if(!S.designs[S.side].length){ alert('Primero subí un diseño en este lado de la remera.'); return; }
+ const { tiles, g } = await finalTiles(S.size, S.side), n = nd(g, S.side);
+ const extra = tiles.map((t, i) => `<rect x="${t.x0}" y="${t.y0}" width="${t.x1 - t.x0}" height="${t.y1 - t.y0}" fill="rgba(224,38,45,.07)" stroke="#e0262d" stroke-width="1.5"/>
+  <text x="${(t.x0 + t.x1)/2}" y="${(t.y0 + t.y1)/2}" font-family="Arial,sans-serif" font-size="46" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#e0262d" stroke="#fff" stroke-width="5" paint-order="stroke">${i+1}</text>`).join('')
+  + `<line x1="0" y1="${n}" x2="0" y2="${g.H}" stroke="#2f5bea" stroke-width="1" stroke-dasharray="6 4"/>`;
+ const vb = viewBox(), sc = 3, cw = vb[2]*sc, ch = vb[3]*sc;
+ const svg = shirtSVG(S.size, S.side, { attrs:`width="${cw}" height="${ch}"`, extra });
+ let img;
+ try{ img = await rawImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); }
+ catch(err){ alert('No se pudo generar la guía: ' + err.message); return; }
+ const f = cw / 1100, F = px => Math.round(px*f) + 'px Arial', M = Math.round(40*f);
+ const lines = tiles.length*2 + 3, lh = Math.round(30*f), head = Math.round(80*f);
+ const cv = document.createElement('canvas'); cv.width = cw; cv.height = head + ch + lines*lh + M;
+ const x = cv.getContext('2d');
+ x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+ x.fillStyle = '#111'; x.font = 'bold ' + F(30); x.fillText(`Guía de montaje — ${label(S.size)} — ${sideTxt()}`, M, Math.round(42*f));
+ x.font = F(16); x.fillStyle = '#555'; x.fillText(`Remera ${sizes[S.size].w} × ${sizes[S.size].h} mm · Línea azul: centro de la remera · Medidas con la remera apoyada plana`, M, Math.round(68*f));
+ x.drawImage(img, 0, head, cw, ch);
+ let y = head + ch + Math.round(20*f);
+ tiles.forEach((t, i) => {
+  x.fillStyle = '#e0262d'; x.font = 'bold ' + F(20); x.fillText(`Parte ${i+1}: ${fmt(t.x1 - t.x0)} × ${fmt(t.y1 - t.y0)} mm`, M, y); y += lh;
+  x.fillStyle = '#222'; x.font = F(16); x.fillText(posText(t, n), M + Math.round(16*f), y); y += lh;
+ });
+ x.fillStyle = '#555'; x.font = 'italic ' + F(15);
+ x.fillText('Consejo: planchá primero la parte central, marcá el centro con una regla y ubicá las siguientes tocando el borde de la anterior.', M, y + Math.round(8*f));
+ const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+ download(blob, `guia-montaje-${label(S.size).replace(' ', '')}-${sideTxt()}.png`);
 });
 
 /* ---------- inicio ---------- */
