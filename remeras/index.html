@@ -166,7 +166,7 @@ dialog h3{margin:0 0 6px}
    <div class="row2"><button class="btn" id="pAuto">Cortes automáticos</button><button class="btn" id="pAdd">+ Agregar corte</button></div>
    <ul class="cuts" id="cutList"></ul>
    <div class="tiles" id="tileInfo"></div>
-   <label class="check" style="margin-top:12px"><input type="checkbox" id="pClip"> Recortar a la forma de la remera</label>
+   <label class="check" style="margin-top:12px"><input type="checkbox" id="pClip"> Recortar a la forma de la remera (sin sobrante)</label>
    <div class="grid2" style="margin-top:6px">
     <label class="field"><span>Sangrado (mm)</span><input type="number" id="pBleed" min="0" step="0.5"></label>
     <label class="field"><span>Solapamiento (mm)</span><input type="number" id="pOv" min="0" step="0.5"></label>
@@ -176,7 +176,7 @@ dialog h3{margin:0 0 6px}
    </label>
    <div class="row2"><button class="btn primary" id="pExport">Descargar partes (PNG)</button></div>
    <div class="row2"><button class="btn" id="pGuide">Descargar guía de montaje</button></div>
-   <p class="hint">Cada parte sale en PNG transparente al tamaño real, con los dpi guardados en el archivo, para imprimirla al 100 %. La guía muestra dónde va cada parte, medida desde el centro y desde la costura del cuello. Arrastrá las líneas rojas para que los cortes caigan en zonas oscuras o vacías del diseño.</p>
+   <p class="hint">Lo que el diseño tenga fuera de la remera se suma a las partes de los bordes, hasta el tamaño máximo de impresión, para que tengas margen al planchar. Cada parte sale en PNG transparente al tamaño real, con los dpi guardados en el archivo, para imprimirla al 100 %. La guía muestra dónde va cada parte, medida desde el centro y desde la costura del cuello. Arrastrá las líneas rojas para que los cortes caigan en zonas oscuras o vacías del diseño.</p>
   </section>
 
   <section>
@@ -248,7 +248,7 @@ if(!sizes || !ORDER.every(k => sizes[k])) sizes = clone(DEFAULT_SIZES);
 const saved = load('state') || {};
 const S = Object.assign({ size:'G', side:'front', color:'#ffffff', designs:{front:[],back:[]}, compare:false, grid:false, dims:true, guide:'none', zoom:'fit' }, saved);
 if(!ORDER.includes(S.size)) S.size = 'G';
-S.print = Object.assign({ maxW:290, maxH:1000, show:true, clip:true, bleed:2, overlap:0, dpi:300 }, saved.print || {});
+S.print = Object.assign({ maxW:290, maxH:1000, show:true, clipShape:false, bleed:2, overlap:0, dpi:300 }, saved.print || {});
 S.cuts = Object.assign({ front:[], back:[] }, saved.cuts || {});
 S.sel = null;
 let pxPerMm = load('pxPerMm') || 96/25.4;
@@ -425,25 +425,48 @@ function refreshOverlay(){
 
 /* ---------- partes de impresión ---------- */
 function shirtBox(g){ const mx = Math.max(g.p3[0], g.p4[0]); return { x0:-mx, x1:mx, y0:0, y1:g.H + 6 }; }
-function contentBox(k, side){
+// Rectángulo que ocupan todos los diseños (incluye lo que sale fuera de la remera)
+function designBox(k, side){
  const g = geom(k), n = nd(g, side), L = S.designs[side];
  if(!L.length) return null;
  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
  for(const d of L){ x0 = Math.min(x0, d.x - d.w/2); x1 = Math.max(x1, d.x + d.w/2); y0 = Math.min(y0, n + d.y); y1 = Math.max(y1, n + d.y + d.h); }
- if(S.print.clip){ const b = shirtBox(g), e = S.print.bleed; x0 = Math.max(x0, b.x0 - e); x1 = Math.min(x1, b.x1 + e); y0 = Math.max(y0, b.y0 - e); y1 = Math.min(y1, b.y1 + e); }
+ return { x0, y0, x1, y1 };
+}
+// La parte del diseño que cae sobre la remera: define cuántas partes hacen falta
+function contentBox(k, side){
+ const d = designBox(k, side); if(!d) return null;
+ const b = shirtBox(geom(k)), e = S.print.bleed;
+ const x0 = Math.max(d.x0, b.x0 - e), x1 = Math.min(d.x1, b.x1 + e), y0 = Math.max(d.y0, b.y0 - e), y1 = Math.min(d.y1, b.y1 + e);
  return (x1 > x0 && y1 > y0) ? { x0, y0, x1, y1 } : null;
+}
+// Agranda [a,b] hacia afuera usando lo que sobra del diseño (lo [lo,hi]) sin pasar el máximo
+function grow(a, b, lo, hi, max, canLo, canHi){
+ let extra = Math.max(0, max - (b - a));
+ const takeLo = side => { const t = Math.min(side, Math.max(0, a - lo)); a -= t; extra -= t; };
+ const takeHi = side => { const t = Math.min(side, Math.max(0, hi - b)); b += t; extra -= t; };
+ if(canLo && canHi){ takeLo(extra/2); takeHi(extra); takeLo(extra); }
+ else if(canLo) takeLo(extra);
+ else if(canHi) takeHi(extra);
+ return [a, b];
 }
 function computeTiles(k, side){
  const b = contentBox(k, side); if(!b) return [];
- const P = S.print, ov = P.overlap/2;
+ const P = S.print, ov = P.overlap/2, D = designBox(k, side);
  const xs = [b.x0, ...S.cuts[side].filter(x => x > b.x0 + 1 && x < b.x1 - 1).sort((a, c) => a - c), b.x1];
  const Ht = b.y1 - b.y0, rows = Math.max(1, Math.ceil(Ht / (P.maxH - P.overlap))), rh = Ht / rows;
- const out = [];
- for(let i = 0; i < xs.length - 1; i++) for(let r = 0; r < rows; r++){
-  out.push({
-   x0: xs[i] - (i > 0 ? ov : 0), x1: xs[i+1] + (i < xs.length - 2 ? ov : 0),
+ const nc = xs.length - 1, out = [];
+ for(let i = 0; i < nc; i++) for(let r = 0; r < rows; r++){
+  let t = {
+   x0: xs[i] - (i > 0 ? ov : 0), x1: xs[i+1] + (i < nc - 1 ? ov : 0),
    y0: b.y0 + r*rh - (r > 0 ? ov : 0), y1: b.y0 + (r+1)*rh + (r < rows - 1 ? ov : 0)
-  });
+  };
+  if(!P.clipShape){
+   // sumar el sobrante del diseño que queda fuera de la remera, hasta el tamaño máximo de impresión
+   [t.x0, t.x1] = grow(t.x0, t.x1, D.x0, D.x1, P.maxW, i === 0, i === nc - 1);
+   [t.y0, t.y1] = grow(t.y0, t.y1, D.y0, D.y1, P.maxH, r === 0, r === rows - 1);
+  }
+  out.push(t);
  }
  return out;
 }
@@ -538,7 +561,7 @@ function renderPanel(){
  renderList();
  const P = S.print;
  $('#pSide').textContent = `${label(S.size)} · ${S.side === 'front' ? 'Frente' : 'Espalda'}`;
- $('#pW').value = P.maxW; $('#pH').value = P.maxH; $('#pShow').checked = P.show; $('#pClip').checked = P.clip;
+ $('#pW').value = P.maxW; $('#pH').value = P.maxH; $('#pShow').checked = P.show; $('#pClip').checked = P.clipShape;
  $('#pBleed').value = P.bleed; $('#pOv').value = P.overlap; $('#pDpi').value = String(P.dpi);
  renderCuts();
  const d = selD();
@@ -709,7 +732,7 @@ function onPrint(){
  if(num('#pH') >= 50) P.maxH = num('#pH');
  if(num('#pBleed') >= 0) P.bleed = num('#pBleed');
  if(num('#pOv') >= 0) P.overlap = num('#pOv');
- P.show = $('#pShow').checked; P.clip = $('#pClip').checked; P.dpi = +$('#pDpi').value;
+ P.show = $('#pShow').checked; P.clipShape = $('#pClip').checked; P.dpi = +$('#pDpi').value;
  refreshOverlay(); persist();
 }
 ['#pW','#pH','#pBleed','#pOv'].forEach(s => $(s).addEventListener('input', onPrint));
@@ -753,7 +776,7 @@ function renderTile(t, ppm, ctxInfo){
  x.imageSmoothingQuality = 'high';
  x.setTransform(ppm, 0, 0, ppm, -t.x0*ppm, -t.y0*ppm);
  list.forEach((d, j) => x.drawImage(imgs[j], d.x - d.w/2, n + d.y, d.w, d.h));
- if(P.clip){
+ if(P.clipShape){
   const m = document.createElement('canvas'); m.width = W; m.height = H;
   const mx = m.getContext('2d');
   mx.setTransform(ppm, 0, 0, ppm, -t.x0*ppm, -t.y0*ppm);
