@@ -67,6 +67,12 @@
   .top h1 img { width: clamp(250px, 40vw, 520px); height: auto; }
   .top p { margin-top: 14px; font-size: clamp(18px, 1.8vw, 22px); font-weight: 600; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 
+  .watch { display: inline-flex; align-items: center; gap: 11px; margin-top: 24px; padding: 12px 22px 12px 17px; background: var(--steel-dark); color: var(--text);
+    border: 2px solid var(--yellow); font: 900 18px/1 var(--display); text-decoration: none; }
+  .watch svg { width: 20px; height: 20px; color: var(--yellow); }
+  .watch:hover { background: var(--yellow); color: var(--ink); }
+  .watch:hover svg { color: inherit; }
+
   /* Placa de metal del juego */
   .plate { border: 18px solid var(--plate); border-image: url("img/panel-grey.webp") 40 fill / 18px stretch; }
 
@@ -118,6 +124,19 @@
   .dl:hover { background: #ffc638; }
   .dl:hover img, .dl:focus-visible img { rotate: 60deg; }
   .dl:focus-visible { outline: none; background: #fff; }
+
+  /* Video */
+  .film { margin-top: clamp(56px, 7vw, 92px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: clamp(28px, 6vw, 88px); align-items: center; }
+  .film p { margin-top: 14px; max-width: 46ch; font-size: 19px; }
+  .player { position: relative; }
+  .player video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #000; }
+  .player button { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: rgba(8, 9, 11, .28); cursor: pointer; display: grid; place-items: center; }
+  .player button[hidden] { display: none; }
+  .player button span { width: 96px; height: 96px; display: grid; place-items: center; background: var(--yellow); color: var(--ink); border-radius: 50%; }
+  .player button svg { width: 46px; height: 46px; translate: 4px 0; }
+  .player button:hover { background: rgba(8, 9, 11, .1); }
+  .player button:hover span { background: #ffc638; }
+  .player button:focus-visible { outline-offset: -4px; }
 
   /* Novedades: sobre el hormigón de la plataforma, con su línea amarilla */
   .news {
@@ -183,6 +202,7 @@
 
   @media (max-width: 960px) {
     .shop, .game { grid-template-columns: minmax(0, 1fr); }
+    .film { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); }
     .about { padding: 4px 4px 8px; }
     .top { background:
       linear-gradient(to bottom, rgba(21, 23, 27, .72), rgba(21, 23, 27, .5) 60%, var(--steel-dark)),
@@ -194,6 +214,7 @@
     .bar nav a.extra { display: none; }
     .shop { padding: 0; }
     .plate { border-width: 12px; border-image-width: 12px; }
+    .film { grid-template-columns: minmax(0, 400px); justify-content: center; }
     .pair, .pair.flip, .trio, .steps { grid-template-columns: minmax(0, 1fr); }
     .pair.flip img { order: 0; }
     .strip { grid-template-columns: minmax(0, 1fr); }
@@ -214,8 +235,9 @@
   <div class="wrap">
     <a href="#inicio" aria-label="ANTENA, volver arriba"><img src="img/logo-icon.webp" alt="" width="168" height="154"></a>
     <nav aria-label="Secciones">
+      <a href="#video" data-watch>Video</a>
       <a href="#novedades">Novedades</a>
-      <a href="#juego">El juego</a>
+      <a href="#juego" class="extra">El juego</a>
       <a href="#instalar" class="extra">Cómo instalarlo</a>
     </nav>
     <a class="go" href="#descargar">Descargar</a>
@@ -226,6 +248,7 @@
   <div class="wrap">
     <h1><img src="img/logo-antena.webp" alt="ANTENA" width="900" height="172"></h1>
     <p>Desarmá una antena gigante, tornillo por tornillo</p>
+    <a class="watch" href="#video" data-watch><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10z"/></svg>Ver el video</a>
   </div>
 </header>
 
@@ -262,6 +285,17 @@
       <p>Windows de 64 bits, 76 MB en un archivo .rar</p>
     </div>
     <a class="dl" data-download><img src="img/bolt-head.webp" alt="" width="142" height="119">Descargar gratis</a>
+  </section>
+
+  <section class="wrap film" id="video" aria-labelledby="t-video">
+    <div>
+      <h2 id="t-video">Le pusimos cachetadas al juego</h2>
+      <p>Dos amigos, una plataforma en medio del mar y ningún motivo para pegarse. Dura once segundos y va con sonido.</p>
+    </div>
+    <div class="plate player">
+      <video id="film" src="video/cachetadas.mp4" poster="img/video-cachetadas.webp" width="720" height="1280" controls playsinline preload="none" aria-label="Video: dos personajes de ANTENA se dan cachetadas por turnos mientras, abajo, un meme lo comenta"></video>
+      <button id="play" aria-label="Reproducir el video"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10z"/></svg></span></button>
+    </div>
   </section>
 
   <section class="news" id="novedades" aria-labelledby="t-news">
@@ -391,6 +425,14 @@
   const DRIVE_ID = "136ActDt3c4MZQdooEIq46qEFXgpq04L8";
   for (const a of document.querySelectorAll("[data-download]")) a.href = `https://drive.google.com/uc?export=download&id=${DRIVE_ID}`;
   for (const a of document.querySelectorAll("[data-drive]")) { a.href = `https://drive.google.com/file/d/${DRIVE_ID}/view`; a.target = "_blank"; a.rel = "noopener"; }
+
+  // Video: el botón grande lo arranca y se va; "Ver el video" y "Video" bajan hasta él y también lo arrancan.
+  const film = document.getElementById("film"), play = document.getElementById("play");
+  const start = () => film.play().catch(() => {});
+  play.onclick = () => { start(); film.focus({ preventScroll: true }); };
+  film.addEventListener("play", () => { play.hidden = true; });
+  film.addEventListener("ended", () => { play.hidden = false; });
+  for (const a of document.querySelectorAll("[data-watch]")) a.addEventListener("click", start);
 
   // Capturas: [archivo en img/, texto]
   const SHOTS = [
