@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANTENA: desarmá una antena gigante, tornillo por tornillo</title>
+<meta name="description" content="Una antena de 100 metros en medio del mar, 11.212 tornillos y hasta cuatro amigos con llaves inglesas. Descarga gratuita para Windows.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ANTENA">
+<meta property="og:description" content="Desarmá una antena gigante, tornillo por tornillo. Solo o con hasta tres amigos en línea.">
+<meta property="og:url" content="https://sralan.github.io/gameweb/antena/">
+<meta property="og:image" content="https://sralan.github.io/gameweb/antena/img/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15171b">
+<link rel="icon" href="img/icono.png">
+<style>
+  /* Colores tomados del menú y de la plataforma del juego */
+  :root {
+    --yellow: #ffb400;
+    --yellow-soft: #f7c544;
+    --steel: #2a2e35;
+    --steel-dark: #15171b;
+    --plate: #23292d;
+    --edge: #5d6068;
+    --text: #edeadf;
+    --dim: #b3b0a7;
+    --concrete: #bdb7ac;
+    --ink: #1d1a16;
+    --ink-dim: #4a453d;
+    --red: #b3301c;
+    --max: 1200px;
+    --display: "Segoe UI Black", "Arial Black", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --body: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--steel-dark); color: var(--text); font: 17px/1.6 var(--body); }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--yellow-soft); }
+  h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; padding: 0; }
+  h2, h3 { font-family: var(--display); font-weight: 900; line-height: 1.12; text-wrap: balance; }
+  h2 { font-size: clamp(28px, 3.6vw, 42px); }
+  h3 { font-size: clamp(21px, 2.1vw, 27px); }
+  p { text-wrap: pretty; }
+  .wrap { width: min(100% - 32px, var(--max)); margin-inline: auto; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+  /* Barra de arriba */
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--steel-dark); border-bottom: 1px solid #33383f; }
+  .bar .wrap { display: flex; align-items: center; gap: 26px; min-height: 58px; }
+  .bar img { width: 40px; height: auto; }
+  .bar nav { display: flex; gap: 26px; margin-right: auto; }
+  .bar a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 16px; white-space: nowrap; }
+  .bar nav a { padding: 8px 0; border-bottom: 2px solid transparent; }
+  .bar nav a:hover { border-color: var(--yellow); }
+  .bar .go { background: var(--yellow); color: var(--ink); font-weight: 800; padding: 8px 18px; }
+  .bar .go:hover { background: #ffc638; }
+
+  /* Encabezado: como el menú del juego, logo a la izquierda y la antena a la derecha */
+  .top {
+    background:
+      linear-gradient(to bottom, transparent 60%, var(--steel-dark)),
+      linear-gradient(to right, rgba(21, 23, 27, .92), rgba(21, 23, 27, .55) 34%, transparent 58%),
+      url("img/cabecera.webp") 50% 22% / cover;
+    padding: clamp(38px, 6vw, 84px) 0 clamp(84px, 10vw, 150px);
+  }
+  .top h1 img { width: clamp(250px, 40vw, 520px); height: auto; }
+  .top p { margin-top: 14px; font-size: clamp(18px, 1.8vw, 22px); font-weight: 600; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+
+  /* Placa de metal del juego */
+  .plate { border: 18px solid var(--plate); border-image: url("img/panel-grey.webp") 40 fill / 18px stretch; }
+
+  /* Escaparate */
+  .shop { margin-top: clamp(-104px, -7vw, -60px); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; padding: 8px; }
+  .shop > div { min-width: 0; }
+  .view { position: relative; background: #0b0c0e; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .track button { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; border: 0; padding: 0; background: none; cursor: zoom-in; }
+  .track button:focus-visible { outline-offset: -4px; }
+  .track img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .arrow {
+    position: absolute; top: 50%; translate: 0 -50%; width: 46px; height: 66px; border: 0; cursor: pointer;
+    background: rgba(21, 23, 27, .78); color: var(--yellow); display: grid; place-items: center;
+  }
+  .arrow:hover { background: var(--steel-dark); }
+  .arrow svg { width: 24px; height: 24px; }
+  .arrow.prev { left: 0; }
+  .arrow.next { right: 0; }
+  .say { display: flex; justify-content: space-between; gap: 16px; padding: 10px 2px; font-size: 16px; min-height: 48px; }
+  .say span:last-child { color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .minis { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 10px; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
+  .minis button { flex: 0 0 116px; padding: 0; border: 3px solid transparent; background: none; cursor: pointer; }
+  .minis img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: brightness(.62); }
+  .minis button:hover img { filter: brightness(.9); }
+  .minis button[aria-current="true"] { border-color: var(--yellow); }
+  .minis button[aria-current="true"] img { filter: none; }
+
+  .about { display: flex; flex-direction: column; gap: 18px; }
+  .about > p { font-size: 16.5px; }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 7px 16px; font-size: 15.5px; border-top: 1px solid #434950; padding-top: 16px; }
+  .facts dt { color: var(--dim); }
+  .facts dd { font-weight: 600; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; }
+  .tags li { background: #1f4e93; color: #e6efff; font-size: 14.5px; font-weight: 600; padding: 3px 10px; }
+
+  /* Descarga */
+  .get { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap; margin: 26px auto 0;
+    border: 34px solid var(--plate); border-image: url("img/plate-yellow.webp") 80 fill / 38px stretch; padding: 0 12px; }
+  .get h2 { font-size: clamp(23px, 2.5vw, 31px); }
+  .get p { color: var(--dim); font-size: 16px; margin-top: 4px; }
+  .dl {
+    display: inline-flex; align-items: center; gap: 14px; background: var(--yellow); color: var(--ink); text-decoration: none;
+    font: 900 21px/1 var(--display); padding: 13px 28px 13px 16px; box-shadow: inset 0 -4px 0 #c98200;
+    clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  }
+  .dl img { width: 42px; height: auto; transition: rotate .35s cubic-bezier(.3, 1.5, .6, 1); }
+  .dl:hover { background: #ffc638; }
+  .dl:hover img, .dl:focus-visible img { rotate: 60deg; }
+  .dl:focus-visible { outline: none; background: #fff; }
+
+  /* Novedades: sobre el hormigón de la plataforma, con su línea amarilla */
+  .news {
+    margin-top: clamp(64px, 8vw, 104px); padding: clamp(56px, 7vw, 92px) 0 clamp(64px, 8vw, 104px); color: var(--ink);
+    border-top: 12px solid var(--yellow);
+    background:
+      linear-gradient(rgba(29, 26, 22, .16) 0 0) calc(50% - var(--max) / 2 - 34px) 0 / 2px 100% no-repeat,
+      linear-gradient(rgba(29, 26, 22, .16) 0 0) calc(50% + var(--max) / 2 + 34px) 0 / 2px 100% no-repeat,
+      var(--concrete);
+  }
+  .news .lead { max-width: 60ch; margin-top: 12px; font-size: 19px; color: var(--ink-dim); }
+  .news article p { margin-top: 10px; max-width: 58ch; }
+  .news img { width: 100%; object-fit: cover; border: 4px solid var(--ink); }
+  .fall { margin-top: 44px; }
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+  .strip img { aspect-ratio: 16 / 9; }
+  .strip figcaption { font-weight: 700; margin-top: 8px; }
+  .pair { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 4vw, 52px); align-items: center; margin-top: clamp(48px, 6vw, 76px); }
+  .pair.flip { grid-template-columns: 5fr 7fr; }
+  .pair.flip img { order: 2; }
+  .pair img { aspect-ratio: 16 / 9; }
+  .odds { list-style: none; display: flex; gap: 10px; margin-top: 18px; }
+  .odds li { font: 900 25px/1 var(--display); color: #fff; padding: 11px 18px; border: 3px solid var(--ink); }
+  .odds li:nth-child(1) { background: #1f7a2a; }
+  .odds li:nth-child(2) { background: #1f5fae; }
+  .odds li:nth-child(3) { background: #a3157a; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 34px); margin-top: clamp(48px, 6vw, 76px); }
+  .trio img { aspect-ratio: 16 / 10; margin-bottom: 16px; }
+
+  /* El juego */
+  .game { padding: clamp(64px, 8vw, 104px) 0; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(32px, 5vw, 64px); align-items: start; }
+  .game .story > p { margin-top: 14px; max-width: 64ch; }
+  .game .story h3 { margin-top: 42px; }
+  .game .story img { margin-top: 20px; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+  .side { display: grid; gap: 22px; }
+  .side h3 { font-size: 20px; color: var(--yellow-soft); margin-bottom: 12px; }
+  .bolts { list-style: none; display: grid; gap: 9px; font-size: 16px; }
+  .bolts li { display: grid; grid-template-columns: 24px 1fr; gap: 11px; align-items: start; }
+  .bolts li::before { content: ""; height: 21px; margin-top: 3px; background: url("img/bolt-head.webp") center / contain no-repeat; }
+  .keys { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  .keys th, .keys td { text-align: left; font-weight: 400; padding: 7px 0; border-bottom: 1px solid #3a4046; vertical-align: top; }
+  .keys th { color: var(--dim); padding-right: 14px; }
+  .keys tr:last-child > * { border-bottom: 0; }
+  kbd { font: 700 14px/1 var(--body); display: inline-block; background: #0f1113; border: 1px solid var(--edge); padding: 4px 7px; margin: 1px 0; }
+
+  /* Instalar */
+  .install { background: #143a63; padding: clamp(56px, 7vw, 92px) 0; }
+  .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(22px, 4vw, 48px); margin: 30px 0 34px; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 58px; height: 49px; margin-bottom: 12px; color: var(--ink);
+    font: 900 22px/1 var(--display); background: url("img/bolt-head.webp") center / contain no-repeat; }
+  .steps strong { display: block; font-size: 19px; }
+  .steps p, .needs { color: #d3e0ee; }
+  .needs { max-width: 72ch; margin-bottom: 30px; }
+  .install .get { margin: 0; }
+
+  footer { padding: 30px 0 40px; color: var(--dim); font-size: 15px; }
+
+  /* Imagen ampliada */
+  dialog { border: 0; padding: 0; background: none; max-width: 96vw; max-height: 94vh; }
+  dialog::backdrop { background: rgba(8, 9, 11, .92); }
+  dialog img { max-width: 96vw; max-height: 94vh; cursor: zoom-out; }
+
+  @media (max-width: 960px) {
+    .shop, .game { grid-template-columns: minmax(0, 1fr); }
+    .about { padding: 4px 4px 8px; }
+    .top { background:
+      linear-gradient(to bottom, rgba(21, 23, 27, .72), rgba(21, 23, 27, .5) 60%, var(--steel-dark)),
+      url("img/cabecera.webp") 62% 22% / cover; }
+  }
+  @media (max-width: 760px) {
+    .bar .wrap { gap: 16px; }
+    .bar nav { gap: 16px; }
+    .bar nav a.extra { display: none; }
+    .shop { padding: 0; }
+    .plate { border-width: 12px; border-image-width: 12px; }
+    .pair, .pair.flip, .trio, .steps { grid-template-columns: minmax(0, 1fr); }
+    .pair.flip img { order: 0; }
+    .strip { grid-template-columns: minmax(0, 1fr); }
+    .arrow { width: 38px; height: 54px; }
+    .minis button { flex-basis: 92px; }
+    .get { border-width: 28px; border-image-width: 32px; padding: 0; }
+    .get .dl { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .dl img { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <a href="#inicio" aria-label="ANTENA, volver arriba"><img src="img/logo-icon.webp" alt="" width="168" height="154"></a>
+    <nav aria-label="Secciones">
+      <a href="#novedades">Novedades</a>
+      <a href="#juego">El juego</a>
+      <a href="#instalar" class="extra">Cómo instalarlo</a>
+    </nav>
+    <a class="go" href="#descargar">Descargar</a>
+  </div>
+</div>
+
+<header class="top" id="inicio">
+  <div class="wrap">
+    <h1><img src="img/logo-antena.webp" alt="ANTENA" width="900" height="172"></h1>
+    <p>Desarmá una antena gigante, tornillo por tornillo</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap plate shop" aria-label="Capturas y ficha del juego">
+    <div>
+      <div class="view">
+        <div class="track" id="track" tabindex="-1"></div>
+        <button class="arrow prev" id="prev" aria-label="Captura anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M16 3 7 12l9 9"/></svg></button>
+        <button class="arrow next" id="next" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="m8 3 9 9-9 9"/></svg></button>
+      </div>
+      <p class="say"><span id="caption" aria-live="polite"></span><span id="count"></span></p>
+      <div class="minis" id="minis"></div>
+    </div>
+    <div class="about">
+      <p>Te dejaron en una plataforma en medio del mar con una llave inglesa y una antena parabólica de 100 metros. Sacale los tornillos, hacé caer las piezas, vendé la chatarra y comprá mejores herramientas hasta que no quede nada en pie.</p>
+      <dl class="facts">
+        <dt>Versión</dt><dd>1.0, 23 dic 2026</dd>
+        <dt>Precio</dt><dd>Gratis</dd>
+        <dt>Jugadores</dt><dd>1 a 4, en línea</dd>
+        <dt>Sistema</dt><dd>Windows de 64 bits</dd>
+        <dt>Idioma</dt><dd>Español</dd>
+        <dt>Tornillos</dt><dd>11.212</dd>
+      </dl>
+      <ul class="tags" aria-label="Etiquetas">
+        <li>Cooperativo</li><li>Incremental</li><li>Física</li><li>Destrucción</li><li>Escalada</li><li>Primera persona</li><li>Humor</li><li>Chat de voz</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap get" id="descargar" aria-labelledby="t-get">
+    <div>
+      <h2 id="t-get">Descargar ANTENA 1.0</h2>
+      <p>Windows de 64 bits, 76 MB en un archivo .rar</p>
+    </div>
+    <a class="dl" data-download><img src="img/bolt-head.webp" alt="" width="142" height="119">Descargar gratis</a>
+  </section>
+
+  <section class="news" id="novedades" aria-labelledby="t-news">
+    <div class="wrap">
+      <h2 id="t-news">Novedades del 23 de diciembre</h2>
+      <p class="lead">Caerse ahora es un espectáculo, la tragamonedas se volvió loca y a tus amigos les podés pegar un sape.</p>
+
+      <article class="fall">
+        <h3>Muñeco de trapo</h3>
+        <p>Si caés de muy alto o te cae un panel encima, perdés el control: el cuerpo rebota y gira mientras lo mirás desde afuera. Tus amigos ven la misma caída.</p>
+        <div class="strip">
+          <figure><img src="img/tirado-1.webp" alt="El personaje cae de cabeza y se golpea contra una baranda de la torre" loading="lazy" width="960" height="540"><figcaption>Te caés</figcaption></figure>
+          <figure><img src="img/tirado-2.webp" alt="El personaje quedó tirado en el piso de hormigón" loading="lazy" width="960" height="540"><figcaption>Quedás tirado</figcaption></figure>
+          <figure><img src="img/tirado-3.webp" alt="Factura del hospital por 10 dólares: te caíste de muy alto y te trajeron a la base" loading="lazy" width="960" height="540"><figcaption>Pagás el hospital</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="pair">
+        <img src="img/sorpresa.webp" alt="La tragamonedas La Tuerca de Oro da el premio mayor por 10, con monedas volando por todos lados" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Tragamonedas con cadenas</h3>
+          <p>Cada trío te da una tirada gratis, y si vuelve a salir otro se encadena y vale más. Y aunque no salgan tres iguales, te puede tocar una tirada sorpresa.</p>
+          <ul class="odds" aria-label="Multiplicadores de la tirada sorpresa"><li>×2</li><li>×3</li><li>×10</li></ul>
+        </div>
+      </article>
+
+      <article class="pair flip">
+        <img src="img/cachetada.webp" alt="Ana le da una cachetada a Beto sobre la plataforma" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Sapes y cachetadas</h3>
+          <p>Acercate a un amigo y hacé clic. De frente es una cachetada, por atrás es un sape en la nuca. Saca apenas un punto de vida, pero suena hermoso.</p>
+        </div>
+      </article>
+
+      <div class="trio">
+        <article>
+          <img src="img/maleta.webp" alt="La maleta abierta, con opciones de ropa y el personaje de frente" loading="lazy" width="1600" height="900">
+          <h3>Tu maleta</h3>
+          <p>En tu contenedor hay una maleta para elegir camisilla, short, zapatillas y qué tan gordo querés ser. Los demás te ven igual.</p>
+        </article>
+        <article>
+          <img src="img/drones.webp" alt="Drones dejando cajas verdes que brillan cerca de la antena" loading="lazy" width="1140" height="641">
+          <h3>Llaves por dron</h3>
+          <p>Hay cinco llaves y cada una abre tornillos más grandes. Las pedís en la tienda y llegan volando, en una caja que también hay que desatornillar.</p>
+        </article>
+        <article>
+          <img src="img/charla.webp" alt="Dos personajes charlando: el que habla tiene la boca abierta" loading="lazy" width="1120" height="700">
+          <h3>Cuerpo entero y voz</h3>
+          <p>Ahora se ve a todos los jugadores de cuerpo entero. Hay chat de voz, y la boca de cada uno se mueve con lo que dice.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap game" id="juego" aria-labelledby="t-game">
+    <div class="story">
+      <h2 id="t-game">Acerca del juego</h2>
+      <p>Todo lo que ves está atornillado, y todo lo que está atornillado se puede sacar. Cuando una pieza pierde su último tornillo se cae de verdad, golpea lo que tiene abajo y puede arrastrar media antena con ella.</p>
+      <img src="img/plato-desarmado.webp" alt="El plato de la antena a medio desarmar, con paneles cayendo y ganancias en pantalla" loading="lazy" width="1600" height="900">
+
+      <h3>Vendé la chatarra</h3>
+      <p>Cada tornillo paga, y cada pieza se vende por kilo cuando termina de caer. Con esa plata comprás llaves, fuerza, velocidad y suerte.</p>
+      <img src="img/llaves.webp" alt="Las cinco llaves del juego: hierro, acero, cromada, titanio y oro" loading="lazy" width="820" height="461">
+
+      <h3>Trepá con las dos manos</h3>
+      <p>Cada botón del mouse es una mano, y cada mano se cansa por separado. Subí por las vigas, clavá el ganchito de seguridad y no mires para abajo.</p>
+      <img src="img/trepar.webp" alt="Las manos del personaje agarradas a una viga, vistas en primera persona" loading="lazy" width="1600" height="900">
+
+      <h3>Llamá a tus amigos</h3>
+      <p>Creás una sala, pasás un código de cinco letras y listo. Cada uno tiene su contenedor y su llave, pero la plata es de todos, incluida la que alguien pierda en la tragamonedas.</p>
+    </div>
+
+    <div class="side">
+      <section class="plate">
+        <h3>Características</h3>
+        <ul class="bolts">
+          <li>Un jugador</li>
+          <li>Cooperativo en línea, hasta 4</li>
+          <li>Chat de voz</li>
+          <li>Cuatro partidas guardadas</li>
+          <li>Personaje a tu gusto</li>
+          <li>La antena entera se desarma</li>
+        </ul>
+      </section>
+      <section class="plate">
+        <h3>Controles</h3>
+        <table class="keys">
+          <tr><th scope="row">Moverse</th><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+          <tr><th scope="row">Saltar, correr</th><td><kbd>Espacio</kbd> <kbd>Shift</kbd></td></tr>
+          <tr><th scope="row">Agacharse</th><td><kbd>C</kbd></td></tr>
+          <tr><th scope="row">Desatornillar</th><td>Clics sobre el tornillo</td></tr>
+          <tr><th scope="row">Agarrarse</th><td>Mantener clic izquierdo o derecho</td></tr>
+          <tr><th scope="row">Ganchito</th><td><kbd>F</kbd> clavar, <kbd>G</kbd> soltar</td></tr>
+          <tr><th scope="row">Mejoras</th><td><kbd>Tab</kbd></td></tr>
+          <tr><th scope="row">Micrófono</th><td><kbd>V</kbd></td></tr>
+        </table>
+      </section>
+    </div>
+  </section>
+
+  <section class="install" id="instalar" aria-labelledby="t-inst">
+    <div class="wrap">
+      <h2 id="t-inst">Cómo instalarlo</h2>
+      <ol class="steps">
+        <li><strong>Bajá el archivo</strong><p>Son 76 MB y se descarga desde Google Drive.</p></li>
+        <li><strong>Descomprimilo</strong><p>Con WinRAR o 7-Zip. Dejá todos los archivos juntos en la misma carpeta.</p></li>
+        <li><strong>Abrí el juego</strong><p>Si Windows avisa que no lo conoce, tocá «Más información» y después «Ejecutar de todas formas».</p></li>
+      </ol>
+      <p class="needs">Necesitás Windows 10 u 11 de 64 bits y una placa de video compatible con DirectX 12. Para jugar en línea, todos tienen que tener la misma versión.</p>
+      <div class="get">
+        <div>
+          <h2>¿Listo para el primer tornillo?</h2>
+          <p>Si la descarga no arranca, <a data-drive>abrila en Google Drive</a>.</p>
+        </div>
+        <a class="dl" data-download><img src="img/bolt-head.webp" alt="" width="142" height="119">Descargar gratis</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">ANTENA 1.0. Las imágenes son capturas del juego.</div></footer>
+
+<dialog id="zoom" aria-label="Captura ampliada"><img alt=""></dialog>
+
+<script>
+  // Archivo de Google Drive con el juego. Si subís otro archivo, cambiá sólo este identificador.
+  const DRIVE_ID = "136ActDt3c4MZQdooEIq46qEFXgpq04L8";
+  for (const a of document.querySelectorAll("[data-download]")) a.href = `https://drive.google.com/uc?export=download&id=${DRIVE_ID}`;
+  for (const a of document.querySelectorAll("[data-drive]")) { a.href = `https://drive.google.com/file/d/${DRIVE_ID}/view`; a.target = "_blank"; a.rel = "noopener"; }
+
+  // Capturas: [archivo en img/, texto]
+  const SHOTS = [
+    ["antena", "La antena: 100 metros de metal en medio del mar"],
+    ["caida-torre", "Una mala pisada en la torre"],
+    ["premio-mayor", "Premio mayor en La Tuerca de Oro"],
+    ["cachetada", "Ana y Beto resuelven sus diferencias"],
+    ["plato-desarmado", "Panel por panel, el plato se viene abajo"],
+    ["caja", "Hasta la caja de la llave viene atornillada"],
+    ["trepar", "Las dos manos en la viga"],
+    ["maleta", "La maleta: ropa y panza a elección"],
+    ["al-mar", "Caerse al mar también es ir al hospital"],
+    ["mejoras", "La tienda de mejoras"],
+    ["desde-abajo", "Así se ve cuando salís del contenedor"],
+    ["plataforma", "La plataforma, desde el agua"],
+  ];
+  const $ = (id) => document.getElementById(id);
+  const track = $("track"), minis = $("minis"), zoom = $("zoom");
+  let now = -1;
+
+  SHOTS.forEach(([file, text], i) => {
+    const big = document.createElement("button");
+    big.setAttribute("aria-label", `Ampliar: ${text}`);
+    big.innerHTML = `<img src="img/${file}.webp" alt="${text}" width="1600" height="900" ${i ? 'loading="lazy"' : ""}>`;
+    big.onclick = () => { zoom.firstChild.src = `img/${file}.webp`; zoom.firstChild.alt = text; zoom.showModal(); };
+    track.append(big);
+    const mini = document.createElement("button");
+    mini.setAttribute("aria-label", text);
+    mini.innerHTML = `<img src="img/mini-${file}.webp" alt="" width="256" height="144">`;
+    mini.onclick = () => go(i);
+    minis.append(mini);
+  });
+
+  function go(i) {
+    i = (i + SHOTS.length) % SHOTS.length;
+    track.scrollTo({ left: i * track.clientWidth, behavior: "instant" });
+    show(i);
+  }
+  function show(i) {
+    if (i === now) return;
+    now = i;
+    $("caption").textContent = SHOTS[i][1];
+    $("count").textContent = `${i + 1} de ${SHOTS.length}`;
+    [...track.children].forEach((b, k) => { b.tabIndex = k === i ? 0 : -1; });
+    [...minis.children].forEach((b, k) => b.setAttribute("aria-current", k === i));
+    const m = minis.children[i];
+    minis.scrollTo({ left: m.offsetLeft - minis.offsetLeft - (minis.clientWidth - m.clientWidth) / 2, behavior: "instant" });
+  }
+  // Al deslizar con el dedo, el texto y las miniaturas siguen a la captura.
+  track.addEventListener("scroll", () => show(Math.round(track.scrollLeft / track.clientWidth)), { passive: true });
+  addEventListener("resize", () => track.scrollTo({ left: now * track.clientWidth, behavior: "instant" }));
+  $("prev").onclick = () => go(now - 1);
+  $("next").onclick = () => go(now + 1);
+  zoom.onclick = () => zoom.close();
+  document.querySelector(".view").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(now - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(now + 1); }
+  });
+  show(0);
+</script>
+</body>
+</html>
