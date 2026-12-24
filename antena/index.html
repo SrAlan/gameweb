@@ -148,6 +148,8 @@
       var(--concrete);
   }
   .news .lead { max-width: 60ch; margin-top: 12px; font-size: 19px; color: var(--ink-dim); }
+  .news .before { margin-top: clamp(64px, 8vw, 104px); padding-top: clamp(40px, 5vw, 64px); border-top: 4px solid var(--ink); }
+  .news kbd { color: #fff; }
   .news article p { margin-top: 10px; max-width: 58ch; }
   .news img { width: 100%; object-fit: cover; border: 4px solid var(--ink); }
   .fall { margin-top: 44px; }
@@ -300,7 +302,35 @@
 
   <section class="news" id="novedades" aria-labelledby="t-news">
     <div class="wrap">
-      <h2 id="t-news">Novedades del 23 de diciembre</h2>
+      <h2 id="t-news">Novedades del 24 de diciembre</h2>
+      <p class="lead">La cuerda se siente como una cuerda, tu ropa tiene el color que quieras y las cachetadas dejan marca.</p>
+
+      <article class="pair">
+        <img src="img/cuerda.webp" alt="Un jugador de camisilla roja trepa por una cuerda que cuelga de la torre de la antena" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Cuerdas que quedan puestas</h3>
+          <p>Clavá el ganchito y colgate: con la ruedita soltás o recogés cuerda. Si te desenganchás, la cuerda se queda ahí y cualquiera puede treparla, mano sobre mano.</p>
+          <p>Cada jugador puede dejar una a la vez. Para sacarla, mirala y apretá <kbd>G</kbd>.</p>
+        </div>
+      </article>
+
+      <article class="pair flip">
+        <img src="img/colores.webp" alt="Cuatro jugadores en la plataforma, cada uno con camisilla y short de distinto color" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Ropa de colores y barba</h3>
+          <p>En la maleta, tocá el cuadrito de color al lado de la camisilla o del short y elegí el que quieras. También podés dejarte la barba.</p>
+        </div>
+      </article>
+
+      <article class="pair">
+        <img src="img/cara-lastimada.webp" alt="Beto, con los ojos apretados y la boca torcida, después de la cachetada de Ana" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Cara de dolor</h3>
+          <p>Cuando te pegan, te desmayás o te morís, se te nota en la cara. Y todos lo ven.</p>
+        </div>
+      </article>
+
+      <h2 class="before">Novedades del 23 de diciembre</h2>
       <p class="lead">Caerse ahora es un espectáculo, la tragamonedas se volvió loca y a tus amigos les podés pegar un sape.</p>
 
       <article class="fall">
@@ -388,7 +418,9 @@
           <tr><th scope="row">Agacharse</th><td><kbd>C</kbd></td></tr>
           <tr><th scope="row">Desatornillar</th><td>Clics sobre el tornillo</td></tr>
           <tr><th scope="row">Agarrarse</th><td>Mantener clic izquierdo o derecho</td></tr>
-          <tr><th scope="row">Ganchito</th><td><kbd>F</kbd> clavar, <kbd>G</kbd> soltar</td></tr>
+          <tr><th scope="row">Ganchito</th><td><kbd>F</kbd> clavar, <kbd>G</kbd> dejar la cuerda</td></tr>
+          <tr><th scope="row">Cuerda</th><td>Ruedita: soltar o recoger</td></tr>
+          <tr><th scope="row">Trepar una cuerda</th><td>Clic para agarrarla y <kbd>W</kbd></td></tr>
           <tr><th scope="row">Mejoras</th><td><kbd>Tab</kbd></td></tr>
           <tr><th scope="row">Micrófono</th><td><kbd>V</kbd></td></tr>
         </table>
@@ -443,7 +475,9 @@
     ["plato-desarmado", "Panel por panel, el plato se viene abajo"],
     ["caja", "Hasta la caja de la llave viene atornillada"],
     ["trepar", "Las dos manos en la viga"],
-    ["maleta", "La maleta: ropa y panza a elección"],
+    ["cuerda", "Una cuerda puesta sirve para todos"],
+    ["colores", "Cada uno con sus colores"],
+    ["maleta", "La maleta: ropa, colores, barba y panza a elección"],
     ["al-mar", "Caerse al mar también es ir al hospital"],
     ["mejoras", "La tienda de mejoras"],
     ["desde-abajo", "Así se ve cuando salís del contenedor"],
