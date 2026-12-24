@@ -82,8 +82,9 @@
   .view { position: relative; background: #0b0c0e; }
   .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .track::-webkit-scrollbar { display: none; }
-  .track button { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; border: 0; padding: 0; background: none; cursor: zoom-in; }
-  .track button:focus-visible { outline-offset: -4px; }
+  .track > * { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+  .track > button { border: 0; padding: 0; background: none; cursor: zoom-in; }
+  .track > button:focus-visible { outline-offset: -4px; }
   .track img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .arrow {
     position: absolute; top: 50%; translate: 0 -50%; width: 46px; height: 66px; border: 0; cursor: pointer;
@@ -97,6 +98,9 @@
   .say span:last-child { color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .minis { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 10px; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
   .minis button { flex: 0 0 116px; padding: 0; border: 3px solid transparent; background: none; cursor: pointer; }
+  .minis button { position: relative; }
+  .minis .movie::after { content: ""; position: absolute; inset: 0; margin: auto; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%2315171b'/%3E%3C/svg%3E") center / 20px no-repeat; }
   .minis img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: brightness(.62); }
   .minis button:hover img { filter: brightness(.9); }
   .minis button[aria-current="true"] { border-color: var(--yellow); }
@@ -126,15 +130,8 @@
   .dl:focus-visible { outline: none; background: #fff; }
 
   /* Obreros */
-  .crew { margin-top: clamp(56px, 7vw, 92px); }
-  .team { position: relative; }
-  .team img { width: 100%; height: min(56vw, 760px); object-fit: cover; object-position: 50% 58%; }
-  .team .wrap { position: absolute; inset: 0; padding-top: clamp(28px, 3.6vw, 54px); }
-  .team::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to bottom, var(--steel-dark), rgba(21, 23, 27, .5) 20%, transparent 40%, transparent 84%, var(--steel-dark)); }
-  .team .wrap { z-index: 1; }
-  .team h2 { font-size: clamp(34px, 5vw, 62px); }
-  .team p { margin-top: 10px; max-width: 44ch; font-size: clamp(18px, 1.7vw, 21px); font-weight: 600; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+  .crew { padding-bottom: clamp(64px, 8vw, 104px); }
+  .crew .intro { margin-top: 14px; max-width: 62ch; font-size: 19px; }
   .shift { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: clamp(24px, 3vw, 40px); align-items: center; margin-top: clamp(20px, 3vw, 36px); }
   .pick { width: 100%; border-collapse: collapse; font-size: 16px; }
   .pick caption { text-align: left; font: 900 21px/1.2 var(--display); margin-bottom: 10px; }
@@ -187,7 +184,7 @@
       var(--concrete);
   }
   .news .lead { max-width: 60ch; margin-top: 12px; font-size: 19px; color: var(--ink-dim); }
-  .news .lead a { color: var(--ink); font-weight: 700; }
+  .news a { color: var(--ink); font-weight: 700; }
   .news .before { margin-top: clamp(64px, 8vw, 104px); padding-top: clamp(40px, 5vw, 64px); border-top: 4px solid var(--ink); }
   .news kbd { color: #fff; }
   .news article p { margin-top: 10px; max-width: 58ch; }
@@ -261,9 +258,6 @@
     .pair, .pair.flip, .trio, .steps { grid-template-columns: minmax(0, 1fr); }
     .pair.flip img { order: 0; }
     .strip, .acts { grid-template-columns: minmax(0, 1fr); }
-    .team .wrap { position: static; padding-top: 0; padding-bottom: 20px; }
-    .team::after { display: none; }
-    .team img { height: auto; aspect-ratio: 4 / 3; }
     .arrow { width: 38px; height: 54px; }
     .minis button { flex-basis: 92px; }
     .get { border-width: 28px; border-image-width: 32px; padding: 0; }
@@ -281,10 +275,10 @@
   <div class="wrap">
     <a href="#inicio" aria-label="ANTENA, volver arriba"><img src="img/logo-icon.webp" alt="" width="168" height="154"></a>
     <nav aria-label="Secciones">
-      <a href="#obreros">Obreros</a>
+      <a href="#video" data-watch>Video</a>
       <a href="#novedades">Novedades</a>
-      <a href="#video" data-watch class="extra">Video</a>
       <a href="#juego" class="extra">El juego</a>
+      <a href="#obreros" class="extra">Obreros</a>
       <a href="#instalar" class="extra">Cómo instalarlo</a>
     </nav>
     <a class="go" href="#descargar">Descargar</a>
@@ -335,108 +329,6 @@
     <a class="dl" data-download><img src="img/bolt-head.webp" alt="" width="142" height="119">Descargar gratis</a>
   </section>
 
-  <section class="crew" id="obreros" aria-labelledby="t-crew">
-    <div class="team">
-      <div class="wrap">
-        <h2 id="t-crew">Contratá obreros</h2>
-        <p>Desarman la antena por su cuenta y te traen plata mientras hacés otra cosa. Pensar no es lo suyo.</p>
-      </div>
-      <img src="img/obreros.webp" alt="Seis obreros en fila sobre la plataforma: Cacho festeja con los brazos en alto, Tito se rasca la cabeza y Norma los mira" loading="lazy" width="1600" height="900">
-    </div>
-
-    <div class="wrap">
-      <div class="shift">
-        <div class="plate player wide">
-          <video src="video/obreros.mp4" poster="img/video-obreros.webp" width="1280" height="720" controls playsinline preload="none" aria-label="Video: los obreros llegan en contenedor, charlan, trepan, aprietan al revés, se duermen y se caen"></video>
-          <button aria-label="Reproducir el video de los obreros"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10z"/></svg></span></button>
-        </div>
-        <div>
-          <table class="pick">
-            <caption>¿Novato o experimentado?</caption>
-            <thead><tr><td></td><th scope="col">Novato</th><th scope="col">Experimentado</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Cuesta</th><td>$5.000</td><td>$10.000</td></tr>
-              <tr><th scope="row">Rinde cada 5 minutos</th><td>Hasta $5.000</td><td>Hasta $8.000</td></tr>
-              <tr><th scope="row">Llave</th><td>Cromada</td><td>De oro, abre todo</td></tr>
-              <tr><th scope="row">Hace una pavada</th><td>Cada medio minuto</td><td>Cada minuto y medio</td></tr>
-              <tr><th scope="row">Si queda colgado</th><td>Espera que lo ayudes</td><td>Sube solo</td></tr>
-            </tbody>
-          </table>
-          <p class="note">Cada contratación sale un 12 % más que la anterior.</p>
-        </div>
-      </div>
-
-      <div class="block">
-        <h3 class="big">Vienen en contenedor</h3>
-        <p>Los pedís en la tienda y llegan volando. La puerta está atornillada: sacale los cuatro tornillos y sale tu empleado nuevo, listo para que le elijas nombre, ropa, barba y panza.</p>
-        <div class="strip">
-          <figure><img src="img/obrero-tienda.webp" alt="La tienda de mejoras abierta en Personal, con el obrero novato a 5.000 y el experimentado a 10.000" loading="lazy" width="1600" height="900"><figcaption>Lo pedís en Personal</figcaption></figure>
-          <figure><img src="img/obrero-llega.webp" alt="Cuatro drones bajan un contenedor rojo sobre la plataforma" loading="lazy" width="1600" height="900"><figcaption>Lo traen cuatro drones</figcaption></figure>
-          <figure><img src="img/obrero-nombre.webp" alt="Panel de empleado nuevo con nombre, ropa, barba y panza, y Cachito parado frente al contenedor" loading="lazy" width="1600" height="900"><figcaption>Le ponés nombre y estilo</figcaption></figure>
-        </div>
-      </div>
-
-      <div class="block">
-        <h3 class="big">Cómo se comportan</h3>
-        <p>Cada uno busca un tornillo que su llave pueda abrir, llega como puede y lo saca. El plan es bueno. Lo que pasa en el medio, no tanto.</p>
-        <ul class="acts">
-        <li>
-          <div class="clip"><video src="video/obrero-trepa.mp4" poster="img/video-obrero-trepa.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Cacho trepa por un bloque y sigue por la viga de la antena"></video></div>
-          <h4>Trepan de verdad</h4>
-          <p>Caminan por las vigas, suben agarrados con las manos y usan las escaleras. Si por un lado no pasan, buscan otro.</p>
-        </li>
-        <li>
-          <div class="clip"><video src="video/obrero-reves.mp4" poster="img/video-obrero-reves.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Cacho gira la llave al revés y se rasca la cabeza cuando se da cuenta"></video></div>
-          <h4>Aprietan en vez de aflojar</h4>
-          <p>Le dan con ganas para el otro lado. Se dan cuenta un rato después, con el tornillo más firme que antes.</p>
-        </li>
-        <li>
-          <div class="clip"><video src="video/obrero-siesta.mp4" poster="img/video-obrero-siesta.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Tito camina por la plataforma, se tira al piso y se duerme"></video></div>
-          <h4>Se duermen</h4>
-          <p>En el piso y en horario de trabajo. Acercate y dales un sape: van a jurar que estaban pensando.</p>
-        </li>
-        <li>
-          <div class="clip"><video src="video/obrero-tropieza.mp4" poster="img/video-obrero-tropieza.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Tito se tropieza, cae de cara y se levanta"></video></div>
-          <h4>Se tropiezan solos</h4>
-          <p>Con nada, en el medio de la plataforma. Se levantan y siguen como si nadie los hubiera visto.</p>
-        </li>
-        <li>
-          <div class="clip"><video src="video/obrero-pisa.mp4" poster="img/video-obrero-pisa.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Ramón se cae de un andamio con la plataforma que estaba desarmando"></video></div>
-          <h4>Sacan lo que están pisando</h4>
-          <p>No siempre miran qué sostiene el último tornillo. A veces los sostenía a ellos.</p>
-        </li>
-        <li>
-          <div class="clip"><video src="video/obrero-cuelga.mp4" poster="img/video-obrero-cuelga.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Mirta cuelga de la cuerda, pide ayuda y la suben"></video></div>
-          <h4>Quedan colgados</h4>
-          <p>El que se ató bien se salva, pero queda gritando desde la cuerda. Apuntale, hacé clic y le das una mano.</p>
-        </li>
-        </ul>
-      </div>
-
-      <article class="pair">
-        <img src="img/obreros-charla.webp" alt="Chiche y Osvaldo charlan en la plataforma: «¿Había contrato?»" loading="lazy" width="1600" height="900">
-        <div>
-          <h3>No se callan nunca</h3>
-          <p>Te saludan por tu nombre, se quejan del trabajo, critican al que tienen al lado y charlan entre ellos. Y si les aflojás la pieza que están pisando, te lo hacen saber.</p>
-          <ul class="lines" aria-label="Cosas que dicen">
-            <li>¿Quién apretó esto? ¿Un gorila?</li>
-            <li>Yo a esta altura no le firmé nada</li>
-            <li>¿Me consiguen algo para hacer?</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="pair flip">
-        <img src="img/pizarra.webp" alt="La pizarra El Equipo, con la foto, los tornillos, la plata y el costo de cada uno, y abajo la memoria de Coco, que cayó 34 metros" loading="lazy" width="1600" height="900">
-        <div>
-          <h3>La pizarra del equipo</h3>
-          <p>Muestra cuántos tornillos sacó cada uno, cuánta plata hizo y cuánto te costó. El que se cae de muy alto no vuelve: queda abajo, en memoria, con la causa.</p>
-          <p>En línea, el personal es de todos. Cualquiera puede contratar, rescatar o repartir sapes.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
   <section class="wrap film" id="video" aria-labelledby="t-video">
     <div>
       <h2 id="t-video">Le pusimos cachetadas al juego</h2>
@@ -451,7 +343,16 @@
   <section class="news" id="novedades" aria-labelledby="t-news">
     <div class="wrap">
       <h2 id="t-news">Novedades del 24 de diciembre</h2>
-      <p class="lead">Además de <a href="#obreros">contratar obreros</a>, podés jugar con joystick, dejar cuerdas puestas y vestirte del color que quieras.</p>
+      <p class="lead">La cuerda se siente como una cuerda, tu ropa tiene el color que quieras y las cachetadas dejan marca.</p>
+
+      <article class="pair">
+        <img src="img/obreros.webp" alt="Seis obreros en fila sobre la plataforma: Cacho festeja con los brazos en alto y Tito se rasca la cabeza" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Contratá obreros</h3>
+          <p>Los pedís en la tienda, llegan en contenedor y desarman la antena por su cuenta. A veces, con ellos encima.</p>
+          <p><a href="#obreros">Conocé a tus obreros</a></p>
+        </div>
+      </article>
 
       <article class="pair flip">
         <img src="img/joystick.webp" alt="La pantalla de controles del juego con los botones de un joystick" loading="lazy" width="1600" height="900">
@@ -587,6 +488,102 @@
     </div>
   </section>
 
+  <section class="crew" id="obreros" aria-labelledby="t-crew">
+    <div class="wrap">
+      <h2 id="t-crew">Tus obreros</h2>
+      <p class="intro">Desarman la antena por su cuenta y te traen plata mientras hacés otra cosa. Pensar no es lo suyo.</p>
+      <div class="shift">
+        <div class="plate player wide">
+          <video src="video/obreros.mp4" poster="img/video-obreros.webp" width="1280" height="720" controls playsinline preload="none" aria-label="Video: los obreros llegan en contenedor, charlan, trepan, aprietan al revés, se duermen y se caen"></video>
+          <button aria-label="Reproducir el video de los obreros"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10z"/></svg></span></button>
+        </div>
+        <div>
+          <table class="pick">
+            <caption>¿Novato o experimentado?</caption>
+            <thead><tr><td></td><th scope="col">Novato</th><th scope="col">Experimentado</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cuesta</th><td>$5.000</td><td>$10.000</td></tr>
+              <tr><th scope="row">Rinde cada 5 minutos</th><td>Hasta $5.000</td><td>Hasta $8.000</td></tr>
+              <tr><th scope="row">Llave</th><td>Cromada</td><td>De oro, abre todo</td></tr>
+              <tr><th scope="row">Hace una pavada</th><td>Cada medio minuto</td><td>Cada minuto y medio</td></tr>
+              <tr><th scope="row">Si queda colgado</th><td>Espera que lo ayudes</td><td>Sube solo</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Cada contratación sale un 12 % más que la anterior.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="big">Vienen en contenedor</h3>
+        <p>Los pedís en la tienda y llegan volando. La puerta está atornillada: sacale los cuatro tornillos y sale tu empleado nuevo, listo para que le elijas nombre, ropa, barba y panza.</p>
+        <div class="strip">
+          <figure><img src="img/obrero-tienda.webp" alt="La tienda de mejoras abierta en Personal, con el obrero novato a 5.000 y el experimentado a 10.000" loading="lazy" width="1600" height="900"><figcaption>Lo pedís en Personal</figcaption></figure>
+          <figure><img src="img/obrero-llega.webp" alt="Cuatro drones bajan un contenedor rojo sobre la plataforma" loading="lazy" width="1600" height="900"><figcaption>Lo traen cuatro drones</figcaption></figure>
+          <figure><img src="img/obrero-nombre.webp" alt="Panel de empleado nuevo con nombre, ropa, barba y panza, y Cachito parado frente al contenedor" loading="lazy" width="1600" height="900"><figcaption>Le ponés nombre y estilo</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="big">Cómo se comportan</h3>
+        <p>Cada uno busca un tornillo que su llave pueda abrir, llega como puede y lo saca. El plan es bueno. Lo que pasa en el medio, no tanto.</p>
+        <ul class="acts">
+        <li>
+          <div class="clip"><video src="video/obrero-trepa.mp4" poster="img/video-obrero-trepa.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Cacho trepa por un bloque y sigue por la viga de la antena"></video></div>
+          <h4>Trepan de verdad</h4>
+          <p>Caminan por las vigas, suben agarrados con las manos y usan las escaleras. Si por un lado no pasan, buscan otro.</p>
+        </li>
+        <li>
+          <div class="clip"><video src="video/obrero-reves.mp4" poster="img/video-obrero-reves.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Cacho gira la llave al revés y se rasca la cabeza cuando se da cuenta"></video></div>
+          <h4>Aprietan en vez de aflojar</h4>
+          <p>Le dan con ganas para el otro lado. Se dan cuenta un rato después, con el tornillo más firme que antes.</p>
+        </li>
+        <li>
+          <div class="clip"><video src="video/obrero-siesta.mp4" poster="img/video-obrero-siesta.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Tito camina por la plataforma, se tira al piso y se duerme"></video></div>
+          <h4>Se duermen</h4>
+          <p>En el piso y en horario de trabajo. Acercate y dales un sape: van a jurar que estaban pensando.</p>
+        </li>
+        <li>
+          <div class="clip"><video src="video/obrero-tropieza.mp4" poster="img/video-obrero-tropieza.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Tito se tropieza, cae de cara y se levanta"></video></div>
+          <h4>Se tropiezan solos</h4>
+          <p>Con nada, en el medio de la plataforma. Se levantan y siguen como si nadie los hubiera visto.</p>
+        </li>
+        <li>
+          <div class="clip"><video src="video/obrero-pisa.mp4" poster="img/video-obrero-pisa.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Ramón se cae de un andamio con la plataforma que estaba desarmando"></video></div>
+          <h4>Sacan lo que están pisando</h4>
+          <p>No siempre miran qué sostiene el último tornillo. A veces los sostenía a ellos.</p>
+        </li>
+        <li>
+          <div class="clip"><video src="video/obrero-cuelga.mp4" poster="img/video-obrero-cuelga.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Mirta cuelga de la cuerda, pide ayuda y la suben"></video></div>
+          <h4>Quedan colgados</h4>
+          <p>El que se ató bien se salva, pero queda gritando desde la cuerda. Apuntale, hacé clic y le das una mano.</p>
+        </li>
+        </ul>
+      </div>
+
+      <article class="pair">
+        <img src="img/obreros-charla.webp" alt="Chiche y Osvaldo charlan en la plataforma: «¿Había contrato?»" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>No se callan nunca</h3>
+          <p>Te saludan por tu nombre, se quejan del trabajo, critican al que tienen al lado y charlan entre ellos. Y si les aflojás la pieza que están pisando, te lo hacen saber.</p>
+          <ul class="lines" aria-label="Cosas que dicen">
+            <li>¿Quién apretó esto? ¿Un gorila?</li>
+            <li>Yo a esta altura no le firmé nada</li>
+            <li>¿Me consiguen algo para hacer?</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="pair flip">
+        <img src="img/pizarra.webp" alt="La pizarra El Equipo, con la foto, los tornillos, la plata y el costo de cada uno, y abajo la memoria de Coco, que cayó 34 metros" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>La pizarra del equipo</h3>
+          <p>Muestra cuántos tornillos sacó cada uno, cuánta plata hizo y cuánto te costó. El que se cae de muy alto no vuelve: queda abajo, en memoria, con la causa.</p>
+          <p>En línea, el personal es de todos. Cualquiera puede contratar, rescatar o repartir sapes.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section class="install" id="instalar" aria-labelledby="t-inst">
     <div class="wrap">
       <h2 id="t-inst">Cómo instalarlo</h2>
@@ -618,13 +615,15 @@
   for (const a of document.querySelectorAll("[data-drive]")) { a.href = `https://drive.google.com/file/d/${DRIVE_ID}/view`; a.target = "_blank"; a.rel = "noopener"; }
 
   // Videos con sonido: el botón grande los arranca y se va, y si arranca uno se frena el otro.
-  const films = [...document.querySelectorAll(".player video")];
-  for (const film of films) {
-    const play = film.nextElementSibling;
+  const films = [];
+  function player(film) {
+    const play = film.parentElement.querySelector("button");
+    films.push(film);
     play.onclick = () => { film.play().catch(() => {}); film.focus({ preventScroll: true }); };
     film.addEventListener("play", () => { play.hidden = true; for (const f of films) if (f !== film) f.pause(); });
     film.addEventListener("ended", () => { play.hidden = false; });
   }
+  document.querySelectorAll(".player video").forEach(player);
   // "Ver el video" y "Video" bajan hasta el de las cachetadas y también lo arrancan.
   for (const a of document.querySelectorAll("[data-watch]")) a.addEventListener("click", () => document.getElementById("film").play().catch(() => {}));
 
@@ -652,23 +651,21 @@
     seen.observe(v);
   }
 
-  // Capturas: [archivo en img/, texto]
+  // Capturas: [archivo en img/, texto]. Con un tercer dato, es un video de video/ y la imagen es su portada.
   const SHOTS = [
     ["antena", "La antena: 100 metros de metal en medio del mar"],
-    ["obreros", "Tus obreros: puro entusiasmo"],
+    ["video-obreros", "Tus obreros en un día normal de trabajo", "obreros"],
     ["caida-torre", "Una mala pisada en la torre"],
-    ["obrero-llega", "El personal llega en contenedor"],
     ["premio-mayor", "Premio mayor en La Tuerca de Oro"],
     ["cachetada", "Ana y Beto resuelven sus diferencias"],
     ["plato-desarmado", "Panel por panel, el plato se viene abajo"],
-    ["obrero-colgado", "Mirta necesita una mano"],
     ["caja", "Hasta la caja de la llave viene atornillada"],
     ["trepar", "Las dos manos en la viga"],
     ["cuerda", "Una cuerda puesta sirve para todos"],
     ["colores", "Cada uno con sus colores"],
+    ["obreros", "Los obreros: puro entusiasmo"],
     ["maleta", "La maleta: ropa, colores, barba y panza a elección"],
     ["al-mar", "Caerse al mar también es ir al hospital"],
-    ["pizarra", "La pizarra: cuánto hizo cada uno y quién ya no está"],
     ["mejoras", "La tienda de mejoras"],
     ["desde-abajo", "Así se ve cuando salís del contenedor"],
     ["plataforma", "La plataforma, desde el agua"],
@@ -677,14 +674,22 @@
   const track = $("track"), minis = $("minis"), zoom = $("zoom");
   let now = -1;
 
-  SHOTS.forEach(([file, text], i) => {
-    const big = document.createElement("button");
-    big.setAttribute("aria-label", `Ampliar: ${text}`);
-    big.innerHTML = `<img src="img/${file}.webp" alt="${text}" width="1600" height="900" ${i ? 'loading="lazy"' : ""}>`;
-    big.onclick = () => { zoom.firstChild.src = `img/${file}.webp`; zoom.firstChild.alt = text; zoom.showModal(); };
+  SHOTS.forEach(([file, text, movie], i) => {
+    const big = document.createElement(movie ? "div" : "button");
+    if (movie) {
+      big.className = "player wide";
+      big.innerHTML = `<video src="video/${movie}.mp4" poster="img/${file}.webp" width="1280" height="720" controls playsinline preload="none" aria-label="Video: ${text}"></video>
+        <button aria-label="Reproducir el video: ${text}"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${PLAY}</svg></span></button>`;
+      player(big.firstChild);
+    } else {
+      big.setAttribute("aria-label", `Ampliar: ${text}`);
+      big.innerHTML = `<img src="img/${file}.webp" alt="${text}" width="1600" height="900" ${i ? 'loading="lazy"' : ""}>`;
+      big.onclick = () => { zoom.firstChild.src = `img/${file}.webp`; zoom.firstChild.alt = text; zoom.showModal(); };
+    }
     track.append(big);
     const mini = document.createElement("button");
-    mini.setAttribute("aria-label", text);
+    if (movie) mini.className = "movie";
+    mini.setAttribute("aria-label", movie ? `Video: ${text}` : text);
     mini.innerHTML = `<img src="img/mini-${file}.webp" alt="" width="256" height="144">`;
     mini.onclick = () => go(i);
     minis.append(mini);
@@ -700,7 +705,7 @@
     now = i;
     $("caption").textContent = SHOTS[i][1];
     $("count").textContent = `${i + 1} de ${SHOTS.length}`;
-    [...track.children].forEach((b, k) => { b.tabIndex = k === i ? 0 : -1; });
+    [...track.children].forEach((b, k) => { b.inert = k !== i; if (k !== i) b.querySelector("video")?.pause(); });
     [...minis.children].forEach((b, k) => b.setAttribute("aria-current", k === i));
     const m = minis.children[i];
     minis.scrollTo({ left: m.offsetLeft - minis.offsetLeft - (minis.clientWidth - m.clientWidth) / 2, behavior: "instant" });
@@ -712,6 +717,7 @@
   $("next").onclick = () => go(now + 1);
   zoom.onclick = () => zoom.close();
   document.querySelector(".view").addEventListener("keydown", (e) => {
+    if (e.target.tagName === "VIDEO") return;  // ahí las flechas adelantan y atrasan
     if (e.key === "ArrowLeft") { e.preventDefault(); go(now - 1); }
     if (e.key === "ArrowRight") { e.preventDefault(); go(now + 1); }
   });
