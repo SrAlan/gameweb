@@ -14,6 +14,8 @@ video/       Los videos: el de los obreros (1280 × 720), el de las cachetadas (
   El tamaño (76 MB) y la versión están escritos en el texto.
 - **Cambiar las capturas**: la lista `SHOTS`. Cada una lleva `img/nombre.webp` (1600 × 900) y `img/mini-nombre.webp`
   (256 × 144). Si es un video, lleva un tercer dato, el nombre del archivo en `video/`, y la imagen es su portada.
+- **Agregar un bug raro**: guardá la captura como `img/bugs/nombre.webp` (cualquier tamaño, hasta 1200 de ancho
+  está bien) y sumá una línea a la lista `BUGS`: `["nombre", "Título", "Comentario"]`. Salen en ese orden.
 - **Cambiar un video**: reemplazá `video/nombre.mp4` y su portada, `img/video-nombre.webp`, del mismo tamaño.
   Los clips `obrero-*` se repiten solos mientras están a la vista, así que conviene que duren pocos segundos.
 - **Cambiar los datos de los obreros** (precio, rinde, cada cuánto hacen una pavada): están en la tabla de la sección

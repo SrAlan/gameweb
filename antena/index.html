@@ -204,6 +204,33 @@
   .odds li:nth-child(3) { background: #a3157a; }
   .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 34px); margin-top: clamp(48px, 6vw, 76px); }
   .trio img { aspect-ratio: 16 / 10; margin-bottom: 16px; }
+  .making { margin-top: clamp(48px, 6vw, 76px); }
+  .duo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+  .duo img { aspect-ratio: 16 / 10; }
+  .duo figcaption { font-weight: 700; margin-top: 8px; }
+  .strip.joints { margin-top: 22px; }
+  /* Números de tornillo, con el color de cada tamaño en el juego */
+  .nums { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .nums li { font: 900 25px/1 var(--display); padding: 11px 16px; border: 3px solid var(--ink); min-width: 62px; text-align: center; }
+  .nums li:nth-child(1) { background: #cdd1d6; color: var(--ink); }
+  .nums li:nth-child(2) { background: #dbbd61; color: var(--ink); }
+  .nums li:nth-child(3) { background: #6b7077; color: #fff; }
+  .nums li:nth-child(4) { background: #2b2d33; color: #fff; }
+  .nums li:nth-child(5) { background: #9e3321; color: #fff; }
+  .small { margin-top: clamp(48px, 6vw, 76px); }
+  .small ul { margin: 10px 0 0 22px; max-width: 64ch; }
+  .small li + li { margin-top: 6px; }
+
+  /* Bugs raros: cinta de peligro arriba, capturas tal cual salieron */
+  .bugs { padding: clamp(56px, 7vw, 92px) 0 clamp(64px, 8vw, 104px);
+    border-top: 14px solid; border-image: repeating-linear-gradient(-45deg, var(--yellow) 0 22px, var(--ink) 22px 44px) 14; }
+  .bugs .lead { max-width: 60ch; margin-top: 12px; font-size: 19px; color: var(--dim); }
+  .oops { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: clamp(22px, 3vw, 34px); margin-top: 34px; align-items: start; }
+  .oops button { display: block; width: 100%; padding: 0; border: 4px solid #3a4046; background: #0b0c0e; cursor: zoom-in; }
+  .oops button:hover { border-color: var(--yellow); }
+  .oops img { width: 100%; }
+  .oops h3 { margin-top: 14px; font-size: 21px; }
+  .oops p { margin-top: 6px; color: var(--dim); }
 
   /* El juego */
   .game { padding: clamp(64px, 8vw, 104px) 0; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(32px, 5vw, 64px); align-items: start; }
@@ -255,7 +282,7 @@
     .shop { padding: 0; }
     .plate { border-width: 12px; border-image-width: 12px; }
     .film { grid-template-columns: minmax(0, 400px); justify-content: center; }
-    .pair, .pair.flip, .trio, .steps { grid-template-columns: minmax(0, 1fr); }
+    .pair, .pair.flip, .trio, .steps, .duo { grid-template-columns: minmax(0, 1fr); }
     .pair.flip img { order: 0; }
     .strip, .acts { grid-template-columns: minmax(0, 1fr); }
     .arrow { width: 38px; height: 54px; }
@@ -277,6 +304,7 @@
     <nav aria-label="Secciones">
       <a href="#video" data-watch>Video</a>
       <a href="#novedades">Novedades</a>
+      <a href="#bugs" class="extra">Bugs raros</a>
       <a href="#juego" class="extra">El juego</a>
       <a href="#obreros" class="extra">Obreros</a>
       <a href="#instalar" class="extra">Cómo instalarlo</a>
@@ -307,7 +335,7 @@
     <div class="about">
       <p>Te dejaron en una plataforma en medio del mar con una llave inglesa y una antena parabólica de 100 metros. Sacale los tornillos, hacé caer las piezas, vendé la chatarra y comprá mejores herramientas hasta que no quede nada en pie.</p>
       <dl class="facts">
-        <dt>Versión</dt><dd>1.0, 24 dic 2026</dd>
+        <dt>Versión</dt><dd>1.0, 25 dic 2026</dd>
         <dt>Precio</dt><dd>Gratis</dd>
         <dt>Jugadores</dt><dd>1 a 4, en línea</dd>
         <dt>Sistema</dt><dd>Windows de 64 bits</dd>
@@ -342,7 +370,63 @@
 
   <section class="news" id="novedades" aria-labelledby="t-news">
     <div class="wrap">
-      <h2 id="t-news">Novedades del 24 de diciembre</h2>
+      <h2 id="t-news">Novedades del 25 de diciembre</h2>
+      <p class="lead">La antena estrena texturas, las uniones parecen soldadas y los tornillos tienen número.</p>
+
+      <article class="pair">
+        <img src="img/texturas.webp" alt="La base de una torre con las vigas texturadas, las ruedas sobre el riel y las zapatas de hormigón" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Texturas nuevas en toda la estructura</h3>
+          <p>Las vigas tienen ahora una textura de metal pintado que se estira a lo largo de cada pieza, sin cortes ni costuras, así que sirve para una viga de un metro y para una de cuarenta.</p>
+          <p>Los paneles del plato, las chapas, el hormigón de las zapatas y el cubo tienen cada uno la suya, lisa y sin repetirse.</p>
+        </div>
+      </article>
+
+      <article class="making">
+        <h3>Así se hicieron</h3>
+        <p>Todas las vigas sacan su dibujo de una sola imagen con franjas, una por grosor de viga, y sus tapas. Primero se probó cómo caía cada franja sobre vigas de prueba en Blender, y después se pintó la textura.</p>
+        <div class="duo">
+          <figure><img src="img/trim-blender.webp" alt="Blender con la plantilla de franjas a la izquierda y, a la derecha, vigas, caños y torres de prueba usando cada franja" loading="lazy" width="1200" height="750"><figcaption>Probando las franjas en Blender</figcaption></figure>
+          <figure><img src="img/trim-pintando.webp" alt="Un programa de pintura 3D con una chapa a medio pintar: el borde con desgaste y el resto liso" loading="lazy" width="1200" height="750"><figcaption>Pintando el desgaste de los bordes</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="making">
+        <h3>Uniones que parecen soldadas</h3>
+        <p>Las piezas ya no asoman unas por fuera de otras: entran en la pata, en el cubo o en la caja, como si estuvieran soldadas.</p>
+        <div class="strip joints">
+          <figure><img src="img/union-bogie.webp" alt="La caja de las ruedas bajo la torre, con cada tornillo justo en el centro de su rueda" loading="lazy" width="960" height="540"><figcaption>Cada tornillo, en el centro de su rueda</figcaption></figure>
+          <figure><img src="img/union-celosia.webp" alt="La viga de abajo de la celosía entra en la pata inclinada de la torre" loading="lazy" width="960" height="540"><figcaption>La celosía entra en la pata</figcaption></figure>
+          <figure><img src="img/union-baranda.webp" alt="La esquina de una plataforma con un solo poste donde se juntan dos barandas" loading="lazy" width="960" height="540"><figcaption>Un solo poste por esquina</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="pair flip">
+        <img src="img/riel.webp" alt="Dos tramos del riel de la base unidos en diagonal, sin hueco entre ellos" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Sin trampas en el riel</h3>
+          <p>Entre los tramos del riel de la base quedaba una ranura justo del ancho de una persona: caías y no salías más. Ahora los tramos se unen en diagonal y la ranura ya no está.</p>
+        </div>
+      </article>
+
+      <article class="pair">
+        <img src="img/llaves.webp" alt="Las cinco llaves del juego, de la gris a la dorada" loading="lazy" width="820" height="461">
+        <div>
+          <h3>Tornillos y llaves con número</h3>
+          <p>Se acabó el «tornillo industrial» y la «llave cromada». Cada tornillo se llama por su medida, y la llave que lo abre lleva el mismo número. Una llave grande sigue abriendo todos los más chicos.</p>
+          <ul class="nums" aria-label="Medidas de tornillos y llaves"><li>10</li><li>17</li><li>27</li><li>41</li><li>60</li></ul>
+        </div>
+      </article>
+
+      <article class="small">
+        <h3>Y además</h3>
+        <ul>
+          <li>Si soltabas una cuerda y dabas un sape, salía con la mano cerrada. Ahora es con la mano abierta, como corresponde.</li>
+          <li>En el modo de prueba (<kbd>F1</kbd>, solo jugando sin conexión), <kbd>N</kbd> trae un obrero al instante, y <kbd>Shift</kbd> + <kbd>N</kbd> uno experimentado.</li>
+        </ul>
+      </article>
+
+      <h2 class="before">Novedades del 24 de diciembre</h2>
       <p class="lead">La cuerda se siente como una cuerda, tu ropa tiene el color que quieras y las cachetadas dejan marca.</p>
 
       <article class="pair">
@@ -437,6 +521,14 @@
     </div>
   </section>
 
+  <section class="bugs" id="bugs" aria-labelledby="t-bugs">
+    <div class="wrap">
+      <h2 id="t-bugs">Bugs raros</h2>
+      <p class="lead">Cosas que el juego hizo por su cuenta mientras lo armábamos. No rompen nada: están acá para reírse un rato.</p>
+      <div class="oops" id="oops"></div>
+    </div>
+  </section>
+
   <section class="wrap game" id="juego" aria-labelledby="t-game">
     <div class="story">
       <h2 id="t-game">Acerca del juego</h2>
@@ -445,7 +537,7 @@
 
       <h3>Vendé la chatarra</h3>
       <p>Cada tornillo paga, y cada pieza se vende por kilo cuando termina de caer. Con esa plata comprás llaves, fuerza, velocidad y suerte.</p>
-      <img src="img/llaves.webp" alt="Las cinco llaves del juego: hierro, acero, cromada, titanio y oro" loading="lazy" width="820" height="461">
+      <img src="img/llaves.webp" alt="Las cinco llaves del juego: la 10, la 17, la 27, la 41 y la 60" loading="lazy" width="820" height="461">
 
       <h3>Trepá con las dos manos</h3>
       <p>Cada botón del mouse es una mano, y cada mano se cansa por separado. Subí por las vigas, clavá el ganchito de seguridad y no mires para abajo.</p>
@@ -504,7 +596,7 @@
             <tbody>
               <tr><th scope="row">Cuesta</th><td>$5.000</td><td>$10.000</td></tr>
               <tr><th scope="row">Rinde cada 5 minutos</th><td>Hasta $5.000</td><td>Hasta $8.000</td></tr>
-              <tr><th scope="row">Llave</th><td>Cromada</td><td>De oro, abre todo</td></tr>
+              <tr><th scope="row">Llave</th><td>Llave 27</td><td>Llave 60, abre todo</td></tr>
               <tr><th scope="row">Hace una pavada</th><td>Cada medio minuto</td><td>Cada minuto y medio</td></tr>
               <tr><th scope="row">Si queda colgado</th><td>Espera que lo ayudes</td><td>Sube solo</td></tr>
             </tbody>
@@ -655,6 +747,7 @@
   const SHOTS = [
     ["antena", "La antena: 100 metros de metal en medio del mar"],
     ["video-obreros", "Tus obreros en un día normal de trabajo", "obreros"],
+    ["texturas", "Texturas nuevas: metal pintado, chapa y hormigón"],
     ["caida-torre", "Una mala pisada en la torre"],
     ["premio-mayor", "Premio mayor en La Tuerca de Oro"],
     ["cachetada", "Ana y Beto resuelven sus diferencias"],
@@ -672,6 +765,19 @@
   ];
   const $ = (id) => document.getElementById(id);
   const track = $("track"), minis = $("minis"), zoom = $("zoom");
+
+  // Bugs raros: [archivo en img/bugs/, título, comentario]. Las imágenes van tal cual, del tamaño que tengan.
+  const BUGS = [
+    ["punetazo", "Puñetazo en vez de sape", "Demasiada explotación laboral: la mano venía cerrada de la cuerda y el sape salió trompada."],
+    ["fiesta-de-cuerdas", "Fiesta de cuerdas", "Con veinte obreros a la vez, cada uno ató su cuerda donde le pareció. Nadie sabe quién está atado a quién."],
+    ["disco-rayado", "El plato que era un disco", "Probando las texturas, el centro del plato quedó como un vinilo rayado."],
+  ];
+  for (const [file, title, text] of BUGS) {
+    const fig = document.createElement("figure");
+    fig.innerHTML = `<button aria-label="Ampliar: ${title}"><img src="img/bugs/${file}.webp" alt="${title}" loading="lazy"></button><h3>${title}</h3><p>${text}</p>`;
+    fig.querySelector("button").onclick = () => { zoom.firstChild.src = `img/bugs/${file}.webp`; zoom.firstChild.alt = title; zoom.showModal(); };
+    $("oops").append(fig);
+  }
   let now = -1;
 
   SHOTS.forEach(([file, text, movie], i) => {
