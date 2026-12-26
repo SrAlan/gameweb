@@ -166,6 +166,7 @@
   .player { position: relative; }
   .player video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #000; }
   .player.wide video { aspect-ratio: 16 / 9; }
+  .player.finale { margin-top: 22px; }
   .player button { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: rgba(8, 9, 11, .28); cursor: pointer; display: grid; place-items: center; }
   .player button[hidden] { display: none; }
   .player button span { width: 96px; height: 96px; display: grid; place-items: center; background: var(--yellow); color: var(--ink); border-radius: 50%; }
@@ -370,7 +371,42 @@
 
   <section class="news" id="novedades" aria-labelledby="t-news">
     <div class="wrap">
-      <h2 id="t-news">Novedades del 25 de diciembre</h2>
+      <h2 id="t-news">Novedades del 26 de diciembre</h2>
+      <p class="lead">La antena ya tiene final. Sacás el último tornillo y te vienen a buscar.</p>
+
+      <article class="making">
+        <h3>El final del nivel 1</h3>
+        <p>Cuando no queda ni un tornillo y se vendió lo último que cayó, empieza una cinemática desde donde estés parado. No podés hacer nada, salvo mirar. Ojo, que el video lo cuenta entero.</p>
+        <div class="plate player wide finale">
+          <video src="video/final.mp4" poster="img/video-final.webp" width="1280" height="720" controls playsinline preload="none" aria-label="Video: cae la última pieza de la antena, los drones van por los obreros, duermen al jugador con un dardo y lo sueltan en otra base adentro de un contenedor"></video>
+          <button aria-label="Reproducir el video del final"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10z"/></svg></span></button>
+        </div>
+        <div class="strip">
+          <figure><img src="img/final-obreros.webp" alt="Cuatro obreros con los brazos en alto mientras cuatro drones se acercan por atrás" loading="lazy" width="960" height="540"><figcaption>Primero, los obreros</figcaption></figure>
+          <figure><img src="img/final-dardo.webp" alt="El jugador se mira el brazo, con un dardo rosa clavado; al fondo, los obreros tirados en el piso" loading="lazy" width="960" height="540"><figcaption>Para vos, un dardo tranquilizante</figcaption></figure>
+          <figure><img src="img/final-contenedor.webp" alt="Dos drones llevan al jugador desmayado, colgando, hacia un contenedor abierto" loading="lazy" width="960" height="540"><figcaption>Y derecho al contenedor</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="pair">
+        <img src="img/nivel-2.webp" alt="Desde arriba, el contenedor cae hacia una plataforma de hormigón vacía en medio del mar" loading="lazy" width="1248" height="702">
+        <div>
+          <h3>Empieza el nivel 2</h3>
+          <p>Te despertás en plena caída, adentro del contenedor, y aterrizás en otra base en medio del mar. Por ahora está vacía: lo que haya que desarmar ahí todavía no llegó.</p>
+          <p>La plata y las mejoras viajan con vos. Los obreros, no.</p>
+        </div>
+      </article>
+
+      <article class="small">
+        <h3>Y además</h3>
+        <ul>
+          <li>En línea, todos ven el final a la vez: hay un dardo para cada jugador y van juntos en el mismo contenedor. La sala sigue en el nivel 2.</li>
+          <li>La partida guarda en qué nivel estás.</li>
+          <li>Si un amigo terminaba la antena mientras seguías en el tutorial, el objetivo del tutorial te quedaba pegado en la pantalla. Ya no.</li>
+        </ul>
+      </article>
+
+      <h2 class="before">Novedades del 25 de diciembre</h2>
       <p class="lead">La antena estrena texturas, las uniones parecen soldadas y los tornillos tienen número.</p>
 
       <article class="pair">
