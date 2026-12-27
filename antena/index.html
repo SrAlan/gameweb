@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ANTENA: desarmá una antena gigante, tornillo por tornillo</title>
-<meta name="description" content="Una antena de 100 metros en medio del mar, 11.212 tornillos y hasta cuatro amigos con llaves inglesas. Descarga gratuita para Windows.">
+<meta name="description" content="Una antena de 100 metros en medio del mar, 11.124 tornillos y hasta cuatro amigos con llaves inglesas. Descarga gratuita para Windows.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ANTENA">
 <meta property="og:description" content="Desarmá una antena gigante, tornillo por tornillo. Solo o con hasta tres amigos en línea.">
@@ -194,6 +194,8 @@
   .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
   .strip img { aspect-ratio: 16 / 9; }
   .strip figcaption { font-weight: 700; margin-top: 8px; }
+  .strip .clip { aspect-ratio: 16 / 9; border: 4px solid var(--ink); }
+  .strip .clip video { height: 100%; object-fit: cover; }
   .pair { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 4vw, 52px); align-items: center; margin-top: clamp(48px, 6vw, 76px); }
   .pair.flip { grid-template-columns: 5fr 7fr; }
   .pair.flip img { order: 2; }
@@ -206,6 +208,8 @@
   .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 34px); margin-top: clamp(48px, 6vw, 76px); }
   .trio img { aspect-ratio: 16 / 10; margin-bottom: 16px; }
   .making { margin-top: clamp(48px, 6vw, 76px); }
+  .making .pair { margin-top: 0; }
+  .news .draft { margin-top: 16px; padding: 12px 16px; border: 3px solid var(--ink); background: var(--yellow-soft); }
   .duo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
   .duo img { aspect-ratio: 16 / 10; }
   .duo figcaption { font-weight: 700; margin-top: 8px; }
@@ -336,13 +340,13 @@
     <div class="about">
       <p>Te dejaron en una plataforma en medio del mar con una llave inglesa y una antena parabólica de 100 metros. Sacale los tornillos, hacé caer las piezas, vendé la chatarra y comprá mejores herramientas hasta que no quede nada en pie.</p>
       <dl class="facts">
-        <dt>Versión</dt><dd>1.0, 25 dic 2026</dd>
+        <dt>Versión</dt><dd>1.0, 26 dic 2026</dd>
         <dt>Precio</dt><dd>Gratis</dd>
         <dt>Jugadores</dt><dd>1 a 4, en línea</dd>
         <dt>Sistema</dt><dd>Windows de 64 bits</dd>
         <dt>Controles</dt><dd>Teclado y mouse, o joystick</dd>
         <dt>Idioma</dt><dd>Español</dd>
-        <dt>Tornillos</dt><dd>11.212</dd>
+        <dt>Tornillos</dt><dd>11.124</dd>
       </dl>
       <ul class="tags" aria-label="Etiquetas">
         <li>Cooperativo</li><li>Incremental</li><li>Física</li><li>Destrucción</li><li>Escalada</li><li>Primera persona</li><li>Humor</li><li>Chat de voz</li>
@@ -353,7 +357,7 @@
   <section class="wrap get" id="descargar" aria-labelledby="t-get">
     <div>
       <h2 id="t-get">Descargar ANTENA 1.0</h2>
-      <p>Windows de 64 bits, 76 MB en un archivo .rar</p>
+      <p>Windows de 64 bits, 52 MB en un archivo .rar</p>
     </div>
     <a class="dl" data-download><img src="img/bolt-head.webp" alt="" width="142" height="119">Descargar gratis</a>
   </section>
@@ -372,7 +376,7 @@
   <section class="news" id="novedades" aria-labelledby="t-news">
     <div class="wrap">
       <h2 id="t-news">Novedades del 26 de diciembre</h2>
-      <p class="lead">La antena ya tiene final. Sacás el último tornillo y te vienen a buscar.</p>
+      <p class="lead">La antena ya tiene final: sacás el último tornillo y te vienen a buscar. Y en el nivel 2, del mar salen obreros zombis.</p>
 
       <article class="making">
         <h3>El final del nivel 1</h3>
@@ -392,8 +396,26 @@
         <img src="img/nivel-2.webp" alt="El jugador, panza arriba en el piso de un contenedor cerrado y apenas iluminado, mientras cae" loading="lazy" width="1248" height="702">
         <div>
           <h3>Empieza el nivel 2</h3>
-          <p>Te despertás en plena caída, adentro del contenedor, y aterrizás en otra base en medio del mar. Por ahora está vacía: lo que haya que desarmar ahí todavía no llegó.</p>
+          <p>Te despertás en plena caída, adentro del contenedor, y aterrizás en otra base en medio del mar. Qué te espera ahí, mejor descubrilo vos.</p>
           <p>La plata y las mejoras viajan con vos. Los obreros, no.</p>
+        </div>
+      </article>
+
+      <article class="making">
+        <div class="pair flip">
+          <img src="img/zombis.webp" alt="Cinco obreros zombis, verdes y con los brazos estirados, se acercan por la espalda a un obrero distraído" loading="lazy" width="1600" height="900">
+          <div>
+            <h3>Obreros zombis</h3>
+            <p>Cada tanto, unos pocos suben desde el mar por las cadenas de la plataforma. Los primeros son los que se te cayeron en el nivel 1, con el mismo casco y el mismo nombre.</p>
+            <p>Son lentos y van por tu gente. Al obrero que muerden le quedan doce segundos: si no llegás a darle una mano, cambia de bando.</p>
+            <p>Con dos cachetadas se deshacen. O de un tiro, si conseguís el rifle.</p>
+            <p class="draft"><strong>Es una idea en prueba.</strong> El nivel 2 todavía se está conceptualizando y puede cambiar entero. Tampoco está decidido si los zombis se quedan.</p>
+          </div>
+        </div>
+        <div class="strip">
+          <figure><img src="img/zombi-trepa.webp" alt="Ramón, ahora zombi, trepa desde el mar por una cadena gigante" loading="lazy" width="960" height="540"><figcaption>Vuelven del agua</figcaption></figure>
+          <figure><img src="img/zombi-muerde.webp" alt="Fermín, agachado, avisa: «¡Me mordió un ex compañero!», mientras un zombi se aleja" loading="lazy" width="960" height="540"><figcaption>Muerden a tus obreros</figcaption></figure>
+          <figure><div class="clip"><video src="video/zombi-cachetadas.mp4" poster="img/video-zombi-cachetadas.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Un jugador le da dos cachetadas a un zombi, que cae y se deshace"></video></div><figcaption>Dos cachetadas y chau</figcaption></figure>
         </div>
       </article>
 
@@ -716,7 +738,7 @@
     <div class="wrap">
       <h2 id="t-inst">Cómo instalarlo</h2>
       <ol class="steps">
-        <li><strong>Bajá el archivo</strong><p>Son 76 MB y se descarga desde Google Drive.</p></li>
+        <li><strong>Bajá el archivo</strong><p>Son 52 MB y se descarga desde Google Drive.</p></li>
         <li><strong>Descomprimilo</strong><p>Con WinRAR o 7-Zip. Dejá todos los archivos juntos en la misma carpeta.</p></li>
         <li><strong>Abrí el juego</strong><p>Si Windows avisa que no lo conoce, tocá «Más información» y después «Ejecutar de todas formas».</p></li>
       </ol>
@@ -755,7 +777,7 @@
   // "Ver el video" y "Video" bajan hasta el de las cachetadas y también lo arrancan.
   for (const a of document.querySelectorAll("[data-watch]")) a.addEventListener("click", () => document.getElementById("film").play().catch(() => {}));
 
-  // Clips mudos de los obreros: se mueven sólo mientras están a la vista, y cada uno se puede frenar.
+  // Clips mudos (obreros y zombis): se mueven sólo mientras están a la vista, y cada uno se puede frenar.
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PLAY = '<path d="M5 2v20l17-10z"/>', PAUSE = '<path d="M4 2h6v20H4zM14 2h6v20h-6z"/>';
   const seen = new IntersectionObserver((list) => {
