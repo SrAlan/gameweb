@@ -194,8 +194,6 @@
   .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
   .strip img { aspect-ratio: 16 / 9; }
   .strip figcaption { font-weight: 700; margin-top: 8px; }
-  .strip .clip { aspect-ratio: 16 / 9; border: 4px solid var(--ink); }
-  .strip .clip video { height: 100%; object-fit: cover; }
   .pair { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 4vw, 52px); align-items: center; margin-top: clamp(48px, 6vw, 76px); }
   .pair.flip { grid-template-columns: 5fr 7fr; }
   .pair.flip img { order: 2; }
@@ -208,8 +206,7 @@
   .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 34px); margin-top: clamp(48px, 6vw, 76px); }
   .trio img { aspect-ratio: 16 / 10; margin-bottom: 16px; }
   .making { margin-top: clamp(48px, 6vw, 76px); }
-  .making .pair { margin-top: 0; }
-  .news .draft { margin-top: 16px; padding: 12px 16px; border: 3px solid var(--ink); background: var(--yellow-soft); }
+  .news .draft { margin-top: 24px; max-width: 74ch; padding: 14px 18px; border: 3px solid var(--ink); background: var(--yellow-soft); }
   .duo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
   .duo img { aspect-ratio: 16 / 10; }
   .duo figcaption { font-weight: 700; margin-top: 8px; }
@@ -340,7 +337,7 @@
     <div class="about">
       <p>Te dejaron en una plataforma en medio del mar con una llave inglesa y una antena parabólica de 100 metros. Sacale los tornillos, hacé caer las piezas, vendé la chatarra y comprá mejores herramientas hasta que no quede nada en pie.</p>
       <dl class="facts">
-        <dt>Versión</dt><dd>1.0, 26 dic 2026</dd>
+        <dt>Versión</dt><dd>1.0, 28 dic 2026</dd>
         <dt>Precio</dt><dd>Gratis</dd>
         <dt>Jugadores</dt><dd>1 a 4, en línea</dd>
         <dt>Sistema</dt><dd>Windows de 64 bits</dd>
@@ -375,8 +372,54 @@
 
   <section class="news" id="novedades" aria-labelledby="t-news">
     <div class="wrap">
-      <h2 id="t-news">Novedades del 26 de diciembre</h2>
-      <p class="lead">La antena ya tiene final: sacás el último tornillo y te vienen a buscar. Y en el nivel 2, del mar salen obreros zombis.</p>
+      <h2 id="t-news">Novedades del 28 de diciembre</h2>
+      <p class="lead">El nivel 2 es nuevo de punta a punta: las instalaciones centrales de ANTENA, 72 obreros enjaulados y una rebelión por empezar.</p>
+      <p class="draft"><strong>Los modelos del nivel 2 son provisionales.</strong> Ya estamos modelando en 3D los definitivos, que van a reemplazar a los que ves ahora en el juego y en estas fotos.</p>
+
+      <article class="pair">
+        <img src="img/nivel-2-dron.webp" alt="Un dron blanco con cara sonriente flota en la recepción, frente a un mostrador que dice «Su tiempo es nuestro»" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Las instalaciones centrales</h3>
+          <p>La base donde caés tiene oficinas, un galpón lleno de contenedores, grúas y torres. Son más de 8.000 tornillos, y todo se desarma.</p>
+          <p>Te recibe un dron muy amable, porque el presidente quiere verte en persona. Seguilo, y por ahora no toques nada.</p>
+        </div>
+      </article>
+
+      <article class="pair flip">
+        <img src="img/nivel-2-jaula.webp" alt="Un obrero agarrado a los barrotes de un contenedor convertido en jaula, con el cartel «Activo N.º 1281»" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>La rebelión</h3>
+          <p>Cada jaula se abre con cuatro tornillos, y el que sale va a abrir otra. Con soltar a uno alcanza para que empiece.</p>
+          <p>A ANTENA no le gusta nada. Primero te lo pide por favor; después manda drones que duermen a los sueltos y los vuelven a encerrar. Al dron que va cargado lo podés desarmar en el aire.</p>
+        </div>
+      </article>
+
+      <article class="pair">
+        <img src="img/nivel-2-encerrado.webp" alt="Vista desde adentro de una jaula: del otro lado de la reja, un obrero trabaja en uno de los tornillos" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Si te morís, a la jaula</h3>
+          <p>Con la rebelión en marcha, del hospital no volvés a la plataforma: aparecés encerrado. Podés sacar los tornillos desde adentro o esperar a que te abra un compañero.</p>
+        </div>
+      </article>
+
+      <article class="making">
+        <h3>Una sola llave</h3>
+        <p>En algún lado está el núcleo, que mantiene todo prendido. Tiene un solo tornillo, y no le entra ninguna de tus llaves: sólo la Llave N.º 1.</p>
+        <p>Hay una en toda la base y la lleva un jugador por vez. Dónde está y qué pasa cuando la usás, descubrilo vos.</p>
+      </article>
+
+      <article class="small">
+        <h3>Y además</h3>
+        <ul>
+          <li>El nivel 2 también se puede jugar en línea, de punta a punta. Para entrar a una sala, todos tienen que tener esta versión: las anteriores no se conectan.</li>
+          <li>La partida guarda la rebelión como la dejaste: quién está suelto, qué desarmaste y quién tiene la llave.</li>
+          <li>ANTENA habla con subtítulos y, si tu Windows tiene una voz en español, también en voz alta.</li>
+          <li>Al terminar el nivel 2 queda anotado tu mejor tiempo, y lo podés volver a jugar.</li>
+        </ul>
+      </article>
+
+      <h2 class="before">Novedades del 26 de diciembre</h2>
+      <p class="lead">La antena ya tiene final: sacás el último tornillo y te vienen a buscar.</p>
 
       <article class="making">
         <h3>El final del nivel 1</h3>
@@ -398,24 +441,6 @@
           <h3>Empieza el nivel 2</h3>
           <p>Te despertás en plena caída, adentro del contenedor, y aterrizás en otra base en medio del mar. Qué te espera ahí, mejor descubrilo vos.</p>
           <p>La plata y las mejoras viajan con vos. Los obreros, no.</p>
-        </div>
-      </article>
-
-      <article class="making">
-        <div class="pair flip">
-          <img src="img/zombis.webp" alt="Cinco obreros zombis, verdes y con los brazos estirados, se acercan por la espalda a un obrero distraído" loading="lazy" width="1600" height="900">
-          <div>
-            <h3>Obreros zombis</h3>
-            <p>Cada tanto, unos pocos suben desde el mar por las cadenas de la plataforma. Los primeros son los que se te cayeron en el nivel 1, con el mismo casco y el mismo nombre.</p>
-            <p>Son lentos y van por tu gente. Al obrero que muerden le quedan doce segundos: si no llegás a darle una mano, cambia de bando.</p>
-            <p>Con dos cachetadas se deshacen. O de un tiro, si conseguís el rifle.</p>
-            <p class="draft"><strong>Es una idea en prueba.</strong> El nivel 2 todavía se está conceptualizando y puede cambiar entero. Tampoco está decidido si los zombis se quedan.</p>
-          </div>
-        </div>
-        <div class="strip">
-          <figure><img src="img/zombi-trepa.webp" alt="Ramón, ahora zombi, trepa desde el mar por una cadena gigante" loading="lazy" width="960" height="540"><figcaption>Vuelven del agua</figcaption></figure>
-          <figure><img src="img/zombi-muerde.webp" alt="Fermín, agachado, avisa: «¡Me mordió un ex compañero!», mientras un zombi se aleja" loading="lazy" width="960" height="540"><figcaption>Muerden a tus obreros</figcaption></figure>
-          <figure><div class="clip"><video src="video/zombi-cachetadas.mp4" poster="img/video-zombi-cachetadas.webp" width="800" height="450" muted loop playsinline preload="none" aria-label="Un jugador le da dos cachetadas a un zombi, que cae y se deshace"></video></div><figcaption>Dos cachetadas y chau</figcaption></figure>
         </div>
       </article>
 
@@ -777,7 +802,7 @@
   // "Ver el video" y "Video" bajan hasta el de las cachetadas y también lo arrancan.
   for (const a of document.querySelectorAll("[data-watch]")) a.addEventListener("click", () => document.getElementById("film").play().catch(() => {}));
 
-  // Clips mudos (obreros y zombis): se mueven sólo mientras están a la vista, y cada uno se puede frenar.
+  // Clips mudos de los obreros: se mueven sólo mientras están a la vista, y cada uno se puede frenar.
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PLAY = '<path d="M5 2v20l17-10z"/>', PAUSE = '<path d="M4 2h6v20H4zM14 2h6v20h-6z"/>';
   const seen = new IntersectionObserver((list) => {
