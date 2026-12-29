@@ -319,14 +319,14 @@
   <div class="wrap">
     <h1><img src="img/logo-antena.webp" alt="ANTENA" width="900" height="172"></h1>
     <p>Desarmá una antena gigante, tornillo por tornillo</p>
-    <a class="watch" href="#video" data-watch><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10z"/></svg>Ver el video</a>
+    <a class="watch" href="#trailer" id="watch"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10z"/></svg>Ver el video</a>
   </div>
 </header>
 
 <main>
   <section class="wrap plate shop" aria-label="Capturas y ficha del juego">
     <div>
-      <div class="view">
+      <div class="view" id="trailer">
         <div class="track" id="track" tabindex="-1"></div>
         <button class="arrow prev" id="prev" aria-label="Captura anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M16 3 7 12l9 9"/></svg></button>
         <button class="arrow next" id="next" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="m8 3 9 9-9 9"/></svg></button>
@@ -799,7 +799,7 @@
     film.addEventListener("ended", () => { play.hidden = false; });
   }
   document.querySelectorAll(".player video").forEach(player);
-  // "Ver el video" y "Video" bajan hasta el de las cachetadas y también lo arrancan.
+  // "Video", en la barra, baja hasta el de las cachetadas y también lo arranca.
   for (const a of document.querySelectorAll("[data-watch]")) a.addEventListener("click", () => document.getElementById("film").play().catch(() => {}));
 
   // Clips mudos de los obreros: se mueven sólo mientras están a la vista, y cada uno se puede frenar.
@@ -905,6 +905,12 @@
   addEventListener("resize", () => track.scrollTo({ left: now * track.clientWidth, behavior: "instant" }));
   $("prev").onclick = () => go(now - 1);
   $("next").onclick = () => go(now + 1);
+  // "Ver el video" baja hasta el carrusel, lo pone en el tráiler y lo arranca.
+  $("watch").addEventListener("click", () => {
+    const i = SHOTS.findIndex((s) => s[2] === "trailer");
+    go(i);
+    track.children[i].querySelector("video").play().catch(() => {});
+  });
   zoom.onclick = () => zoom.close();
   document.querySelector(".view").addEventListener("keydown", (e) => {
     if (e.target.tagName === "VIDEO") return;  // ahí las flechas adelantan y atrasan
