@@ -5,8 +5,8 @@ Página de descarga del juego: <https://sralan.github.io/gameweb/antena/>
 ```
 index.html   La página entera (textos, estilos y código)
 img/         Capturas del juego y piezas de su menú (logo, placas, tornillo)
-video/       Los videos: el de los obreros y el del final (1280 × 720), el de las cachetadas (vertical, 720 × 1280)
-             y los clips mudos obrero-*.mp4 (800 × 450)
+video/       Los videos: el tráiler (1920 × 1080, el primero del carrusel), el de los obreros y el del final
+             (1280 × 720), el de las cachetadas (vertical, 720 × 1280) y los clips mudos obrero-*.mp4 (800 × 450)
 ```
 
 - **Cambiar la descarga**: en `index.html`, `DRIVE_ID` es el identificador del archivo de Google Drive. Si en Drive
