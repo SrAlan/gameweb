@@ -219,6 +219,10 @@
   .nums li:nth-child(3) { background: #6b7077; color: #fff; }
   .nums li:nth-child(4) { background: #2b2d33; color: #fff; }
   .nums li:nth-child(5) { background: #9e3321; color: #fff; }
+  /* Las caritas de los drones, con sus píxeles tal cual */
+  .moods { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 16px; margin-top: 22px; }
+  .moods li { font-weight: 700; line-height: 1.3; }
+  .moods img { aspect-ratio: 4 / 3; margin-bottom: 9px; image-rendering: pixelated; background: #000; }
   .small { margin-top: clamp(48px, 6vw, 76px); }
   .small ul { margin: 10px 0 0 22px; max-width: 64ch; }
   .small li + li { margin-top: 6px; }
@@ -287,6 +291,7 @@
     .pair, .pair.flip, .trio, .steps, .duo { grid-template-columns: minmax(0, 1fr); }
     .pair.flip img { order: 0; }
     .strip, .acts { grid-template-columns: minmax(0, 1fr); }
+    .moods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .arrow { width: 38px; height: 54px; }
     .minis button { flex-basis: 92px; }
     .get { border-width: 28px; border-image-width: 32px; padding: 0; }
@@ -372,12 +377,64 @@
 
   <section class="news" id="novedades" aria-labelledby="t-news">
     <div class="wrap">
-      <h2 id="t-news">Novedades del 28 de diciembre</h2>
+      <h2 id="t-news">Novedades del 29 de diciembre</h2>
+      <p class="lead">Los drones estrenan modelo, gancho y una cara que no sabe disimular.</p>
+
+      <article class="pair">
+        <img src="img/dron.webp" alt="El dron nuevo, amarillo y negro, con dos hélices, una antenita roja, una pinza abajo y una cara contenta en la pantalla" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Drones con cara</h3>
+          <p>Dos hélices que se inclinan para doblar, una antenita que se sacude al frenar y una pantalla donde se les nota todo.</p>
+          <p>Lo usan todos: los que traen tus pedidos, los armados y el que te recibe en el nivel 2.</p>
+        </div>
+      </article>
+
+      <article class="making">
+        <h3>Qué quiere decir cada una</h3>
+        <ul class="moods">
+          <li><img src="img/caritas/entregando.png" alt="" loading="lazy" width="28" height="21">Trae tu pedido</li>
+          <li><img src="img/caritas/guino.png" alt="" loading="lazy" width="28" height="21">Lo acaba de soltar</li>
+          <li><img src="img/caritas/feliz.png" alt="" loading="lazy" width="28" height="21">Trabajo cumplido</li>
+          <li><img src="img/caritas/fastidiado.png" alt="" loading="lazy" width="28" height="21">Tocaste un tornillo que no debías</li>
+          <li><img src="img/caritas/buscando.png" alt="" loading="lazy" width="28" height="21">Busca a alguien</li>
+          <li><img src="img/caritas/enojado.png" alt="" loading="lazy" width="28" height="21">Lo encontró</li>
+          <li><img src="img/caritas/malo.png" alt="" loading="lazy" width="28" height="21">Le acertó</li>
+          <li><img src="img/caritas/esfuerzo.png" alt="" loading="lazy" width="28" height="21">Se lo lleva, y pesa</li>
+          <li><img src="img/caritas/asustado.png" alt="" loading="lazy" width="28" height="21">Le sacaste un tornillo a él</li>
+          <li><img src="img/caritas/roto.png" alt="" loading="lazy" width="28" height="21">Le sacaste los dos</li>
+        </ul>
+      </article>
+
+      <article class="pair flip">
+        <img src="img/dron-gancho.webp" alt="Dos drones bajan cajas verdes, cada una colgada del gancho que llevan en la punta de su cuerda" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>El gancho baja de verdad</h3>
+          <p>La pinza que llevan abajo va en la punta de la cuerda: baja, agarra la carga y vuelve a subir cuando la suelta. Con eso traen cajas y contenedores.</p>
+        </div>
+      </article>
+
+      <article class="pair">
+        <img src="img/dron-enojado.webp" alt="Un dron con cara roja de enojado apunta con su mira láser frente a las jaulas del galpón" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Y también se enojan</h3>
+          <p>En el nivel 2, con ese mismo gancho se llevan a los obreros que se escaparon. Si ves esta cara, corré.</p>
+        </div>
+      </article>
+
+      <article class="small">
+        <h3>Y además</h3>
+        <ul>
+          <li>El presidente de ANTENA también tiene modelo nuevo. No hay foto: te espera en su despacho.</li>
+          <li>Todo esto llega con la próxima versión. La descarga de hoy, la del 28, todavía trae los modelos anteriores.</li>
+        </ul>
+      </article>
+
+      <h2 class="before">Novedades del 28 de diciembre</h2>
       <p class="lead">El nivel 2 es nuevo de punta a punta: las instalaciones centrales de ANTENA, 72 obreros enjaulados y una rebelión por empezar.</p>
       <p class="draft"><strong>Los modelos del nivel 2 son provisionales.</strong> Ya estamos modelando en 3D los definitivos, que van a reemplazar a los que ves ahora en el juego y en estas fotos.</p>
 
       <article class="pair">
-        <img src="img/nivel-2-dron.webp" alt="Un dron blanco con cara sonriente flota en la recepción, frente a un mostrador que dice «Su tiempo es nuestro»" loading="lazy" width="1600" height="900">
+        <img src="img/nivel-2-dron.webp" alt="Un dron amarillo con cara sonriente flota en la recepción, frente a un mostrador que dice «Su tiempo es nuestro»" loading="lazy" width="1600" height="900">
         <div>
           <h3>Las instalaciones centrales</h3>
           <p>La base donde caés tiene oficinas, un galpón lleno de contenedores, grúas y torres. Son más de 8.000 tornillos, y todo se desarma.</p>
@@ -591,7 +648,7 @@
           <p>En tu contenedor hay una maleta para elegir camisilla, short, zapatillas y qué tan gordo querés ser. Los demás te ven igual.</p>
         </article>
         <article>
-          <img src="img/drones.webp" alt="Drones dejando cajas verdes que brillan cerca de la antena" loading="lazy" width="1140" height="641">
+          <img src="img/drones.webp" alt="Drones dejando cajas verdes que brillan cerca de la antena" loading="lazy" width="1600" height="900">
           <h3>Llaves por dron</h3>
           <p>Hay cinco llaves y cada una abre tornillos más grandes. Las pedís en la tienda y llegan volando, en una caja que también hay que desatornillar.</p>
         </article>
@@ -836,6 +893,7 @@
     ["premio-mayor", "Premio mayor en La Tuerca de Oro"],
     ["cachetada", "Ana y Beto resuelven sus diferencias"],
     ["plato-desarmado", "Panel por panel, el plato se viene abajo"],
+    ["dron", "Los drones nuevos: se les nota todo en la cara"],
     ["caja", "Hasta la caja de la llave viene atornillada"],
     ["trepar", "Las dos manos en la viga"],
     ["cuerda", "Una cuerda puesta sirve para todos"],
