@@ -11,7 +11,7 @@ video/       Los videos: el tráiler (1920 × 1080, el primero del carrusel), el
 
 - **Cambiar la descarga**: en `index.html`, `DRIVE_ID` es el identificador del archivo de Google Drive. Si en Drive
   subís la versión nueva con *Administrar versiones*, el enlace sigue siendo el mismo y no hay que tocar nada.
-  El tamaño (52 MB) y la versión están escritos en el texto.
+  El tamaño (59 MB) y la versión están escritos en el texto.
 - **Cambiar las capturas**: la lista `SHOTS`. Cada una lleva `img/nombre.webp` (1600 × 900) y `img/mini-nombre.webp`
   (256 × 144). Si es un video, lleva un tercer dato, el nombre del archivo en `video/`, y la imagen es su portada.
 - **Las caritas de los drones** (`img/caritas/`) son las texturas del juego (`models/drone/caras`, 24 × 17 píxeles) con

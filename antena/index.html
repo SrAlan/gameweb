@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ANTENA: desarmá una antena gigante, tornillo por tornillo</title>
-<meta name="description" content="Una antena de 100 metros en medio del mar, 11.124 tornillos y hasta cuatro amigos con llaves inglesas. Descarga gratuita para Windows.">
+<meta name="description" content="Una antena de 100 metros en medio del mar, 11.124 tornillos y hasta cinco amigos con llaves inglesas. Descarga gratuita para Windows.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ANTENA">
-<meta property="og:description" content="Desarmá una antena gigante, tornillo por tornillo. Solo o con hasta tres amigos en línea.">
+<meta property="og:description" content="Desarmá una antena gigante, tornillo por tornillo. Solo o con hasta cuatro amigos por Steam.">
 <meta property="og:url" content="https://sralan.github.io/gameweb/antena/">
 <meta property="og:image" content="https://sralan.github.io/gameweb/antena/img/portada.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -190,6 +190,9 @@
   .news kbd { color: #fff; }
   .news article p { margin-top: 10px; max-width: 58ch; }
   .news img { width: 100%; object-fit: cover; border: 4px solid var(--ink); }
+  .cover { margin-top: clamp(24px, 3vw, 36px); }
+  .cover img { display: block; aspect-ratio: 16 / 9; height: auto; }
+  .cover figcaption { font: 900 21px/1.2 var(--display); margin-top: 12px; }
   .fall { margin-top: 44px; }
   .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
   .strip img { aspect-ratio: 16 / 9; }
@@ -210,6 +213,7 @@
   .duo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
   .duo img { aspect-ratio: 16 / 10; }
   .duo figcaption { font-weight: 700; margin-top: 8px; }
+  .duo.screens img { aspect-ratio: 16 / 9; }
   .strip.joints { margin-top: 22px; }
   /* Números de tornillo, con el color de cada tamaño en el juego */
   .nums { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -342,9 +346,9 @@
     <div class="about">
       <p>Te dejaron en una plataforma en medio del mar con una llave inglesa y una antena parabólica de 100 metros. Sacale los tornillos, hacé caer las piezas, vendé la chatarra y comprá mejores herramientas hasta que no quede nada en pie.</p>
       <dl class="facts">
-        <dt>Versión</dt><dd>1.0, 28 dic 2026</dd>
+        <dt>Versión</dt><dd>1.0, 30 dic 2026</dd>
         <dt>Precio</dt><dd>Gratis</dd>
-        <dt>Jugadores</dt><dd>1 a 4, en línea</dd>
+        <dt>Jugadores</dt><dd>1 a 5, en línea por Steam</dd>
         <dt>Sistema</dt><dd>Windows de 64 bits</dd>
         <dt>Controles</dt><dd>Teclado y mouse, o joystick</dd>
         <dt>Idioma</dt><dd>Español</dd>
@@ -359,7 +363,7 @@
   <section class="wrap get" id="descargar" aria-labelledby="t-get">
     <div>
       <h2 id="t-get">Descargar ANTENA 1.0</h2>
-      <p>Windows de 64 bits, 52 MB en un archivo .rar</p>
+      <p>Windows de 64 bits, 59 MB en un archivo .rar</p>
     </div>
     <a class="dl" data-download><img src="img/bolt-head.webp" alt="" width="142" height="119">Descargar gratis</a>
   </section>
@@ -377,7 +381,52 @@
 
   <section class="news" id="novedades" aria-labelledby="t-news">
     <div class="wrap">
-      <h2 id="t-news">Novedades del 29 de diciembre</h2>
+      <h2 id="t-news">Novedades del 30 de diciembre</h2>
+      <p class="lead">El multijugador ahora va por Steam: invitás a tus amigos desde el juego, sin códigos, y entran hasta cinco.</p>
+
+      <figure class="cover">
+        <img src="img/steam-portada.webp" alt="Vista en primera persona desde lo alto de la antena: una mano estirada no llega a agarrar a un personaje que cae al vacío con el ícono de Photon sobre la cabeza; en la pasarela, otro con el ícono de Steam saluda" loading="lazy" width="1600" height="900">
+        <figcaption>Photon se nos soltó. Steam ya estaba arriba.</figcaption>
+      </figure>
+
+      <article class="pair">
+        <img src="img/steam-salas.webp" alt="Pantalla Jugar en línea: el botón Crear sala, tu nombre y la lista de salas de tus amigos, cada una con su botón Unirse" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Las salas de tus amigos, a la vista</h3>
+          <p>En «Jugar en línea» creás la tuya o te unís a la de un amigo, que aparece sola en la lista. Ya no hay que dictar ningún código.</p>
+          <p>Si alguien tiene otra versión del juego, ahí mismo te avisa.</p>
+        </div>
+      </article>
+
+      <article class="pair flip">
+        <img src="img/steam-invitar.webp" alt="Pantalla Invitar amigos: quiénes están en la sala y la lista de amigos conectados, cada uno con su botón Invitar" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Invitá con un botón</h3>
+          <p>Con la sala abierta, apretá <kbd>Esc</kbd> y entrá en «Invitar amigos». Ves quién está conectado a Steam y quién ya tiene el juego abierto.</p>
+          <p>También podés invitar con <kbd>Shift</kbd> <kbd>Tab</kbd>, si tenés activada la interfaz de Steam.</p>
+        </div>
+      </article>
+
+      <article class="making">
+        <h3>De un lado y del otro</h3>
+        <div class="duo screens">
+          <figure><img src="img/steam-pausa.webp" alt="Menú de pausa con los botones Continuar, Configuración, Invitar amigos, Salir de la sala y Salir del juego" loading="lazy" width="1600" height="900"><figcaption>El que invita lo hace desde la pausa</figcaption></figure>
+          <figure><img src="img/steam-invitacion.webp" alt="Cartel «Te invitaron: Ana te invita a su sala», con los botones No, volver y Entrar" loading="lazy" width="1600" height="900"><figcaption>El otro decide si entra, y su partida queda guardada</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="small">
+        <h3>Antes de jugar en línea</h3>
+        <ul>
+          <li>Todos necesitan Steam abierto y esta versión del juego: las anteriores no se conectan. Para jugar solo, Steam no hace falta.</li>
+          <li>Para entrar a tu sala, tu amigo tiene que tener ANTENA abierto.</li>
+          <li>Mientras jugás, Steam va a decir que estás en «Spacewar». Es el nombre que usa para los juegos en prueba, no un error.</li>
+          <li>El quinto jugador también tiene su contenedor.</li>
+          <li>La descarga ya está actualizada, y trae también la capacitación y los drones del 29.</li>
+        </ul>
+      </article>
+
+      <h2 class="before">Novedades del 29 de diciembre</h2>
       <p class="lead">El menú de inicio suma una capacitación, y los drones estrenan modelo, gancho y una cara que no sabe disimular.</p>
 
       <article class="pair flip">
@@ -453,7 +502,6 @@
         <ul>
           <li>El presidente de ANTENA también tiene modelo nuevo. No hay foto: te espera en su despacho.</li>
           <li>Si ya venías jugando, también podés hacer la capacitación: tu partida queda como estaba.</li>
-          <li>Todo esto llega con la próxima versión. La descarga de hoy, la del 28, no tiene la capacitación y todavía trae los modelos anteriores.</li>
         </ul>
       </article>
 
@@ -712,7 +760,7 @@
       <img src="img/trepar.webp" alt="Las manos del personaje agarradas a una viga, vistas en primera persona" loading="lazy" width="1600" height="900">
 
       <h3>Llamá a tus amigos</h3>
-      <p>Creás una sala, pasás un código de cinco letras y listo. Cada uno tiene su contenedor y su llave, pero la plata es de todos, incluida la que alguien pierda en la tragamonedas.</p>
+      <p>Creás una sala y los invitás por Steam, sin códigos. Entran hasta cinco. Cada uno tiene su contenedor y su llave, pero la plata es de todos, incluida la que alguien pierda en la tragamonedas.</p>
     </div>
 
     <div class="side">
@@ -720,7 +768,7 @@
         <h3>Características</h3>
         <ul class="bolts">
           <li>Un jugador</li>
-          <li>Cooperativo en línea, hasta 4</li>
+          <li>Cooperativo por Steam, hasta 5</li>
           <li>Chat de voz</li>
           <li>Obreros para contratar</li>
           <li>Teclado y mouse, o joystick</li>
@@ -848,11 +896,11 @@
     <div class="wrap">
       <h2 id="t-inst">Cómo instalarlo</h2>
       <ol class="steps">
-        <li><strong>Bajá el archivo</strong><p>Son 52 MB y se descarga desde Google Drive.</p></li>
+        <li><strong>Bajá el archivo</strong><p>Son 59 MB y se descarga desde Google Drive.</p></li>
         <li><strong>Descomprimilo</strong><p>Con WinRAR o 7-Zip. Dejá todos los archivos juntos en la misma carpeta.</p></li>
         <li><strong>Abrí el juego</strong><p>Si Windows avisa que no lo conoce, tocá «Más información» y después «Ejecutar de todas formas».</p></li>
       </ol>
-      <p class="needs">Necesitás Windows 10 u 11 de 64 bits y una placa de video compatible con DirectX 12. Para jugar en línea, todos tienen que tener la misma versión.</p>
+      <p class="needs">Necesitás Windows 10 u 11 de 64 bits y una placa de video compatible con DirectX 12. Para jugar en línea, todos necesitan Steam abierto y la misma versión del juego.</p>
       <div class="get">
         <div>
           <h2>¿Listo para el primer tornillo?</h2>
@@ -864,7 +912,7 @@
   </section>
 </main>
 
-<footer><div class="wrap">ANTENA 1.0. Las imágenes y los videos son del juego.</div></footer>
+<footer><div class="wrap">ANTENA 1.0. Las imágenes y los videos son del juego. Steam y Photon son marcas de sus dueños, que no tienen nada que ver con ANTENA.</div></footer>
 
 <dialog id="zoom" aria-label="Captura ampliada"><img alt=""></dialog>
 
