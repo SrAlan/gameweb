@@ -273,7 +273,7 @@
     /* La foto va entera abajo del título, con el coach y la patada a la vista */
     .top { background: var(--ink); }
     .top .wrap { padding: 26px 0 34px; }
-    .top .wrap::before { content: ""; order: 1; width: 100vw; margin: 6px 0 -52px -16px; aspect-ratio: 1040 / 660;
+    .top .wrap::before { content: ""; order: 1; width: calc(100% + 32px); margin: 6px 0 -52px -16px; aspect-ratio: 1040 / 660;
       background: linear-gradient(var(--ink), transparent 14%, transparent 70%, var(--ink)), url("img/cabecera-chica.webp") center / cover; }
     .top .mic { order: 2; position: relative; }
     .watch { order: 3; }
