@@ -12,10 +12,11 @@ video/       pelea.mp4, con sonido (1600 × 840); los clips mudos de Novedades (
 - **Poner la descarga**: en `index.html`, `DRIVE_ID` es el identificador del archivo de Google Drive, lo que va entre
   `/d/` y `/view` en el enlace para compartir. Mientras esté vacío, los botones dicen «Muy pronto» y no llevan a ningún
   lado. El archivo tiene que estar compartido como «Cualquier persona con el enlace».
-- **Sacar una versión nueva**: si en Drive la subís con *Administrar versiones*, el enlace no cambia. En la página hay que
-  cambiar el número (1.2.4) y el tamaño (118 MB), que están escritos en el texto.
+- **Sacar una versión nueva**: si en Drive la subís con *Administrar versiones*, el enlace no cambia. En la página, todo sale de
+  tres líneas de `index.html`: `RELEASES` (tamaño y fecha de cada versión), `LATEST` (la última) y `ON_DRIVE` (la que tiene
+  adentro el archivo de Drive). Mientras las dos no digan lo mismo, la página avisa que la nueva está por subir.
 - **Agregar una novedad**: van arriba de todo en la sección `#novedades`, cada una en un `<article class="pair">`; con
-  `pair flip` la imagen queda a la derecha. Lo que deja de ser nuevo pasa abajo de «Más temprano, el mismo día».
+  `pair flip` la imagen queda a la derecha. Lo que deja de ser nuevo pasa abajo de «Antes, el 30 de diciembre».
 - **Cambiar las capturas**: la lista `SHOTS`. Cada una lleva `img/nombre.webp` (1600 × 900) y `img/mini-nombre.webp`
   (256 × 144).
 - **Agregar una orden a «Gritale algo»**: la lista `ORDERS`, con su clip en `video/orden-nombre.mp4`. Todos arrancan con los
