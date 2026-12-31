@@ -357,7 +357,7 @@
         <dt>Jugadores</dt><dd>1, o de 2 a 5 en línea por Steam</dd>
         <dt>Controles</dt><dd>Tu voz</dd>
         <dt>Combos</dt><dd>14, y uno sorpresa</dd>
-        <dt>Mejoras</dt><dd>66 para comprar</dd>
+        <dt>Mejoras</dt><dd>69 para comprar</dd>
         <dt>Sistema</dt><dd>Windows de 64 bits</dd>
         <dt>Idioma</dt><dd>Español</dd>
       </dl>
@@ -407,8 +407,37 @@
 
   <section class="news" id="novedades" aria-labelledby="t-news">
     <div class="wrap">
-      <h2 id="t-news">Novedades de la 1.4.0</h2>
-      <p class="lead">Hay tres leyendas nuevas para gritarle. Se compran en la parte rosa del árbol, y si alguna vez viste una pelea de película las vas a reconocer.</p>
+      <h2 id="t-news">Novedades de la 1.4.1</h2>
+      <p class="lead">Llegó la lucha libre: ahora se trepa a la esquina y se tira.</p>
+
+      <article class="pair">
+        <div class="clip"><video src="video/orden-desde-las-cuerdas.mp4" poster="img/video-desde-las-cuerdas.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="Tu peleador corre a la esquina, se trepa a las sogas, junta las manos arriba de la cabeza con una capa roja puesta y se tira acostado en el aire encima del rival"></video></div>
+        <div>
+          <h3>Desde las cuerdas</h3>
+          <p>Corre a la esquina, se trepa, junta las manos arriba de la cabeza y se le tira encima con todo el cuerpo. La capa le aparece sola.</p>
+          <p>No hay guardia que lo tape. Ahora, si el otro se corre, el panzazo es contra la lona. También podés gritarle «lucha libre».</p>
+        </div>
+      </article>
+
+      <article class="pair flip">
+        <img src="img/arriba.webp" alt="Tu peleador parado arriba de la esquina con las manos juntas y una capa roja. Abajo, el rival lo mira y dice: «Profe... ¿qué hace ahí arriba?»" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>«Profe... ¿qué hace ahí arriba?»</h3>
+          <p>Parado en las sogas no lo alcanza ninguna piña. Una vez que se tiró, lo único que lo baja del aire es la patada de la grulla.</p>
+          <p>En el árbol se compra después de Saltar la soga. Con Peso pesado cae más fuerte, y con Trepador sube más rápido y se cansa menos.</p>
+        </div>
+      </article>
+
+      <article class="block">
+        <h3>Para tener en cuenta</h3>
+        <ul>
+          <li>La barra del micrófono ahora también te dice qué leyenda entendió. Antes se quedaba con la orden anterior.</li>
+          <li>El salto anda igual en línea, pero la 1.4.1 no se conecta con la 1.4.0: tienen que tener todos la misma.</li>
+        </ul>
+      </article>
+
+      <h2 class="before">Antes, en la 1.4.0</h2>
+      <p class="lead">Salieron tres leyendas para gritarle. Se compran en la parte rosa del árbol, y si alguna vez viste una pelea de película las vas a reconocer.</p>
 
       <article class="pair">
         <div class="clip"><video src="video/orden-onda-vital.mp4" poster="img/video-onda-vital.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="Tu peleador junta una bola de luz entre las manos y suelta un rayo azul que empuja al rival hasta las sogas"></video></div>
@@ -435,14 +464,6 @@
           <p>Se para en una pata y espera. Apenas el otro tira algo, salta y le patea la cara. No hay guardia que la tape.</p>
           <p>Eso sí: parado así aguanta un golpe. Con el segundo, se cae.</p>
         </div>
-      </article>
-
-      <article class="block">
-        <h3>Para tener en cuenta</h3>
-        <ul>
-          <li>El árbol ahora tiene 66 mejoras: cada leyenda nueva trae dos propias.</li>
-          <li>Para jugar en línea, todos tienen que bajar la 1.4.0. El que siga con la 1.3.0 no se va a poder conectar.</li>
-        </ul>
       </article>
 
       <h2 class="before">Antes, en la 1.3.0</h2>
@@ -587,7 +608,7 @@
         <tr><th scope="row">Cómo</th><td>«pegá fuerte», «pegá rápido», «contragolpeá», «metete encima»</td></tr>
         <tr><th scope="row">Cuándo</th><td>«si se acerca, rodillazo»</td></tr>
         <tr><th scope="row">Un combo</th><td>El nombre y listo. Son los de la hoja de combos.</td></tr>
-        <tr><th scope="row">Una leyenda</th><td>«onda vital», «ya estás muerto», «la grulla», «quinta puerta»</td></tr>
+        <tr><th scope="row">Una leyenda</th><td>«desde las cuerdas», «onda vital», «ya estás muerto», «la grulla», «quinta puerta»</td></tr>
       </table>
       <p>El reconocimiento de voz corre en tu computadora, sin internet, y no guarda el audio. En línea, a los demás sólo les llega lo que hablás por el chat de la sala.</p>
     </div>
@@ -642,10 +663,10 @@
 
 <script>
   // Archivo de Google Drive con el juego. Mientras esté vacío, los botones dicen "Muy pronto".
-  const DRIVE_ID = "1tfYE6Weza512CjI-LD6XYtwXFhQFX6sk";
+  const DRIVE_ID = "1swZcxooifhDQJLOJmobXt5fowCyUUg9q";
   // Qué versión tiene adentro ese archivo y cuál es la última. Al subir la nueva a Drive, ON_DRIVE pasa a decir lo mismo que LATEST.
-  const ON_DRIVE = "1.4.0", LATEST = "1.4.0";
-  const RELEASES = { "1.2.4": ["118 MB", "30 dic 2026"], "1.3.0": ["118 MB", "31 dic 2026"], "1.4.0": ["118 MB", "31 dic 2026"] };
+  const ON_DRIVE = "1.4.1", LATEST = "1.4.1";
+  const RELEASES = { "1.2.4": ["118 MB", "30 dic 2026"], "1.3.0": ["118 MB", "31 dic 2026"], "1.4.0": ["118 MB", "31 dic 2026"], "1.4.1": ["118 MB", "31 dic 2026"] };
   const [SIZE, DAY] = RELEASES[ON_DRIVE], FRESH = ON_DRIVE === LATEST;
   for (const a of document.querySelectorAll("[data-download]")) {
     if (DRIVE_ID) a.href = `https://drive.google.com/uc?export=download&id=${DRIVE_ID}`;
@@ -689,7 +710,7 @@
     ["patea alto", "Patadas a la cabeza"],
     ["si se acerca, rodillazo", "Si se acerca: rodillazos"],
     ["pegale en la cara", "Piñas a la cabeza"],
-    ["onda vital", "Onda vital"],
+    ["lucha libre", "Desde las cuerdas"],
     ["cubrite arriba", "Cubrirse arriba"],
     ["cabeza sofá cabezazo", "Cabezazo a la cabeza"],
     ["piña piña piña piña piña", "Piñas"],
@@ -729,6 +750,7 @@
       ["onda vital", "Onda vital", "onda-vital", "Junta la bola y la suelta: un rayo que cruza el ring. Una vez por pelea."],
       ["ya estás muerto", "Ya estás muerto", "ya-estas-muerto", "Unos toques, tres, dos, uno y pum."],
       ["la grulla", "La grulla", "la-grulla", "Espera en una pata y patea apenas el otro tira."],
+      ["desde las cuerdas", "Desde las cuerdas", "desde-las-cuerdas", "Se trepa a la esquina y le cae encima. Si el otro se corre, se la da contra la lona."],
     ]],
   ];
   const stage = $("order-video"), shout = mic($("order-mic"));
@@ -812,6 +834,8 @@
 
   // Capturas: [archivo en img/, texto]
   const SHOTS = [
+    ["desde-las-cuerdas", "Desde las cuerdas: ¡¡al vuelo!!"],
+    ["arriba", "«Profe... ¿qué hace ahí arriba?»"],
     ["onda-vital", "¡¡Onda vital!!"],
     ["ya-estas-muerto", "Tres, dos, uno…"],
     ["la-grulla", "La grulla, justo cuando el otro tiró"],
