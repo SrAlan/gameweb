@@ -357,7 +357,7 @@
         <dt>Jugadores</dt><dd>1, o de 2 a 5 en línea por Steam</dd>
         <dt>Controles</dt><dd>Tu voz</dd>
         <dt>Combos</dt><dd>14, y uno sorpresa</dd>
-        <dt>Mejoras</dt><dd>57 para comprar</dd>
+        <dt>Mejoras</dt><dd>66 para comprar</dd>
         <dt>Sistema</dt><dd>Windows de 64 bits</dd>
         <dt>Idioma</dt><dd>Español</dd>
       </dl>
@@ -407,7 +407,45 @@
 
   <section class="news" id="novedades" aria-labelledby="t-news">
     <div class="wrap">
-      <h2 id="t-news">Novedades de la 1.3.0</h2>
+      <h2 id="t-news">Novedades de la 1.4.0</h2>
+      <p class="lead">Hay tres leyendas nuevas para gritarle. Se compran en la parte rosa del árbol, y si alguna vez viste una pelea de película las vas a reconocer.</p>
+
+      <article class="pair">
+        <div class="clip"><video src="video/orden-onda-vital.mp4" poster="img/video-onda-vital.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="Tu peleador junta una bola de luz entre las manos y suelta un rayo azul que empuja al rival hasta las sogas"></video></div>
+        <div>
+          <h3>Onda vital</h3>
+          <p>Se agacha, junta una bola de luz entre las manos y la suelta. Es un rayo que cruza todo el ring y se lleva puesto al que esté en el medio.</p>
+          <p>Sale una vez por pelea, así que fijate que el otro no se esté cubriendo. Con la mejora Otra onda, te da para repetir.</p>
+        </div>
+      </article>
+
+      <article class="pair flip">
+        <div class="clip"><video src="video/orden-ya-estas-muerto.mp4" poster="img/video-ya-estas-muerto.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="Tu peleador le da varios toques al rival, aparece una cuenta regresiva, al rival se le infla la cabeza y explota un cartel que dice PUM"></video></div>
+        <div>
+          <h3>Ya estás muerto</h3>
+          <p>Unos toques que casi no duelen. El otro se ríe, dice que le hicieron cosquillas y entonces ve el número: tres, dos, uno.</p>
+          <p>Mientras corre la cuenta, que le siga pegando: cada golpe que entre hace más grande la explosión.</p>
+        </div>
+      </article>
+
+      <article class="pair">
+        <div class="clip"><video src="video/orden-la-grulla.mp4" poster="img/video-la-grulla.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="Tu peleador se para en una pata con los brazos abiertos y alas doradas, y cuando el rival tira le patea la cara en el aire"></video></div>
+        <div>
+          <h3>La grulla</h3>
+          <p>Se para en una pata y espera. Apenas el otro tira algo, salta y le patea la cara. No hay guardia que la tape.</p>
+          <p>Eso sí: parado así aguanta un golpe. Con el segundo, se cae.</p>
+        </div>
+      </article>
+
+      <article class="block">
+        <h3>Para tener en cuenta</h3>
+        <ul>
+          <li>El árbol ahora tiene 66 mejoras: cada leyenda nueva trae dos propias.</li>
+          <li>Para jugar en línea, todos tienen que bajar la 1.4.0. El que siga con la 1.3.0 no se va a poder conectar.</li>
+        </ul>
+      </article>
+
+      <h2 class="before">Antes, en la 1.3.0</h2>
       <p class="lead">En línea ahora se juega como en el incremental: cada uno junta su plata, arma su árbol y, cuando le toca mirar, apuesta.</p>
 
       <article class="pair">
@@ -432,7 +470,7 @@
       <article class="pair flip">
         <img src="img/arbol.webp" alt="El árbol de habilidades completo: el gimnasio en el centro y ramas de ocho colores con las mejoras y sus precios" loading="lazy" width="1600" height="900">
         <div>
-          <h3>El árbol creció: 57 mejoras</h3>
+          <h3>Un árbol mucho más grande</h3>
           <p>Hay una rama entera para esquivar. Con ella ve venir más golpes, recupera aire con cada uno que pasa de largo y encima se lo pagan.</p>
           <p>La quinta puerta y el ora ora ahora se compran y se mejoran. Y hay tres combos nuevos: demoledora, huracán y licuadora.</p>
         </div>
@@ -549,6 +587,7 @@
         <tr><th scope="row">Cómo</th><td>«pegá fuerte», «pegá rápido», «contragolpeá», «metete encima»</td></tr>
         <tr><th scope="row">Cuándo</th><td>«si se acerca, rodillazo»</td></tr>
         <tr><th scope="row">Un combo</th><td>El nombre y listo. Son los de la hoja de combos.</td></tr>
+        <tr><th scope="row">Una leyenda</th><td>«onda vital», «ya estás muerto», «la grulla», «quinta puerta»</td></tr>
       </table>
       <p>El reconocimiento de voz corre en tu computadora, sin internet, y no guarda el audio. En línea, a los demás sólo les llega lo que hablás por el chat de la sala.</p>
     </div>
@@ -605,8 +644,8 @@
   // Archivo de Google Drive con el juego. Mientras esté vacío, los botones dicen "Muy pronto".
   const DRIVE_ID = "1tfYE6Weza512CjI-LD6XYtwXFhQFX6sk";
   // Qué versión tiene adentro ese archivo y cuál es la última. Al subir la nueva a Drive, ON_DRIVE pasa a decir lo mismo que LATEST.
-  const ON_DRIVE = "1.3.0", LATEST = "1.3.0";
-  const RELEASES = { "1.2.4": ["118 MB", "30 dic 2026"], "1.3.0": ["118 MB", "31 dic 2026"] };
+  const ON_DRIVE = "1.4.0", LATEST = "1.4.0";
+  const RELEASES = { "1.2.4": ["118 MB", "30 dic 2026"], "1.3.0": ["118 MB", "31 dic 2026"], "1.4.0": ["118 MB", "31 dic 2026"] };
   const [SIZE, DAY] = RELEASES[ON_DRIVE], FRESH = ON_DRIVE === LATEST;
   for (const a of document.querySelectorAll("[data-download]")) {
     if (DRIVE_ID) a.href = `https://drive.google.com/uc?export=download&id=${DRIVE_ID}`;
@@ -650,6 +689,7 @@
     ["patea alto", "Patadas a la cabeza"],
     ["si se acerca, rodillazo", "Si se acerca: rodillazos"],
     ["pegale en la cara", "Piñas a la cabeza"],
+    ["onda vital", "Onda vital"],
     ["cubrite arriba", "Cubrirse arriba"],
     ["cabeza sofá cabezazo", "Cabezazo a la cabeza"],
     ["piña piña piña piña piña", "Piñas"],
@@ -686,6 +726,9 @@
     ["Leyendas", "--ink-3", [
       ["quinta puerta", "Quinta puerta", "puerta", "El otro coach: «¡¿Abrió la quinta puerta?!»"],
       ["ora ora ora ora ora ora ora ora ora", "Ora ora ora", "ora-ora", "Sigue mientras lo sigas diciendo.", "ora ora ora…"],
+      ["onda vital", "Onda vital", "onda-vital", "Junta la bola y la suelta: un rayo que cruza el ring. Una vez por pelea."],
+      ["ya estás muerto", "Ya estás muerto", "ya-estas-muerto", "Unos toques, tres, dos, uno y pum."],
+      ["la grulla", "La grulla", "la-grulla", "Espera en una pata y patea apenas el otro tira."],
     ]],
   ];
   const stage = $("order-video"), shout = mic($("order-mic"));
@@ -769,6 +812,9 @@
 
   // Capturas: [archivo en img/, texto]
   const SHOTS = [
+    ["onda-vital", "¡¡Onda vital!!"],
+    ["ya-estas-muerto", "Tres, dos, uno…"],
+    ["la-grulla", "La grulla, justo cuando el otro tiró"],
     ["quinta-puerta", "«¡¿Abrió la quinta puerta?!»"],
     ["apuestas", "¿Quién gana? Elegí cuánto le ponés"],
     ["vivo", "Si repetís la palabra, repite la piña"],
