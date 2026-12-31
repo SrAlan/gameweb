@@ -605,7 +605,7 @@
   // Archivo de Google Drive con el juego. Mientras esté vacío, los botones dicen "Muy pronto".
   const DRIVE_ID = "1tfYE6Weza512CjI-LD6XYtwXFhQFX6sk";
   // Qué versión tiene adentro ese archivo y cuál es la última. Al subir la nueva a Drive, ON_DRIVE pasa a decir lo mismo que LATEST.
-  const ON_DRIVE = "1.2.4", LATEST = "1.3.0";
+  const ON_DRIVE = "1.3.0", LATEST = "1.3.0";
   const RELEASES = { "1.2.4": ["118 MB", "30 dic 2026"], "1.3.0": ["118 MB", "31 dic 2026"] };
   const [SIZE, DAY] = RELEASES[ON_DRIVE], FRESH = ON_DRIVE === LATEST;
   for (const a of document.querySelectorAll("[data-download]")) {
