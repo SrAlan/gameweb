@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juegos desarrollados por Alan</title>
+<meta name="description" content="Los juegos que hizo Alan, todos juntos: ANTENA y MOKETE. Elegí uno para ver de qué va, mirar los videos y bajarlo gratis.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juegos desarrollados por Alan">
+<meta property="og:description" content="ANTENA, MOKETE y los que vengan. Gratis, para Windows.">
+<meta property="og:url" content="https://sralan.github.io/gameweb/">
+<meta property="og:image" content="https://sralan.github.io/gameweb/img/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17181b">
+<link rel="icon" href="img/icono.png">
+<style>
+  /* Impact es la letra de MOKETE. En el celular no está: ahí va la condensada negra que haya. */
+  @font-face { font-family: Cartel; font-weight: 100 900; src: local("Impact"), local("AvenirNextCondensed-Heavy"), local("HelveticaNeue-CondensedBlack"), local("Haettenschweiler"); }
+  :root {
+    --night: #17181b;
+    --plate: #23292d;
+    --cream: #f2e6c9;
+    --dim: #b5b0a5;
+    --yellow: #ffb400;
+    --ink: #14110f;
+    --blue: #1f4e93;
+    --poster: Cartel, "Avenir Next Condensed", "Roboto Condensed", sans-serif-condensed, "Arial Narrow", sans-serif;
+    --heavy: "Segoe UI Black", "Arial Black", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --body: Bahnschrift, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --who: 200px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--night); color: var(--cream); font: 17px/1.55 var(--body); }
+  h1, h2, p, ul { margin: 0; padding: 0; }
+  p { text-wrap: pretty; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { width: min(100% - 32px, 1200px); margin-inline: auto; }
+
+  /* Arriba, la cinta de peligro de ANTENA. Abajo, las cuerdas del ring de MOKETE */
+  .tape { height: 14px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 22px, var(--ink) 22px 44px); }
+  .ropes { height: 34px; background:
+    linear-gradient(#e2463c, #c7211a 45%, #7c100c) 0 0 / 100% 6px no-repeat,
+    linear-gradient(#fff, #d9d6cf 45%, #8b8780) 0 14px / 100% 6px no-repeat,
+    linear-gradient(#4a78de, #2152bd 45%, #102c6a) 0 28px / 100% 6px no-repeat; }
+
+  header { padding: clamp(26px, 4vw, 48px) 0 28px; }
+  h1 { max-width: 7.2em; font: 800 clamp(45px, 5.2vw, 66px)/1 var(--poster); text-transform: uppercase; }
+  header p { margin-top: 12px; max-width: 25em; color: var(--dim); }
+
+  .games { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 40px 28px; padding-bottom: 64px; }
+
+  /* Una tarjeta. Para un juego nuevo alcanza con esto y los cuatro colores: --card, --text, --go y --on-go */
+  .game { --card: var(--plate); --text: var(--cream); --soft: var(--dim); --go: var(--yellow); --on-go: var(--ink); --tag: var(--blue);
+    position: relative; display: flex; flex-direction: column; padding: 14px; background: var(--card); color: var(--text); cursor: pointer; }
+  .cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+  .cover > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cover video { opacity: 0; transition: opacity .25s; }
+  .live .cover video { opacity: 1; }
+  .info { flex: 1; display: flex; flex-direction: column; padding: 18px 8px 6px; }
+  .game h2 { font: 900 32px/1.1 var(--heavy); }
+  .game h2 a { color: inherit; text-decoration: none; }
+  .game h2 a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+  .game h2 a:focus-visible { outline: none; }
+  .game:has(a:focus-visible) { outline: 4px solid #fff; outline-offset: 4px; }
+  .info > p { margin-top: 8px; max-width: 54ch; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 20px; }
+  .tags li { background: var(--tag); color: #fff; font-size: 15px; line-height: 1.4; padding: 3px 10px; }
+  .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .foot p { line-height: 1.35; color: var(--soft); font-size: 16px; }
+  .foot strong { display: block; color: var(--text); font-size: 18px; }
+  .go { flex: none; background: var(--go); color: var(--on-go); font: 900 19px/1 var(--heavy); padding: 15px 22px; }
+  .game:hover .go { filter: brightness(1.12); }
+
+  /* El personaje de cada juego, parado sobre su tarjeta */
+  .who { position: absolute; bottom: calc(100% - 3px); right: 30px; height: var(--who); width: auto; max-width: none; pointer-events: none; }
+  .game:has(.who):nth-child(n+3) { margin-top: calc(var(--who) - 10px); }
+  .game:hover .who { animation: hop .42s ease-out; }
+  @keyframes hop { 0%, 100% { transform: none; } 45% { transform: translateY(-20px); } }
+
+  /* ANTENA: la placa de metal del juego */
+  .antena { border: 16px solid var(--plate); border-image: url("img/placa.webp") 40 fill / 16px stretch; background: none; padding: 0; }
+  .antena .go { box-shadow: inset 0 -4px 0 #c98200;
+    clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px); }
+  .antena .who { bottom: calc(100% + 13px); right: 14px; }
+
+  /* MOKETE: papel de afiche de boxeo */
+  .mokete { --card: var(--cream); --text: var(--ink); --soft: #5a4d3e; --go: #c7211a; --on-go: var(--cream); --tag: #2152bd; }
+  .mokete .cover { outline: 4px solid var(--ink); outline-offset: -4px; }
+  .mokete .cover > * { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); }
+  .mokete h2 { font: 800 38px/1 var(--poster); text-transform: uppercase; }
+  .mokete .go { border: 4px solid var(--ink); border-radius: 5px; font: 800 24px/1 var(--poster); text-transform: uppercase; padding: 10px 20px; }
+  .mokete .who { right: 58px; height: calc(var(--who) * .946); }
+
+  footer { margin-top: auto; }
+  footer p { padding: 22px 0 30px; color: var(--dim); font-size: 16px; }
+
+  /* De a una por fila: cada tarjeta le deja lugar al personaje de la de abajo */
+  @media (max-width: 979px) {
+    .game:has(.who):nth-child(n+2) { margin-top: calc(var(--who) - 10px); }
+  }
+  @media (max-width: 600px) {
+    :root { --who: 138px; }
+    header { padding-bottom: 22px; }
+    header p { max-width: calc(100% - 96px); }
+    .game { padding: 10px; }
+    .antena { padding: 0; border-width: 12px; border-image-width: 12px; }
+    .antena .who { bottom: calc(100% + 9px); right: 0; }
+    .mokete .who { right: 22px; }
+    .info { padding: 16px 6px 6px; }
+    .foot { flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .game:hover .who { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="tape"></div>
+
+<header class="wrap">
+  <h1>Juegos desarrollados por Alan</h1>
+  <p>Elegí uno para ver de qué va, mirar los videos y bajarlo.</p>
+</header>
+
+<main class="wrap">
+  <!-- Para sumar un juego, copiá un <li> entero y cambiale la tapa, los textos y el enlace (ver LEEME.md) -->
+  <ul class="games">
+
+    <li class="game antena">
+      <img class="who" src="img/obrero.webp" alt="" width="224" height="480">
+      <div class="cover">
+        <img src="img/antena.webp" alt="Una antena parabólica gigante sobre una plataforma en medio del mar" width="1280" height="720">
+        <video src="video/antena.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      </div>
+      <div class="info">
+        <h2><a href="antena/">ANTENA</a></h2>
+        <p>Te dejaron en medio del mar con una llave inglesa y una antena de 100 metros. Sacale los tornillos, vendé la chatarra y seguí hasta que no quede nada en pie.</p>
+        <ul class="tags" aria-label="Etiquetas"><li>Cooperativo</li><li>Incremental</li><li>Destrucción</li><li>Humor</li></ul>
+        <div class="foot">
+          <p><strong>Gratis</strong>Windows, 1 a 5 jugadores</p>
+          <span class="go" aria-hidden="true">Ver el juego</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="game mokete">
+      <img class="who" src="img/boxeador.webp" alt="" width="171" height="454">
+      <div class="cover">
+        <img src="img/mokete.webp" alt="El coach, de espaldas y con los puños en alto, mira cómo su peleador patea al rival en el ring" width="1280" height="720">
+        <video src="video/mokete.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      </div>
+      <div class="info">
+        <h2><a href="mokete/">MOKETE</a></h2>
+        <p>Un juego de pelea donde no peleás vos: sos el coach. Le gritás las órdenes por el micrófono y tu peleador hace lo que le decís, nada más.</p>
+        <ul class="tags" aria-label="Etiquetas"><li>Pelea</li><li>Por voz</li><li>Incremental</li><li>Humor</li></ul>
+        <div class="foot">
+          <p><strong>Gratis</strong>Windows, 1 a 5 jugadores</p>
+          <span class="go" aria-hidden="true">Ver el juego</span>
+        </div>
+      </div>
+    </li>
+
+  </ul>
+</main>
+
+<footer>
+  <div class="ropes"></div>
+  <p class="wrap">Cuando haya un juego nuevo, va a aparecer acá.</p>
+</footer>
+
+<script>
+  // La tapa se mueve al pasar el mouse. En el celular, una sola vez cuando queda a la vista. Con "reducir movimiento" o ahorro de datos, no.
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+  const mouse = matchMedia("(hover: hover)").matches;
+  for (const card of still ? [] : document.querySelectorAll(".game")) {
+    const film = card.querySelector("video");
+    if (!film) continue;
+    let on = false;
+    const start = () => { on = true; film.play().then(() => card.classList.toggle("live", on), () => {}); };
+    const stop = () => { on = false; card.classList.remove("live"); film.pause(); film.currentTime = 0; };
+    if (mouse) {
+      card.addEventListener("mouseenter", start);
+      card.addEventListener("mouseleave", stop);
+    } else {
+      film.loop = false;
+      film.addEventListener("ended", stop);
+      let wait = 0, seen = false;
+      const eye = new IntersectionObserver(([e]) => {
+        clearTimeout(wait);  // primero se tiene que ver la tapa con el logo
+        if (e.isIntersecting && !seen) wait = setTimeout(() => { seen = true; start(); }, 1500);
+        else if (!e.isIntersecting && on) stop();
+      }, { threshold: .9 });
+      eye.observe(card.querySelector(".cover"));
+    }
+  }
+</script>
+</body>
+</html>
