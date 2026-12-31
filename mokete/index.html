@@ -577,7 +577,7 @@
 
 <script>
   // Archivo de Google Drive con el juego. Mientras esté vacío, los botones dicen "Muy pronto".
-  const DRIVE_ID = "";
+  const DRIVE_ID = "1tfYE6Weza512CjI-LD6XYtwXFhQFX6sk";
   for (const a of document.querySelectorAll("[data-download]")) {
     if (DRIVE_ID) a.href = `https://drive.google.com/uc?export=download&id=${DRIVE_ID}`;
     else a.textContent = "Muy pronto";
