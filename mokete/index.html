@@ -189,6 +189,7 @@
   .pair.flip > :first-child { order: 2; }
   .before { margin-top: clamp(64px, 8vw, 104px); padding-top: clamp(40px, 5vw, 60px); border-top: 6px solid var(--ink); font-size: clamp(30px, 4vw, 48px); }
   .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+  .strip.two { grid-template-columns: repeat(2, 1fr); }
   .strip figcaption { font-weight: 600; margin-top: 8px; line-height: 1.35; }
   .block { margin-top: clamp(48px, 6vw, 76px); }
   .block ul { margin: 10px 0 0 22px; max-width: 66ch; }
@@ -288,7 +289,7 @@
     .ticket > :first-child { --m: radial-gradient(circle 14px at 0 100%, #0000 98%, #000), radial-gradient(circle 14px at 100% 100%, #0000 98%, #000); }
     .ticket > :last-child { --m: radial-gradient(circle 14px at 0 0, #0000 98%, #000), radial-gradient(circle 14px at 100% 0, #0000 98%, #000);
       background: linear-gradient(to right, var(--brown) 60%, transparent 0) 0 0 / 14px 3px repeat-x, var(--gold); }
-    .six, .pair, .pair.flip, .steps, .strip, .heard ul { grid-template-columns: minmax(0, 1fr); }
+    .six, .pair, .pair.flip, .steps, .strip, .strip.two, .heard ul { grid-template-columns: minmax(0, 1fr); }
     .pair.flip > :first-child { order: 0; }
     .fighters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .fighters .boss { grid-column: span 2; }
@@ -357,11 +358,11 @@
         <dt>Versión</dt><dd data-version></dd>
         <dt>Precio</dt><dd>Gratis</dd>
         <dt>Jugadores</dt><dd>1, o de 2 a 5 en línea por Steam</dd>
-        <dt>Controles</dt><dd>Tu voz</dd>
+        <dt>Controles</dt><dd>Tu voz, en español o en inglés</dd>
         <dt>Combos</dt><dd>14, y uno sorpresa</dd>
         <dt>Mejoras</dt><dd>87 para comprar</dd>
         <dt>Sistema</dt><dd>Windows de 64 bits</dd>
-        <dt>Idioma</dt><dd>Español</dd>
+        <dt>Idiomas</dt><dd>Español e inglés</dd>
       </dl>
       <ul class="tags" aria-label="Etiquetas">
         <li>Pelea</li><li>Por voz</li><li>Incremental</li><li>En línea</li><li>Apuestas</li><li>Boxeo</li><li>MMA</li><li>Callejero</li><li>Chat de voz</li><li>Humor</li>
@@ -409,8 +410,47 @@
 
   <section class="news" id="novedades" aria-labelledby="t-news">
     <div class="wrap">
-      <h2 id="t-news">Novedades de la 1.5.0</h2>
-      <p class="lead">Hay seis leyendas nuevas para gritarle. Y desde el menú le cambiás la pinta a tu peleador y a tu coach.</p>
+      <h2 id="t-news">Novedades de la 1.6.0</h2>
+      <p class="lead">MOKETE ahora también se juega en inglés: lo leés y lo gritás en inglés. Y en línea, cada coach usa su idioma.</p>
+
+      <article class="pair">
+        <div class="clip"><video src="video/idioma.mp4" poster="img/video-idioma.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="En el menú tocan el botón Idioma y todo pasa a inglés: los botones, el árbol de habilidades y la tarjeta de cada mejora. Después lo vuelven a español"></video></div>
+        <div>
+          <h3>Un botón y cambia todo</h3>
+          <p>En el menú está Idioma. Lo tocás y pasan al inglés los carteles, el árbol, los rivales y todo lo que dicen arriba del ring.</p>
+          <p>Si tu Windows está en español, arranca en español. Si no, en inglés. Lo que elijas queda guardado.</p>
+        </div>
+      </article>
+
+      <article class="block">
+        <h3>La misma pelea, cada uno en su idioma</h3>
+        <p>En línea podés jugar con alguien que no habla español. Vos gritás en el tuyo, el otro grita en el suyo, y cada uno lee las órdenes de los dos en su idioma.</p>
+        <div class="strip two">
+          <figure><img src="img/en-espanol.webp" alt="Una pelea en línea vista por Ana, con todos los carteles en español" loading="lazy" width="1600" height="900"><figcaption>Lo que ve Ana, que juega en español</figcaption></figure>
+          <figure><img src="img/en-ingles.webp" alt="El mismo momento de la pelea visto por Beto, con los carteles en inglés" loading="lazy" width="1600" height="900"><figcaption>El mismo momento, para Beto, que juega en inglés</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="block">
+        <h3>Para gritarle en inglés</h3>
+        <ul>
+          <li><q lang="en">Punch him in the face</q>, <q lang="en">kick his legs</q>, <q lang="en">cover up</q>: le hablás normal, igual que en español.</li>
+          <li><q lang="en">One two</q>, <q lang="en">superman</q>, <q lang="en">headbutt</q>: los combos salen por su nombre. En la hoja de combos, con la <b>C</b>, están todos.</li>
+          <li><q lang="en">If he gets close, knee him</q>: las órdenes con condición también andan.</li>
+          <li>Las leyendas tienen su nombre en inglés. Para la pelota de luz, por ejemplo, <q lang="en">give me energy</q>.</li>
+        </ul>
+      </article>
+
+      <article class="block">
+        <h3>Para tener en cuenta</h3>
+        <ul>
+          <li>El .zip ahora pesa 160 MB, porque trae los dos idiomas de voz. Te sigue escuchando sin internet.</li>
+          <li>Para jugar en línea, bajen todos la 1.6.0.</li>
+        </ul>
+      </article>
+
+      <h2 class="before">Antes, en la 1.5.0</h2>
+      <p class="lead">Salieron seis leyendas para gritarle. Y desde el menú le cambiás la pinta a tu peleador y a tu coach.</p>
 
       <div class="six">
         <article>
@@ -449,7 +489,7 @@
         <div class="clip"><video src="video/personalizar.mp4" poster="img/video-personalizar.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="La pantalla de personalizar: el peleador y el coach de frente, y a cada lado un panel con el que les cambian la piel, el tatuaje, la barba, la gordura y los colores"></video></div>
         <div>
           <h3>Armalos a tu gusto</h3>
-          <p>En el menú está el botón nuevo, Personalizar. Los dos se paran de frente y les cambiás la gordura, la piel, la barba, los tatuajes, la ropa y los colores.</p>
+          <p>En el menú está Personalizar. Los dos se paran de frente y les cambiás la gordura, la piel, la barba, los tatuajes, la ropa y los colores.</p>
           <p>Queda guardado, y en línea los demás te ven así.</p>
         </div>
       </article>
@@ -464,11 +504,11 @@
       </article>
 
       <article class="block">
-        <h3>Para tener en cuenta</h3>
+        <h3>Y además</h3>
         <ul>
           <li>Las seis se compran en la parte rosa del árbol, desde $900 hasta $3.600, y cada una trae dos mejoras propias.</li>
-          <li>En línea andan igual, pero la 1.5.0 no se conecta con la 1.4.1: tienen que tener todos la misma.</li>
-          <li>El menú ahora tiene un botón para salir.</li>
+          <li>En línea andan igual.</li>
+          <li>El menú tiene un botón para salir.</li>
         </ul>
       </article>
 
@@ -666,6 +706,7 @@
         <tr><th scope="row">Cuándo</th><td>«si se acerca, rodillazo»</td></tr>
         <tr><th scope="row">Un combo</th><td>El nombre y listo. Son los de la hoja de combos.</td></tr>
         <tr><th scope="row">Una leyenda</th><td>«dame energía», «charla técnica», «un solo golpe», «los repetidos», «piedra, papel o tijera», «el pinchazo», «desde las cuerdas», «onda vital», «ya estás muerto», «la grulla», «quinta puerta»</td></tr>
+        <tr><th scope="row">En inglés</th><td lang="en">«punch him in the face», «kick high», «cover up», «if he gets close, headbutt»</td></tr>
       </table>
       <p>El reconocimiento de voz corre en tu computadora, sin internet, y no guarda el audio. En línea, a los demás sólo les llega lo que hablás por el chat de la sala.</p>
     </div>
@@ -720,10 +761,10 @@
 
 <script>
   // Archivo de Google Drive con el juego. Mientras esté vacío, los botones dicen "Muy pronto".
-  const DRIVE_ID = "1swZcxooifhDQJLOJmobXt5fowCyUUg9q";
+  const DRIVE_ID = "12A29Nxqynft8INts4X2KHC0cpkrcILWl";
   // Qué versión tiene adentro ese archivo y cuál es la última. Al subir la nueva a Drive, ON_DRIVE pasa a decir lo mismo que LATEST.
-  const ON_DRIVE = "1.4.1", LATEST = "1.5.0";
-  const RELEASES = { "1.2.4": ["118 MB", "30 dic 2026"], "1.3.0": ["118 MB", "31 dic 2026"], "1.4.0": ["118 MB", "31 dic 2026"], "1.4.1": ["118 MB", "31 dic 2026"], "1.5.0": ["119 MB", "1 ene 2027"] };
+  const ON_DRIVE = "1.6.0", LATEST = "1.6.0";
+  const RELEASES = { "1.2.4": ["118 MB", "30 dic 2026"], "1.3.0": ["118 MB", "31 dic 2026"], "1.4.0": ["118 MB", "31 dic 2026"], "1.4.1": ["118 MB", "31 dic 2026"], "1.5.0": ["119 MB", "1 ene 2027"], "1.6.0": ["160 MB", "1 ene 2027"] };
   const [SIZE, DAY] = RELEASES[ON_DRIVE], FRESH = ON_DRIVE === LATEST;
   for (const a of document.querySelectorAll("[data-download]")) {
     if (DRIVE_ID) a.href = `https://drive.google.com/uc?export=download&id=${DRIVE_ID}`;
@@ -905,6 +946,7 @@
 
   // Capturas: [archivo en img/, texto]
   const SHOTS = [
+    ["en-ingles", "El mismo juego, ahora también en inglés"],
     ["charla-tecnica", "Charla técnica: «¡Demasiadas órdenes!»"],
     ["la-hinchada", "Dame energía: ¡¡y va la pelota!!"],
     ["un-solo-golpe", "Un solo golpe. Toc."],
