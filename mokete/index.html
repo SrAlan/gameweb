@@ -182,6 +182,8 @@
   .news img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .news article p { margin-top: 10px; max-width: 58ch; }
   .news q { font-weight: 600; }
+  .six { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4.5vw, 60px) clamp(24px, 4vw, 52px); margin-top: clamp(36px, 4vw, 52px); }
+  .six h3 { margin-top: 16px; }
   .pair { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 4vw, 52px); align-items: center; margin-top: clamp(44px, 5vw, 68px); }
   .pair.flip { grid-template-columns: 5fr 7fr; }
   .pair.flip > :first-child { order: 2; }
@@ -286,7 +288,7 @@
     .ticket > :first-child { --m: radial-gradient(circle 14px at 0 100%, #0000 98%, #000), radial-gradient(circle 14px at 100% 100%, #0000 98%, #000); }
     .ticket > :last-child { --m: radial-gradient(circle 14px at 0 0, #0000 98%, #000), radial-gradient(circle 14px at 100% 0, #0000 98%, #000);
       background: linear-gradient(to right, var(--brown) 60%, transparent 0) 0 0 / 14px 3px repeat-x, var(--gold); }
-    .pair, .pair.flip, .steps, .strip, .heard ul { grid-template-columns: minmax(0, 1fr); }
+    .six, .pair, .pair.flip, .steps, .strip, .heard ul { grid-template-columns: minmax(0, 1fr); }
     .pair.flip > :first-child { order: 0; }
     .fighters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .fighters .boss { grid-column: span 2; }
@@ -357,7 +359,7 @@
         <dt>Jugadores</dt><dd>1, o de 2 a 5 en línea por Steam</dd>
         <dt>Controles</dt><dd>Tu voz</dd>
         <dt>Combos</dt><dd>14, y uno sorpresa</dd>
-        <dt>Mejoras</dt><dd>69 para comprar</dd>
+        <dt>Mejoras</dt><dd>87 para comprar</dd>
         <dt>Sistema</dt><dd>Windows de 64 bits</dd>
         <dt>Idioma</dt><dd>Español</dd>
       </dl>
@@ -407,8 +409,71 @@
 
   <section class="news" id="novedades" aria-labelledby="t-news">
     <div class="wrap">
-      <h2 id="t-news">Novedades de la 1.4.1</h2>
-      <p class="lead">Llegó la lucha libre: ahora se trepa a la esquina y se tira.</p>
+      <h2 id="t-news">Novedades de la 1.5.0</h2>
+      <p class="lead">Hay seis leyendas nuevas para gritarle. Y desde el menú le cambiás la pinta a tu peleador y a tu coach.</p>
+
+      <div class="six">
+        <article>
+          <div class="clip"><video src="video/orden-dame-energia.mp4" poster="img/video-dame-energia.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="Tu peleador levanta las manos, arriba del ring crece una pelota de luz y se la tira encima al rival"></video></div>
+          <h3>Dame energía</h3>
+          <p>Levanta las manos y la hinchada le arma una pelota de luz arriba del ring. Cada «energía» que le gritás la agranda, y hasta el rival levanta las suyas. En el árbol es La hinchada.</p>
+        </article>
+        <article>
+          <div class="clip"><video src="video/orden-charla-tecnica.mp4" poster="img/video-charla-tecnica.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="Tu peleador pide tiempo con las manos, todo alrededor se vuelve un pizarrón lleno de flechas y órdenes, y el rival se queda duro mientras le pega"></video></div>
+          <h3>Charla técnica</h3>
+          <p>Pide tiempo y todo pasa a ser un pizarrón. Al rival le entran las órdenes todas juntas y se queda duro: mientras dura, pegale lo que quieras, que el tuyo no se cansa.</p>
+        </article>
+        <article>
+          <div class="clip"><video src="video/orden-un-solo-golpe.mp4" poster="img/video-un-solo-golpe.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="Tu peleador camina aburrido mientras el rival le pega, tira una sola piña y lo manda volando"></video></div>
+          <h3>Un solo golpe</h3>
+          <p>Camina hasta el otro, aburrido, y nada de lo que le tiren lo frena. Cuando llega tira una piña, una sola, la más fuerte del juego. Si se la esquivan, queda sin aire.</p>
+        </article>
+        <article>
+          <div class="clip"><video src="video/orden-los-repetidos.mp4" poster="img/video-los-repetidos.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="Aparecen tres copias de tu peleador alrededor del rival, que le pega a una y la hace humo y figuritas"></video></div>
+          <h3>Los repetidos</h3>
+          <p>Son cuatro y son todos iguales. El rival siempre le pega a uno repetido, que se hace humo y figuritas, y el de verdad le contesta desde atrás.</p>
+        </article>
+        <article>
+          <div class="clip"><video src="video/orden-piedra-papel-o-tijera.mp4" poster="img/video-piedra-papel-o-tijera.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="Los dos juegan al piedra, papel o tijera. Tu peleador saca piedra, el rival saca tijera y se lleva un piedrazo"></video></div>
+          <h3>Piedra, papel o tijera</h3>
+          <p>La juegan en serio y vos gritás cuál sacar. El que gana pega y el otro la recibe. En línea, el otro coach no ve lo que elegiste hasta que muestran las manos.</p>
+        </article>
+        <article>
+          <div class="clip"><video src="video/orden-el-pinchazo.mp4" poster="img/video-el-pinchazo.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="Tu peleador desaparece en una nube de humo, aparece atrás del rival y lo pincha. El rival se va saltando, agarrándose atrás"></video></div>
+          <h3>El pinchazo</h3>
+          <p>Desaparece en el humo, le sale de atrás y lo pincha donde no se debe. Casi no duele, pero el otro se va saltando y por un rato no pelea.</p>
+        </article>
+      </div>
+
+      <article class="pair">
+        <div class="clip"><video src="video/personalizar.mp4" poster="img/video-personalizar.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="La pantalla de personalizar: el peleador y el coach de frente, y a cada lado un panel con el que les cambian la piel, el tatuaje, la barba, la gordura y los colores"></video></div>
+        <div>
+          <h3>Armalos a tu gusto</h3>
+          <p>En el menú está el botón nuevo, Personalizar. Los dos se paran de frente y les cambiás la gordura, la piel, la barba, los tatuajes, la ropa y los colores.</p>
+          <p>Queda guardado, y en línea los demás te ven así.</p>
+        </div>
+      </article>
+
+      <article class="pair flip">
+        <img src="img/rivales.webp" alt="Once rivales del modo solo parados en el ring, todos distintos: gordos, flacos, con barba, con tatuajes y con shorts de varios colores" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Cada rival con su pinta</h3>
+          <p>Antes eran casi todos iguales, con otro short. Ahora cada uno tiene su piel, su panza, su ropa y sus tatuajes, y a todo el mundo le tocan los mismos.</p>
+          <p>Los que pelean de a dos van del mismo color, para que sepas quién está con quién.</p>
+        </div>
+      </article>
+
+      <article class="block">
+        <h3>Para tener en cuenta</h3>
+        <ul>
+          <li>Las seis se compran en la parte rosa del árbol, desde $900 hasta $3.600, y cada una trae dos mejoras propias.</li>
+          <li>En línea andan igual, pero la 1.5.0 no se conecta con la 1.4.1: tienen que tener todos la misma.</li>
+          <li>El menú ahora tiene un botón para salir.</li>
+        </ul>
+      </article>
+
+      <h2 class="before">Antes, en la 1.4.1</h2>
+      <p class="lead">Llegó la lucha libre: se trepa a la esquina y se tira.</p>
 
       <article class="pair">
         <div class="clip"><video src="video/orden-desde-las-cuerdas.mp4" poster="img/video-desde-las-cuerdas.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="Tu peleador corre a la esquina, se trepa a las sogas, junta las manos arriba de la cabeza con una capa roja puesta y se tira acostado en el aire encima del rival"></video></div>
@@ -426,14 +491,6 @@
           <p>Parado en las sogas no lo alcanza ninguna piña. Una vez que se tiró, lo único que lo baja del aire es la patada de la grulla.</p>
           <p>En el árbol se compra después de Saltar la soga. Con Peso pesado cae más fuerte, y con Trepador sube más rápido y se cansa menos.</p>
         </div>
-      </article>
-
-      <article class="block">
-        <h3>Para tener en cuenta</h3>
-        <ul>
-          <li>La barra del micrófono ahora también te dice qué leyenda entendió. Antes se quedaba con la orden anterior.</li>
-          <li>El salto anda igual en línea, pero la 1.4.1 no se conecta con la 1.4.0: tienen que tener todos la misma.</li>
-        </ul>
       </article>
 
       <h2 class="before">Antes, en la 1.4.0</h2>
@@ -578,15 +635,15 @@
       <h2 id="t-card">La cartelera</h2>
       <p class="lead">Los rivales del modo incremental. Cada uno pelea a su manera y tiene su propio coach, que también grita.</p>
       <ul class="fighters">
-        <li style="--c:#8fb0f2"><span class="n">1</span><div class="pic"><img src="img/rival-flaco.webp" alt="" loading="lazy" width="359" height="760"></div><div><h3>El Flaco</h3><p>Boxeador. Todo con las manos.</p></div></li>
+        <li style="--c:#8fb0f2"><span class="n">1</span><div class="pic"><img src="img/rival-flaco.webp" alt="" loading="lazy" width="344" height="760"></div><div><h3>El Flaco</h3><p>Boxeador. Todo con las manos.</p></div></li>
         <li style="--c:#f2b27a"><span class="n">2</span><div class="pic"><img src="img/rival-patalarga.webp" alt="" loading="lazy" width="418" height="760"></div><div><h3>Pata Larga</h3><p>Pateador. Va primero a las piernas.</p></div></li>
         <li style="--c:#9fd0a4"><span class="n">3</span><div class="pic"><img src="img/rival-milanesa.webp" alt="" loading="lazy" width="354" height="760"></div><div><h3>Milanesa</h3><p>Gordo. Lento, pero aguanta y pega fuerte.</p></div></li>
         <li style="--c:#c9bda6"><span class="n">4</span><div class="pic"><img src="img/rival-turro.webp" alt="" loading="lazy" width="343" height="760"></div><div><h3>El Turro</h3><p>Callejero. Codazos, cabezazos y a los huevos.</p></div></li>
-        <li class="boss" style="--c:#f5b814"><span class="n">10</span><div class="pic"><img src="img/rival-campeon.webp" alt="" loading="lazy" width="286" height="760"></div><div><h3>El Campeón del Barrio</h3><p>Se sabe todos los golpes y todos los combos.</p></div></li>
-        <li style="--c:#cfa6dd"><span class="n">5</span><div class="pic"><img src="img/rival-mellizos.webp" alt="" loading="lazy" width="661" height="760"></div><div><h3>Los Mellizos</h3><p>Son dos y te rodean. Decile que se mueva.</p></div></li>
-        <li style="--c:#c9bda6"><span class="n">7</span><div class="pic"><img src="img/rival-patovica.webp" alt="" loading="lazy" width="354" height="760"></div><div><h3>El Patovica</h3><p>Gordo y callejero, las dos cosas.</p></div></li>
+        <li class="boss" style="--c:#f5b814"><span class="n">10</span><div class="pic"><img src="img/rival-campeon.webp" alt="" loading="lazy" width="298" height="760"></div><div><h3>El Campeón del Barrio</h3><p>Se sabe todos los golpes y todos los combos.</p></div></li>
+        <li style="--c:#cfa6dd"><span class="n">5</span><div class="pic"><img src="img/rival-mellizos.webp" alt="" loading="lazy" width="662" height="760"></div><div><h3>Los Mellizos</h3><p>Son dos y te rodean. Decile que se mueva.</p></div></li>
+        <li style="--c:#c9bda6"><span class="n">7</span><div class="pic"><img src="img/rival-patovica.webp" alt="" loading="lazy" width="353" height="760"></div><div><h3>El Patovica</h3><p>Gordo y callejero, las dos cosas.</p></div></li>
         <li style="--c:#c9bda6"><span class="n">8</span><div class="pic"><img src="img/rival-patota.webp" alt="" loading="lazy" width="650" height="760"></div><div><h3>La Patota</h3><p>Dos callejeros a la vez.</p></div></li>
-        <li style="--c:#ece08c"><span class="n">19</span><div class="pic"><img src="img/rival-noqui.webp" alt="" loading="lazy" width="645" height="760"></div><div><h3>Los Hermanos Ñoqui</h3><p>Dos gordos. Suerte.</p></div></li>
+        <li style="--c:#ece08c"><span class="n">19</span><div class="pic"><img src="img/rival-noqui.webp" alt="" loading="lazy" width="651" height="760"></div><div><h3>Los Hermanos Ñoqui</h3><p>Dos gordos. Suerte.</p></div></li>
       </ul>
       <p class="after">Después vienen La Máquina, Navajita y todos los que aguantes: la lista no se termina y cada uno es más duro que el anterior.</p>
     </div>
@@ -608,7 +665,7 @@
         <tr><th scope="row">Cómo</th><td>«pegá fuerte», «pegá rápido», «contragolpeá», «metete encima»</td></tr>
         <tr><th scope="row">Cuándo</th><td>«si se acerca, rodillazo»</td></tr>
         <tr><th scope="row">Un combo</th><td>El nombre y listo. Son los de la hoja de combos.</td></tr>
-        <tr><th scope="row">Una leyenda</th><td>«desde las cuerdas», «onda vital», «ya estás muerto», «la grulla», «quinta puerta»</td></tr>
+        <tr><th scope="row">Una leyenda</th><td>«dame energía», «charla técnica», «un solo golpe», «los repetidos», «piedra, papel o tijera», «el pinchazo», «desde las cuerdas», «onda vital», «ya estás muerto», «la grulla», «quinta puerta»</td></tr>
       </table>
       <p>El reconocimiento de voz corre en tu computadora, sin internet, y no guarda el audio. En línea, a los demás sólo les llega lo que hablás por el chat de la sala.</p>
     </div>
@@ -665,8 +722,8 @@
   // Archivo de Google Drive con el juego. Mientras esté vacío, los botones dicen "Muy pronto".
   const DRIVE_ID = "1swZcxooifhDQJLOJmobXt5fowCyUUg9q";
   // Qué versión tiene adentro ese archivo y cuál es la última. Al subir la nueva a Drive, ON_DRIVE pasa a decir lo mismo que LATEST.
-  const ON_DRIVE = "1.4.1", LATEST = "1.4.1";
-  const RELEASES = { "1.2.4": ["118 MB", "30 dic 2026"], "1.3.0": ["118 MB", "31 dic 2026"], "1.4.0": ["118 MB", "31 dic 2026"], "1.4.1": ["118 MB", "31 dic 2026"] };
+  const ON_DRIVE = "1.4.1", LATEST = "1.5.0";
+  const RELEASES = { "1.2.4": ["118 MB", "30 dic 2026"], "1.3.0": ["118 MB", "31 dic 2026"], "1.4.0": ["118 MB", "31 dic 2026"], "1.4.1": ["118 MB", "31 dic 2026"], "1.5.0": ["119 MB", "1 ene 2027"] };
   const [SIZE, DAY] = RELEASES[ON_DRIVE], FRESH = ON_DRIVE === LATEST;
   for (const a of document.querySelectorAll("[data-download]")) {
     if (DRIVE_ID) a.href = `https://drive.google.com/uc?export=download&id=${DRIVE_ID}`;
@@ -712,6 +769,7 @@
     ["pegale en la cara", "Piñas a la cabeza"],
     ["lucha libre", "Desde las cuerdas"],
     ["cubrite arriba", "Cubrirse arriba"],
+    ["dame energía energía energía", "La hinchada"],
     ["cabeza sofá cabezazo", "Cabezazo a la cabeza"],
     ["piña piña piña piña piña", "Piñas"],
   ];
@@ -722,9 +780,11 @@
   }
 
   // Gritale algo: [título, color, [[lo que se dice, lo que entiende, archivo video/orden-*.mp4, qué hace, texto del botón si es más corto]]]
+  // Sin archivo es el combo sorpresa: sale cualquiera de los de LUCKY.
   const ORDERS = [
     ["Boxeo", "--red", [
       ["uno dos", "Uno dos", "uno-dos", "Jab y directo pegados. El primer combo que se aprende."],
+      ["uno dos tres", "Uno dos tres", "uno-dos-tres", "Jab, directo y gancho."],
       ["ametralladora", "Ametralladora", "ametralladora", "Siete piñas sin parar."],
       ["dinamita", "Dinamita", "dinamita", "Gancho al hígado, gancho a la cara y uppercut."],
       ["demoledora", "Demoledora", "demoledora", "Cuatro ganchos y uppercut."],
@@ -732,6 +792,7 @@
     ["MMA", "--blue", [
       ["superman", "Superman", "superman", "Piña voladora y patada baja. Llega desde lejos."],
       ["voladora", "Voladora", "voladora", "Rodillazo volador y gancho."],
+      ["tailandesa", "Tailandesa", "tailandesa", "Directo, patada, rodilla y codo."],
       ["tornado", "Tornado", "tornado", "Revés y patada, girando."],
       ["huracán", "Huracán", "huracan", "Tres patadas y un revés, de abajo para arriba."],
       ["patea alto", "Patadas a la cabeza", "patea-alto", "No es un combo: va a seguir pateando alto hasta que le digas otra cosa."],
@@ -739,12 +800,20 @@
     ["Callejero", "--street", [
       ["cabezazo", "Cabezazo", "cabezazo", "Lo agarra, cabezazo y gancho."],
       ["patada en los huevos", "A los huevos", "huevos", "Lo deja doblado y ahí le entra el uppercut."],
+      ["callejera", "Callejera", "callejera", "Gancho, codazo, rodilla y cabezazo."],
       ["licuadora", "Licuadora", "licuadora", "Codo, codo, rodilla, codo y cabezazo."],
+      ["tirá un combo", "Combo", "", "Uno cualquiera, de sorpresa. Salió"],
     ]],
     ["Sin parar", "--well", [
       ["piña piña piña piña piña piña piña", "Piñas", "pinas", "Una piña por cada vez que lo decís, mientras le dé el aire.", "piña piña piña…"],
     ]],
     ["Leyendas", "--ink-3", [
+      ["dame energía energía energía energía energía energía", "La hinchada", "dame-energia", "Todos le prestan energía. Cada vez que la pedís, la pelota es más grande.", "dame energía…"],
+      ["charla técnica", "Charla técnica", "charla-tecnica", "Le da tantas indicaciones al rival que lo deja duro. Una vez por pelea."],
+      ["un solo golpe", "Una sola", "un-solo-golpe", "Camina aburrido, tira una sola y listo. Una vez por pelea."],
+      ["los repetidos", "Los repetidos", "los-repetidos", "Cuatro iguales. ¿A cuál le pega? Siempre al que no es."],
+      ["piedra papel o tijera", "Piedra, papel o tijera", "piedra-papel-o-tijera", "Después hay que gritar cuál. Acá le gritaron piedra y el otro sacó tijera.", "piedra, papel o tijera"],
+      ["el pinchazo", "El pinchazo", "el-pinchazo", "Por atrás y con dos dedos. El otro se va saltando."],
       ["quinta puerta", "Quinta puerta", "puerta", "El otro coach: «¡¿Abrió la quinta puerta?!»"],
       ["ora ora ora ora ora ora ora ora ora", "Ora ora ora", "ora-ora", "Sigue mientras lo sigas diciendo.", "ora ora ora…"],
       ["onda vital", "Onda vital", "onda-vital", "Junta la bola y la suelta: un rayo que cruza el ring. Una vez por pelea."],
@@ -753,6 +822,7 @@
       ["desde las cuerdas", "Desde las cuerdas", "desde-las-cuerdas", "Se trepa a la esquina y le cae encima. Si el otro se corre, se la da contra la lona."],
     ]],
   ];
+  const LUCKY = ORDERS.slice(0, 3).flatMap(([, , list]) => list).filter(([, , file]) => file && file !== "patea-alto");
   const stage = $("order-video"), shout = mic($("order-mic"));
   let wait = 0;
   for (const [title, color, list] of ORDERS) {
@@ -767,8 +837,9 @@
       b.onclick = () => {
         for (const o of document.querySelectorAll("#orders button")) o.setAttribute("aria-pressed", o === b);
         shout(text, `Entendió: ${got}`);
-        $("does").textContent = does;
-        const src = `video/orden-${file}.mp4`;
+        const luck = file ? null : LUCKY[Math.floor(Math.random() * LUCKY.length)];
+        $("does").textContent = luck ? `${does}: ${luck[1].toLowerCase()}.` : does;
+        const src = `video/orden-${luck ? luck[2] : file}.mp4`;
         if (stage.getAttribute("src") !== src) stage.src = src; else stage.currentTime = 0;
         // En el celular los botones quedan abajo: primero sube y después pega, así se ve entero.
         const hidden = stage.getBoundingClientRect().top < 58;
@@ -834,6 +905,14 @@
 
   // Capturas: [archivo en img/, texto]
   const SHOTS = [
+    ["charla-tecnica", "Charla técnica: «¡Demasiadas órdenes!»"],
+    ["la-hinchada", "Dame energía: ¡¡y va la pelota!!"],
+    ["un-solo-golpe", "Un solo golpe. Toc."],
+    ["los-repetidos", "¡Repetida! El de verdad era el otro"],
+    ["piedra-papel-o-tijera", "Piedra, papel o tijera, y salió piedra"],
+    ["el-pinchazo", "El pinchazo, por la espalda"],
+    ["personalizar", "Tu peleador y tu coach, a tu gusto"],
+    ["rivales", "Algunos de los que te esperan en el modo solo"],
     ["desde-las-cuerdas", "Desde las cuerdas: ¡¡al vuelo!!"],
     ["arriba", "«Profe... ¿qué hace ahí arriba?»"],
     ["onda-vital", "¡¡Onda vital!!"],
