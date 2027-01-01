@@ -13,7 +13,7 @@ video/       pelea.mp4, con sonido (1600 × 840); los clips mudos de Novedades (
   `/d/` y `/view` en el enlace para compartir. Mientras esté vacío, los botones dicen «Muy pronto» y no llevan a ningún
   lado. El archivo tiene que estar compartido como «Cualquier persona con el enlace».
 - **Sacar una versión nueva**: si en Drive la subís con *Administrar versiones*, el enlace no cambia; si es un archivo
-  nuevo, como en la 1.4.1 y la 1.6.0, hay que cambiar también `DRIVE_ID`. En la página, todo sale de
+  nuevo, como en la 1.4.1, la 1.6.0 y la 1.7.0, hay que cambiar también `DRIVE_ID`. En la página, todo sale de
   tres líneas de `index.html`: `RELEASES` (tamaño y fecha de cada versión), `LATEST` (la última) y `ON_DRIVE` (la que tiene
   adentro el archivo de Drive). Mientras las dos no digan lo mismo, la página avisa que la nueva está por subir.
 - **Agregar una novedad**: van arriba de todo en la sección `#novedades`, cada una en un `<article class="pair">`; con
