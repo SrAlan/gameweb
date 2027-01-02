@@ -153,7 +153,7 @@
   .yell { padding: clamp(64px, 8vw, 108px) 0; scroll-margin-top: -56px; }
   .stage { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: clamp(24px, 3vw, 40px); margin-top: 30px; align-items: start; }
   .ring { border: 4px solid var(--paper); background: var(--ink); }
-  .ring video { display: block; width: 100%; height: auto; aspect-ratio: 880 / 496; background: url("img/video-orden-uno-dos.webp") center / cover; }
+  .ring video { display: block; width: 100%; height: auto; aspect-ratio: 880 / 496; background: url("img/galpon/video-orden-uno-dos.webp") center / cover; }
   .ring .mic { border-width: 4px 0 0; border-radius: 0; }
   .does { min-height: 3.2em; margin-top: 12px; }
   .orders { display: grid; gap: 20px; }
@@ -410,14 +410,50 @@
 
   <section class="news" id="novedades" aria-labelledby="t-news">
     <div class="wrap">
-      <h2 id="t-news">Novedades de la 1.7.0</h2>
-      <p class="lead">Hay dos leyendas nuevas para gritarle y ropa para vestirlo como quieras. Y los rivales ahora van vestidos como se llaman.</p>
+      <h2 id="t-news">Novedades de la 1.8.0</h2>
+      <p class="lead">El ring y el galpón están hechos de nuevo, dibujados como los peleadores.</p>
+
+      <article class="pair">
+        <div class="clip"><video src="video/galpon/galpon.mp4" poster="img/galpon/video-galpon.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="La cámara da una vuelta alrededor del ring mientras pelean: la tarima de madera, las dos escaleritas, las paredes de ladrillo y chapa, las ventanas y los afiches"></video></div>
+        <div>
+          <h3>El galpón</h3>
+          <p>Antes eran cuatro paredes lisas. Ahora son de ladrillo y chapa oxidada, con ventanas, un portón verde y afiches pegados.</p>
+          <p>El ring está armado sobre una tarima de madera, y contra las paredes hay cajones, barriles, una bolsa y bancos.</p>
+        </div>
+      </article>
+
+      <article class="pair flip">
+        <img src="img/galpon/sogas.webp" alt="Una esquina del ring de cerca: las sogas trenzadas roja, blanca y azul, enrolladas en un poste de madera, y el coach mirando desde afuera" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Las sogas son sogas</h3>
+          <p>Siguen siendo la roja, la blanca y la azul. Ahora están trenzadas, caen un poco en el medio y van atadas a los postes.</p>
+        </div>
+      </article>
+
+      <article class="pair">
+        <img src="img/galpon/escalera.webp" alt="Tres que miran la pelea: uno parado en el piso, otro subiendo por la escalerita roja y otro ya en el borde del ring, al lado de las sogas" loading="lazy" width="1600" height="900">
+        <div>
+          <h3>Escaleritas para subirse a mirar</h3>
+          <p>En línea, los que no pelean ahora pueden subir al borde del ring caminando. Hay una escalera roja y una azul, y saltar sigue andando.</p>
+        </div>
+      </article>
+
+      <article class="block">
+        <h3>Para tener en cuenta</h3>
+        <ul>
+          <li>El ring mide lo mismo que antes: cambió cómo se ve, no cómo se pelea.</li>
+          <li>En línea, la 1.8.0 y la 1.7.0 se conectan entre sí. Cada uno ve el galpón de su versión.</li>
+        </ul>
+      </article>
+
+      <h2 class="before">Antes, en la 1.7.0</h2>
+      <p class="lead">Salieron dos leyendas nuevas para gritarle y ropa para vestirlo como quieras. Y los rivales pasaron a ir vestidos como se llaman.</p>
 
       <div class="six">
         <article>
           <div class="clip"><video src="video/orden-dominio.mp4" poster="img/video-dominio.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="Tu peleador junta los dedos, todo se pone blanco y el ring pasa a ser una galaxia violeta. El rival se queda quieto mientras le entran una dinamita y un rayo"></video></div>
           <h3>Dominio</h3>
-          <p>Todo se pone blanco y se abre una galaxia. El otro no se puede mover por unos segundos, y adentro valen todas las demás: acá le entran una dinamita y una onda vital. Reemplaza a la charla técnica.</p>
+          <p>Todo se pone blanco y se abre una galaxia. El otro no se puede mover por unos segundos, y adentro valen todas las demás: acá le entran una dinamita y una onda vital. Es la actualización de la charla técnica, que ya no está en el juego.</p>
         </article>
         <article>
           <div class="clip"><video src="video/orden-ilusion.mp4" poster="img/video-ilusion.webp" width="880" height="496" muted loop playsinline preload="none" aria-label="El rival le pega a tu peleador, lo noquea y festeja. El que estaba en la lona se hace humo negro, aparece atrás y le da una piña"></video></div>
@@ -457,7 +493,7 @@
         <ul>
           <li>En la parte rosa del árbol, la Ilusión sale $3.200 y se compra después de Huracán. El Dominio sale $3.600.</li>
           <li>Si ya habías comprado la charla técnica, te queda como Dominio.</li>
-          <li>Para jugar en línea, bajen todos la 1.7.0. Con la 1.6.0 no se conecta.</li>
+          <li>En línea, la 1.7.0 no se conecta con la 1.6.0.</li>
         </ul>
       </article>
 
@@ -811,10 +847,10 @@
 
 <script>
   // Archivo de Google Drive con el juego. Mientras esté vacío, los botones dicen "Muy pronto".
-  const DRIVE_ID = "1uoa30hqUE-AnfQVyjtn21ufcLnE1YZ9o";
+  const DRIVE_ID = "1z7ytrOUZZuR4xhgBoX_eOcE9Ht2KhRu1";
   // Qué versión tiene adentro ese archivo y cuál es la última. Al subir la nueva a Drive, ON_DRIVE pasa a decir lo mismo que LATEST.
-  const ON_DRIVE = "1.7.0", LATEST = "1.7.0";
-  const RELEASES = { "1.2.4": ["118 MB", "30 dic 2026"], "1.3.0": ["118 MB", "31 dic 2026"], "1.4.0": ["118 MB", "31 dic 2026"], "1.4.1": ["118 MB", "31 dic 2026"], "1.5.0": ["119 MB", "1 ene 2027"], "1.6.0": ["160 MB", "1 ene 2027"], "1.7.0": ["166 MB", "1 ene 2027"] };
+  const ON_DRIVE = "1.8.0", LATEST = "1.8.0";
+  const RELEASES = { "1.2.4": ["118 MB", "30 dic 2026"], "1.3.0": ["118 MB", "31 dic 2026"], "1.4.0": ["118 MB", "31 dic 2026"], "1.4.1": ["118 MB", "31 dic 2026"], "1.5.0": ["119 MB", "1 ene 2027"], "1.6.0": ["160 MB", "1 ene 2027"], "1.7.0": ["166 MB", "1 ene 2027"], "1.8.0": ["172 MB", "1 ene 2027"] };
   const [SIZE, DAY] = RELEASES[ON_DRIVE], FRESH = ON_DRIVE === LATEST;
   for (const a of document.querySelectorAll("[data-download]")) {
     if (DRIVE_ID) a.href = `https://drive.google.com/uc?export=download&id=${DRIVE_ID}`;
@@ -932,7 +968,7 @@
         shout(text, `Entendió: ${got}`);
         const luck = file ? null : LUCKY[Math.floor(Math.random() * LUCKY.length)];
         $("does").textContent = luck ? `${does}: ${luck[1].toLowerCase()}.` : does;
-        const src = `video/orden-${luck ? luck[2] : file}.mp4`;
+        const src = `video/galpon/orden-${luck ? luck[2] : file}.mp4`;
         if (stage.getAttribute("src") !== src) stage.src = src; else stage.currentTime = 0;
         // En el celular los botones quedan abajo: primero sube y después pega, así se ve entero.
         const hidden = stage.getBoundingClientRect().top < 58;
@@ -996,37 +1032,37 @@
     seen.observe(v);
   }
 
-  // Capturas: [archivo en img/, texto]
+  // Capturas: [archivo en img/, texto]. La chiquita está al lado, con mini- adelante.
   const SHOTS = [
-    ["dominio", "Dominio: el ring ya no está y el otro no se puede mover"],
-    ["ilusion", "Gran ilusión: el que estaba en la lona apareció atrás"],
-    ["estilos", "Los estilos, listos para ponerse"],
-    ["gafas", "Las gafas duran hasta la primera piña en la cara"],
-    ["rivales-vestidos", "Algunos de los que te esperan, cada uno vestido como se llama"],
-    ["en-ingles", "El mismo juego, en inglés"],
-    ["la-hinchada", "Dame energía: ¡¡y va la pelota!!"],
-    ["un-solo-golpe", "Un solo golpe. Toc."],
-    ["los-repetidos", "¡Repetida! El de verdad era el otro"],
-    ["piedra-papel-o-tijera", "Piedra, papel o tijera, y salió piedra"],
-    ["el-pinchazo", "El pinchazo, por la espalda"],
-    ["desde-las-cuerdas", "Desde las cuerdas: ¡¡al vuelo!!"],
-    ["arriba", "«Profe... ¿qué hace ahí arriba?»"],
-    ["onda-vital", "¡¡Onda vital!!"],
-    ["ya-estas-muerto", "Tres, dos, uno…"],
-    ["la-grulla", "La grulla, justo cuando el otro tiró"],
-    ["quinta-puerta", "«¡¿Abrió la quinta puerta?!»"],
+    ["galpon/nocaut", "La repetición de un nocaut"],
+    ["galpon/pelea", "Cada golpe paga"],
+    ["galpon/dominio", "Dominio: el ring ya no está y el otro no se puede mover"],
+    ["galpon/ilusion", "Gran ilusión: el que estaba en la lona apareció atrás"],
+    ["galpon/estilos", "Los estilos, listos para ponerse"],
+    ["galpon/gafas", "Las gafas duran hasta la primera piña en la cara"],
+    ["galpon/rivales-vestidos", "Algunos de los que te esperan, cada uno vestido como se llama"],
+    ["galpon/en-ingles", "El mismo juego, en inglés"],
+    ["galpon/la-hinchada", "Dame energía: ¡¡y va la pelota!!"],
+    ["galpon/un-solo-golpe", "Un solo golpe. Toc."],
+    ["galpon/los-repetidos", "¡Repetida! El de verdad era el otro"],
+    ["galpon/piedra-papel-o-tijera", "Piedra, papel o tijera, y salió piedra"],
+    ["galpon/el-pinchazo", "El pinchazo, por la espalda"],
+    ["galpon/desde-las-cuerdas", "Desde las cuerdas: ¡¡al vuelo!!"],
+    ["galpon/arriba", "Ya sabe lo que le espera: «¡No, no, no, no!»"],
+    ["galpon/onda-vital", "¡¡Onda vital!!"],
+    ["galpon/ya-estas-muerto", "Tres, dos, uno…"],
+    ["galpon/la-grulla", "La grulla, justo cuando el otro tiró"],
+    ["galpon/quinta-puerta", "Quinta puerta: «¡Imposible! ¡Nadie puede hacer eso!»"],
     ["apuestas", "¿Quién gana? Elegí cuánto le ponés"],
-    ["vivo", "Si repetís la palabra, repite la piña"],
-    ["pelea", "Cada golpe paga"],
-    ["ora", "Ora, ora, ora, ora, ora"],
+    ["galpon/vivo", "Si repetís la palabra, repite la piña"],
+    ["galpon/ora", "Ora, ora, ora, ora, ora"],
     ["arbol", "El árbol de habilidades, completo"],
-    ["nocaut", "La repetición de un nocaut"],
-    ["mirando", "Los que no pelean miran desde abajo, y sufren por su apuesta"],
-    ["repeticion", "Cada golpe, en cámara lenta y con su nombre"],
-    ["sala", "Una sala de cinco, antes de la primera pelea"],
-    ["combos", "La hoja de combos"],
-    ["ganaste", "La cuenta de lo que juntaste"],
-    ["final", "El podio de una partida en línea"],
+    ["galpon/mirando", "Los que no pelean miran desde abajo o subidos al borde, y sufren por su apuesta"],
+    ["galpon/repeticion", "Cada golpe, en cámara lenta y con su nombre"],
+    ["galpon/sala", "Una sala de cinco, antes de la primera pelea"],
+    ["galpon/combos", "La hoja de combos"],
+    ["galpon/ganaste", "La cuenta de lo que juntaste"],
+    ["galpon/final", "El podio de una partida en línea"],
   ];
   const track = $("track"), minis = $("minis"), zoom = $("zoom");
   let now = -1;
@@ -1038,7 +1074,7 @@
     track.append(big);
     const mini = document.createElement("button");
     mini.setAttribute("aria-label", text);
-    mini.innerHTML = `<img src="img/mini-${file}.webp" alt="" width="256" height="144">`;
+    mini.innerHTML = `<img src="img/${file.replace(/[^/]+$/, "mini-$&")}.webp" alt="" width="256" height="144">`;
     mini.onclick = () => go(i);
     minis.append(mini);
   });
